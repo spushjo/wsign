@@ -12,9 +12,8 @@ Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records co
 | CMP-06 Select | 4/4 | 1 | 6 (0 / 6) | closed, disabled, hover, open, open-selected, selected | Nothing |
 | CMP-07 Checkbox | 3/3 | 2 | 8 (0 / 8) | default, disabled, hover, invalid | **focus**: The input is visibility:hidden, so it cannot receive focus |
 | CMP-08 Radio | 3/3 | 2 | 10 (0 / 10) | default, disabled, focus, hover, invalid | Nothing |
-| CMP-09 Slider | 0/5 | 0 | 0 (0 / 0) | none | **all (minimum, middle, maximum, pressed, step marks)**: The site does not use it: none of the 126 scripts of the build of 2026-12-23 contains its markup, including the settings pages and the auth and other modals. The audio player volume bar only borrows its --theme-color-slider-step-background colour; the video player and clips have sliders of their own. Only its CSS rules remain (authored-rules.css). Building it would mean guessing the DOM |
 | CMP-10 Popover menu | 3/3 | 2 | 5 (5 / 0) | item-hover, open, selected-item-hover | **with-selected-item at 768 and 390 px**: The site hides the sorting menu that shows it below 925 px |
-| CMP-11 Modal | 1/1 | 1 | 2 (2 / 0) | close-hover, open | Nothing |
+| CMP-11 Modal | 1/1 | 1 | 2 (2 / 0) | close-hover, open | **step change**: In modals with several steps the content slides 150 px sideways between steps (200 ms, reversed when going back). It is a view transition with no state to hold still, so it is not measured. The rules are in css/: modal-content-enter, modal-content-leave and --modal-slide-distance |
 | CMP-12 Alert | 1/1 | 4 | 5 (2 / 3) | default, close-hover | Nothing |
 | CMP-13 Skeleton | 3/3 | 3 | 3 (3 / 0) | default | Nothing |
 | CMP-14 Avatar and Author | 3/3 | 7 | 11 (11 / 0) | default, name-hover | Nothing |

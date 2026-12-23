@@ -15,7 +15,6 @@ const SPEC = {
   'CMP-06 Select': ['select', { closed: ['default/closed'], open: ['default/open'], selected: ['default/selected'], disabled: ['default/disabled'] }],
   'CMP-07 Checkbox': ['checkbox', { off: ['off/default'], on: ['on/default'], disabled: ['off/disabled', 'on/disabled'] }],
   'CMP-08 Radio': ['radio', { off: ['off/default'], on: ['on/default'], disabled: ['off/disabled', 'on/disabled'] }],
-  'CMP-09 Slider': ['slider', { minimum: ['minimum/default'], middle: ['middle/default'], maximum: ['maximum/default'], pressed: ['middle/pressed'], 'step marks': ['step-marks/default'] }],
   'CMP-10 Popover menu': ['popover-menu', { open: ['with-icons/open'], 'item hover': ['with-icons/item-hover'], 'selected item': ['with-selected-item/open'] }],
   'CMP-11 Modal': ['modal', { 'open with overlay at 3 widths': ['default/open@1440', 'default/open@768', 'default/open@390'] }],
   'CMP-12 Alert': ['alert', { 'types found': ['success/default', 'error/default', 'warning/default'] }],

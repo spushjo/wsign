@@ -36,11 +36,6 @@ if (SHARD === null) {
   const parts = codes.map((_, i) => JSON.parse(fs.readFileSync(shardFile(i), 'utf8')));
   const failures = parts.flatMap((p) => p.failures);
   const missed = [...new Set(parts.flatMap((p) => p.missed))].sort();
-  // Slider has CSS but no markup: keep the rules, so the gap comes with everything that is known.
-  const cssDir = path.join(BASELINE, 'css');
-  const rules = fs.readdirSync(cssDir).flatMap((f) => (fs.readFileSync(path.join(cssDir, f), 'utf8').match(/(?:@media[^{]+\{)?\.slider[^{}]*\{[^}]*\}/g) ?? []).map((r) => `/* ${f} */ ${r}${r.startsWith('@media') ? '}' : ''}`));
-  fs.mkdirSync(path.join(OUT, 'slider'), { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'slider', 'authored-rules.css'), rules.join('\n') + '\n');
   // A partial run knows only its own failures, so it updates just the list of known gaps.
   const gapsFile = path.join(BASELINE, 'gaps.json');
   writeJson(gapsFile, only.length ? { ...JSON.parse(fs.readFileSync(gapsFile, 'utf8')), known: GAPS } : { known: GAPS, failedCaptures: failures, assetsMissingOffline: missed });

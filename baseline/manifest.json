@@ -3,7 +3,7 @@
   "from": "2026-12-23T17:13:35.058Z",
   "to": "2026-12-23T17:16:44.309Z"
  },
- "writtenAt": "2026-12-23T17:32:23.371Z",
+ "writtenAt": "2026-12-23T17:35:02.246Z",
  "browser": {
   "name": "Chromium",
   "version": "161.0.8219.4",
@@ -178,7 +178,7 @@
   "index-DQoYc7NG.css"
  ],
  "files": {
-  "COVERAGE.md": "dac49b63633f3017e95d7bf297e37db63461daf587ce943bc3a0ec23f4f2d6f6",
+  "COVERAGE.md": "df39246263c1be4e2ad98ea7ff3637dbee91cc71edfffbcd115dea9bd06acc0a",
   "components/alert/error/default/1440.dark@1x.png": "9ad6580115b9e1a5a72ceb8d0b60ad2878d12fa32549d0852f626a2028f4fbf3",
   "components/alert/error/default/1440.dark@2x.png": "1e935e1590d92c034ece5c1b2888b984870c8593950289f9db7d2263f90d30a4",
   "components/alert/error/default/1440.light@1x.png": "fb4bd6a8c938e777820d737e8fc8c18c0a0835367fa9be4e759e9dbcc8722795",
@@ -4316,7 +4316,7 @@
   "components/modal/default/open/1440.dark@1x.png": "38f5c99b9c4c089a7dc23912a13c06bd2517d11a92609002f25bed0a873b981b",
   "components/modal/default/open/1440.dark@2x.png": "71c0ca8d5d5ced32cdfb7011df17faa2d0a3e14e2776f30d842c6069c672177a",
   "components/modal/default/open/1440.light@1x.png": "dad32df03f74763ea0f124227c32f010f823574d38915c2fe858f95347bd38ae",
-  "components/modal/default/open/1440.light@2x.png": "fd7e6908c5cb07c1a38638bc8c1a5f4951d380ae0bd5060900264ceab02ca2ac",
+  "components/modal/default/open/1440.light@2x.png": "6adfab81efa249f8a4a41c3b9f42a67ac78d282cfd887cc39c285b1f8b082a94",
   "components/modal/default/open/390.dark@1x.png": "4b7d89fd9de62e46ed2beb339e02efbce26b575238f5be552dc2bf672da301f1",
   "components/modal/default/open/390.dark@2x.png": "b9b7b0817f3904f2926378cb8ad34e252aec5ec07649f2d77a57b5fa031355c4",
   "components/modal/default/open/390.light@1x.png": "c18046797465303125f5d482ae21f10953e8f678592863e2b6c61c29fd6a5ba8",
@@ -5097,7 +5097,6 @@
   "components/skeleton/content/default/styles.1440.light.json": "2173b28965c0fd71bf74eb6e681b50f260962b61148da08966364bb6687a1fa8",
   "components/skeleton/content/default/styles.390.dark.json": "264b72e75bfa9884e3caa2266246718ac195dcee6e79998fa49c1ab70ace6a3d",
   "components/skeleton/content/default/styles.390.light.json": "ac9e5fb5f2a9ec8913368240443222e743a4e146df79bbb66f1ee899c1f3736a",
-  "components/slider/authored-rules.css": "556b77c873372ceeaa365c1af1ed5e9057c04571afd57059a7998340e23b01b9",
   "components/subsite-card/not-subscribed/default/1440.dark@1x.png": "28ee240ea75df9f7f300177c18e1a26b1010818dd323ce989d9e044e8b929784",
   "components/subsite-card/not-subscribed/default/1440.dark@2x.png": "d7d736777da2592ef7db69b07767498b082c1cc22472ad5bb4769997a2302f23",
   "components/subsite-card/not-subscribed/default/1440.light@1x.png": "da4a6c6321ccab9a1656aac4a4018bd7e4d9b5df30d1b1874384fbf86a5690ef",
@@ -5336,7 +5335,7 @@
   "fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2": "1404ca348bd75ef836f4dd8b6f2cc719458642d1237c368296b2fc652dca47dc",
   "fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2": "2addf2d86d7a5778653b36d551e97a39da52855f82fac7461cfc1bd86d460aed",
   "fonts/index.json": "dde86ac7dfb47c6e90879490b30cf40b7df7bb6a7feb43a999eb5ccc46c47bc2",
-  "gaps.json": "5a0126260ba0051f5a7c2c5f8ca27a14a1d93ee593be974e218cb53e90507085",
+  "gaps.json": "3ba6072adc56b104c4ddd7112d1876633093020cd292b2c1a9489274e26ac39f",
   "icons/achievement.svg": "8293d4c5b38d3396a078d86698cd44e0a27a392f005ee8124e6edd006e95d298",
   "icons/adult.svg": "27d62dfcfd91f6f08924c5f9e4444a14feeb06773aef8ed479e59a7e38aac9fb",
   "icons/ai_assistant_static.svg": "de7ec9ddcaca33c56f429414008e1f06fe6cd4cd2719efd42a94d602f529dd0f",

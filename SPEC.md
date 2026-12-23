@@ -2,7 +2,7 @@
 
 Version 1.1, 2026-12-23. Status: draft until B-1 is closed.
 
-Changes from 1.0: the settings screen (SCR-5) is removed, the editor is captured through `/?modal=editor`, and Search (CMP-23) is added. SCR-5 is not reused.
+Changes from 1.0: the settings screen (SCR-5) is removed, the editor is captured through `/?modal=editor`, Search (CMP-23) is added, and Slider (CMP-09) is removed because nothing on the site uses it. SCR-5 and CMP-09 are not reused.
 
 This spec defines a React design system that matches https://dtf.ru, and how the client accepts or rejects it. The client owns the site. Work is accepted when every requirement below passes. Any failure means rejection, unless the client approver has signed a deviation (ACC-3).
 
@@ -11,7 +11,7 @@ This spec defines a React design system that matches https://dtf.ru, and how the
 | Topic | In the first release |
 |---|---|
 | Theme | `classic`, light and dark, plus `auto` |
-| Components | The 23 in section 5 |
+| Components | The 22 in section 5 |
 | Signed-out screens | Home feed, one post with comments, one subsite page |
 | Signed-in screens | Home feed, post editor |
 | Screen widths | 390, 768 and 1440 px |
@@ -91,7 +91,6 @@ Each component must pass every requirement in section 6. Its required variants a
 | CMP-06 | Select | Closed, open, selected, disabled | Opens, selects, closes |
 | CMP-07 | Checkbox | Off, on, disabled | Toggles |
 | CMP-08 | Radio | Off, on, disabled | One choice per group |
-| CMP-09 | Slider | Minimum, middle, maximum, pressed, step marks | Drags; snaps to steps |
 | CMP-10 | Popover menu | Open, item hover, selected item | Opens; closes on outside click |
 | CMP-11 | Modal | Open, with overlay, at all three widths | Opens and closes |
 | CMP-12 | Alert | All types found | Appears and dismisses |
@@ -143,7 +142,7 @@ Each screen is compared at 390 × 844, 768 × 1024 and 1440 × 900, in light and
 |---|---|---|---|
 | PIX-1 | Screens match. | At most **2%** of unmasked pixels differ in each of the 30 comparisons. No averaging. | Script |
 | PIX-2 | Nothing is missing or moved. | Every component instance in the reference area exists in ours, in the same order, with position and size within 0.5 px. | Script |
-| PIX-3 | Screens use the real components. | Every instance of the 23 components on a screen is rendered by the library component. Static parts are allowed only for page layout, article text, and editor parts outside the 23. | Studio lead |
+| PIX-3 | Screens use the real components. | Every instance of the 22 components on a screen is rendered by the library component. Static parts are allowed only for page layout, article text, and editor parts outside the 22. | Studio lead |
 | PIX-4 | Screens look right to the client. | The client approver reviews the 30 image pairs and signs. An objection must cite a failed requirement. | Client approver |
 
 PIX-2 exists because a 2% pixel limit alone could hide a missing icon or button.
@@ -172,7 +171,7 @@ PIX-2 exists because a 2% pixel limit alone could hide a missing icon or button.
 
 | ID | Requirement | Pass condition | Checked by |
 |---|---|---|---|
-| A11Y-1 | Accessibility gaps are copied, not fixed, and reported to the client. | `docs/A11Y-GAPS.md` lists every violation an axe scan finds in the 23 components, plus the keyboard and focus gaps found under BEH-2. Each has a component ID. | Script for axe findings, studio lead for the rest |
+| A11Y-1 | Accessibility gaps are copied, not fixed, and reported to the client. | `docs/A11Y-GAPS.md` lists every violation an axe scan finds in the 22 components, plus the keyboard and focus gaps found under BEH-2. Each has a component ID. | Script for axe findings, studio lead for the rest |
 
 One lead to check: on 2026-12-23 the site's main stylesheet had no `:focus-visible` rules, so keyboard focus may be hard to see.
 
@@ -182,7 +181,7 @@ One lead to check: on 2026-12-23 the site's main stylesheet had no `:focus-visib
 |---|---|---|---|
 | DEL-1 | A static Storybook is delivered. | It builds from a clean checkout and opens with no network access. | Script |
 | DEL-2 | The design system is published with `/design-sync`. | The studio lead runs the command from the repo root, and it finishes without errors. | Studio lead |
-| DEL-3 | The published system is complete. | It lists all 23 components, and its previews match the Storybook stories. The client approver can open it. | Studio lead, client approver |
+| DEL-3 | The published system is complete. | It lists all 22 components, and its previews match the Storybook stories. The client approver can open it. | Studio lead, client approver |
 | ACC-1 | All scripted requirements pass on the delivered commit. | `npm run verify` exits 0, and `results.json` shows no failed or skipped ID. | Script |
 | ACC-2 | The client accepts. | `ACCEPTANCE.md` records the commit hash, the snapshot hash, the date and both names. | Both signatories |
 | ACC-3 | Deviations are explicit. | Each entry in `DEVIATIONS.md` names a requirement ID, the reason, the client approver and a date. `verify` accepts only failures listed there. | Client approver, script |

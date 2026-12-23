@@ -3,13 +3,13 @@
   "slider": [
    {
     "variant": "all (minimum, middle, maximum, pressed, step marks)",
-    "reason": "Not on any public page, and none of the site scripts available signed out contains its markup. Only its CSS rules exist (authored-rules.css). Building it would mean guessing the DOM. Needs the signed-in /settings page (B-2, B-3)."
+    "reason": "Not on any public page, and none of the site scripts available signed out contains its markup. Only its CSS rules exist (authored-rules.css). Building it would mean guessing the DOM. The demo account can open /settings, but robots.txt disallows it, so it needs the client approval in B-3."
    }
   ],
   "header": [
    {
-    "variant": "signed in",
-    "reason": "Needs the demo account (B-2)"
+    "variant": "signed in, with unread notifications",
+    "reason": "The demo account has none"
    },
    {
     "variant": "login, write and search hover at 768 and 390 px",
@@ -17,10 +17,6 @@
    }
   ],
   "sidebar-navigation": [
-   {
-    "variant": "signed in",
-    "reason": "Needs the demo account (B-2)"
-   },
    {
     "variant": "768 and 390 px",
     "reason": "The site hides the left column below 925 px"
@@ -50,10 +46,24 @@
     "reason": "The input is visibility:hidden, so it cannot receive focus"
    }
   ],
+  "search": [
+   {
+    "variant": "768 and 390 px",
+    "reason": "The site has no quick search below 925 px; its tab bar links to /discovery instead"
+   },
+   {
+    "variant": "full results page (/discovery)",
+    "reason": "robots.txt disallows it"
+   },
+   {
+    "variant": "AI search option",
+    "reason": "The site did not offer it signed out"
+   }
+  ],
   "screens": [
    {
-    "variant": "SCR-4, SCR-5, SCR-6",
-    "reason": "Signed-in screens need the demo account and written approval (B-2, B-3)"
+    "variant": "SCR-5, SCR-6",
+    "reason": "robots.txt disallows /settings and /editor, so they need the client approval in B-3"
    }
   ]
  },
@@ -61,6 +71,41 @@
  "assetsMissingOffline": [
   "https://leonardo.osnova.io/16a86f14-0c64-5698-882a-5d500d2ff9e2/-/scale_crop/1184x/-/format/webp/",
   "https://leonardo.osnova.io/16a86f14-0c64-5698-882a-5d500d2ff9e2/-/scale_crop/592x/-/format/webp/",
-  "https://leonardo.osnova.io/30b2db8c-6582-51cb-8a8d-7f251a993637/-/scale_crop/72x72/-/format/webp/"
+  "https://leonardo.osnova.io/216251a0-538f-59a6-b923-b2da0836db76/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/216251a0-538f-59a6-b923-b2da0836db76/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/2def4ad9-7250-5575-9093-ac8ce54cc223/-/scale_crop/72x72/-/format/png/",
+  "https://leonardo.osnova.io/30b2db8c-6582-51cb-8a8d-7f251a993637/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/3efbae97-2334-5892-9829-6ffb29e27600/-/scale_crop/144x144/-/format/webp/",
+  "https://leonardo.osnova.io/3efbae97-2334-5892-9829-6ffb29e27600/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/4b1ed9c9-949e-58ca-b958-7300bcfa31b4/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/4b1ed9c9-949e-58ca-b958-7300bcfa31b4/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/52d9e6da-5b4f-ac77-30bd-e95ed086fbd3/-/scale_crop/144x144/-/format/webp/",
+  "https://leonardo.osnova.io/52d9e6da-5b4f-ac77-30bd-e95ed086fbd3/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/577763a1-d3a0-5852-8859-b03df4d9520a/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/577763a1-d3a0-5852-8859-b03df4d9520a/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/5bfb4251-a993-5ebf-b38e-d10ab0f83f46/-/scale_crop/144x144/-/format/webp/",
+  "https://leonardo.osnova.io/5bfb4251-a993-5ebf-b38e-d10ab0f83f46/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/617f17e5-6624-53a1-9d09-9f1c6b715314/-/scale_crop/144x144/-/format/webp/",
+  "https://leonardo.osnova.io/617f17e5-6624-53a1-9d09-9f1c6b715314/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/6e6b9dbf-0416-5067-9f0c-4971892ee536/-/scale_crop/144x144/-/format/webp/",
+  "https://leonardo.osnova.io/6e6b9dbf-0416-5067-9f0c-4971892ee536/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/7c60e204-2033-5712-a304-3103349193a9/-/scale_crop/144x144/-/format/webp/",
+  "https://leonardo.osnova.io/7c60e204-2033-5712-a304-3103349193a9/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/9a67ca07-7dd3-5105-bb7b-2104a39ebc44/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/9a67ca07-7dd3-5105-bb7b-2104a39ebc44/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/9d647243-26e7-59b2-be89-63318dbf3e00/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/9d647243-26e7-59b2-be89-63318dbf3e00/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/cb7148ec-b6e7-5795-9ab2-f9bc0f1bd06b/-/scale_crop/144x144/-/format/webp/",
+  "https://leonardo.osnova.io/cb7148ec-b6e7-5795-9ab2-f9bc0f1bd06b/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/d75e0433-1a00-565e-87bb-8e5866c8c309/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/d75e0433-1a00-565e-87bb-8e5866c8c309/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/dad54546-61a4-57e0-b689-31e2627c40d6/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/dad54546-61a4-57e0-b689-31e2627c40d6/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/ddd10f6e-02bb-57b3-8f23-69cae7aefda4/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/ddd10f6e-02bb-57b3-8f23-69cae7aefda4/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/e4d67fa6-f532-5dc3-b44f-f2a72549ed0d/-/scale_crop/144x144/-/format/webp/",
+  "https://leonardo.osnova.io/e4d67fa6-f532-5dc3-b44f-f2a72549ed0d/-/scale_crop/72x72/-/format/webp/",
+  "https://leonardo.osnova.io/fea5f4cd-72cd-57fb-942c-18c440f2242c/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/fea5f4cd-72cd-57fb-942c-18c440f2242c/-/scale_crop/592x/-/format/webp/"
  ]
 }

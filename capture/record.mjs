@@ -2,7 +2,7 @@
 // and freezes each page state (DOM + assets) into .cache/ for the offline stages.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASELINE, BLOCKED, CACHE, CONTEXT, DISALLOWED, MASKS, MODES, ORIGIN, PAGES, PAUSE_MS, SCREENS, VIEWPORTS } from './config.mjs';
+import { AUTH_FILE, BASELINE, BLOCKED, CACHE, CONTEXT, DISALLOWED, MASKS, MODES, ORIGIN, PAGES, PAUSE_MS, PROVISIONAL, SCREENS, SESSION_FILE, VIEWPORTS } from './config.mjs';
 import { launch, setMode, settle, sha256, writeJson } from './lib/browser.mjs';
 
 const only = process.argv.slice(2);
@@ -24,9 +24,25 @@ function store(url, type, body) {
   assets[url] = { sha, type, size: body.length };
 }
 
-async function open(width, url) {
+/** The saved session, reduced to what dtf.ru needs: no ad, Yandex or analytics cookies. */
+function session() {
+  const newest = [SESSION_FILE, AUTH_FILE].filter((f) => fs.existsSync(f)).sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0];
+  if (!newest) return null;
+  return trim(JSON.parse(fs.readFileSync(newest, 'utf8')));
+}
+const trim = (state) => ({
+  cookies: state.cookies.filter((c) => /(^|\.)dtf\.ru$/.test(c.domain) && !/^_ym|^mdd$|^INGRESS/.test(c.name)),
+  origins: state.origins.filter((o) => o.origin === ORIGIN).map((o) => ({ ...o, localStorage: o.localStorage.filter((x) => !/^_ym|pcode|lc-logs|boosterUid|app-appearance/.test(x.name)) })),
+});
+
+function saveSession(state) {
+  fs.mkdirSync(path.dirname(SESSION_FILE), { recursive: true });
+  fs.writeFileSync(SESSION_FILE, JSON.stringify(trim(state)));
+}
+
+async function open(width, url, { signedIn = false } = {}) {
   if (DISALLOWED.test(url)) throw new Error(`robots.txt disallows ${url}`);
-  const context = await browser.newContext({ ...CONTEXT, viewport: VIEWPORTS[width], permissions: ['clipboard-read', 'clipboard-write'] });
+  const context = await browser.newContext({ ...CONTEXT, viewport: VIEWPORTS[width], permissions: ['clipboard-read', 'clipboard-write'], ...(signedIn && { storageState: session() }) });
   const page = await context.newPage();
   const css = new Set();
   const pending = new Set();
@@ -34,6 +50,11 @@ async function open(width, url) {
     const q = r.request();
     const u = new URL(q.url());
     if (BLOCKED.test(q.url())) return r.abort();
+    // Signed in, nothing may change the account: only reads and the session's own token refresh go out.
+    if (signedIn && !['GET', 'HEAD', 'OPTIONS'].includes(q.method()) && !/\/auth\/refresh/.test(u.pathname)) {
+      console.log('  blocked', q.method(), u.hostname + u.pathname);
+      return r.abort();
+    }
     if (q.isNavigationRequest() && u.origin === ORIGIN && DISALLOWED.test(u.pathname + u.search)) return r.abort();
     return r.continue();
   });
@@ -53,7 +74,7 @@ async function open(width, url) {
   if ([401, 403, 429, 503].includes(res.status()) || captcha || /captcha|just a moment|доступ ограничен/i.test(title)) {
     throw new Blocked(`dtf.ru blocked the browser on ${url}: HTTP ${res.status()}, title "${title}"`);
   }
-  visits.push({ url: ORIGIN + url, finalUrl: page.url(), status: res.status(), width, at: new Date().toISOString(), css: [] });
+  visits.push({ url: ORIGIN + url, finalUrl: page.url(), status: res.status(), width, ...(signedIn && { signedIn }), at: new Date().toISOString(), css: [] });
   const visit = visits.at(-1);
   await page.addStyleTag({ content: '.cookie-consent-banner{display:none!important}' }).then((h) => h.evaluate((e) => e.setAttribute('data-capture', '')));
   await page.waitForLoadState('load').catch(() => {});
@@ -61,7 +82,7 @@ async function open(width, url) {
   for (let i = 1; i <= 5; i++) { await page.mouse.wheel(0, VIEWPORTS[width].height * 0.8); await page.waitForTimeout(350); }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(700);
-  return { page, context, css, visit, done: async () => { await Promise.all(pending); visit.css = [...css]; await context.close(); }, flush: () => Promise.all(pending) };
+  return { page, context, css, visit, done: async () => { await Promise.all(pending); visit.css = [...css]; if (signedIn) saveSession(await context.storageState()); await context.close(); }, flush: () => Promise.all(pending) };
 }
 
 /** Scroll through the page so lazy images load: the site hides an image until its own script has seen it load. */
@@ -109,7 +130,7 @@ async function screens(s, name, width) {
       const b = t.getBoundingClientRect();
       return { selector, reason, x: b.x, y: b.y + scrollY, width: b.width, height: b.height };
     })).filter((m) => m.width > 0 && m.height > 0 && m.y < h), [MASKS, clip.height]);
-    writeJson(`${file}.masks.json`, { screen: SCREENS[name], url: s.visit.finalUrl, width, viewport: VIEWPORTS[width], mode, deviceScaleFactor: 1, image: clip, provisional: name === 'home' ? undefined : 'B-4 is open', masks });
+    writeJson(`${file}.masks.json`, { screen: SCREENS[name], url: s.visit.finalUrl, width, viewport: VIEWPORTS[width], mode, deviceScaleFactor: 1, image: clip, provisional: PROVISIONAL.includes(name) ? 'B-4 is open' : undefined, masks });
   }
   await setMode(page, 'light');
 }
@@ -117,6 +138,8 @@ async function screens(s, name, width) {
 /** Save the DOM as it is now, so it can be measured again without the network or the site's scripts. */
 async function freeze(s, name, width, note) {
   const { page } = s;
+  // The site keeps an image hidden until its script has seen it load.
+  await page.waitForFunction(() => ![...document.querySelectorAll('[data-loaded="false"]')].some((e) => { const b = e.getBoundingClientRect(); return b.width && b.bottom > 0 && b.top < innerHeight; }), null, { timeout: 4000 }).catch(() => console.log('  WARNING: images in view still loading on', name));
   await stillVideos(page);
   // Each video becomes a still: the drawn frame is stored as its poster.
   for (const v of await page.locator('video').all()) {
@@ -214,6 +237,65 @@ for (const width of [1440, 768, 390]) {
     const s = await open(width, PAGES.subsite);
     await screens(s, 'subsite', width);
     await freeze(s, 'subsite', width, 'Subsite page, signed out');
+    await s.done();
+  };
+}
+jobs['search-1440'] = async () => {
+  // Quick search exists only from 925 px up. Enter and the first option lead to /discovery, which robots.txt disallows, so neither is used.
+  const s = await open(1440, PAGES.home);
+  const { page } = s;
+  const field = page.locator('.quick-search input');
+  let hold = null;
+  await page.route(/api\.dtf\.ru\/.*search/, async (r) => { if (hold) await hold; await r.continue(); });
+  await page.locator('.quick-search-button').click(T);
+  await field.waitFor(T);
+  const shoot = async (name, note, ready) => {
+    try { await ready(); await page.waitForTimeout(400); await settle(page); await freeze(s, name, 1440, note); } catch (e) { console.log('  MISSED', name, e.message.split('\n')[0]); }
+  };
+  await shoot('search-empty', 'Quick search just opened, no recent items', async () => {});
+  let release; hold = new Promise((r) => { release = r; });
+  await field.pressSequentially('игр', { delay: 60 });
+  await shoot('search-loading', 'Results loading (the API answer is held back)', () => page.locator('.quick-search__dropdown .spinner').waitFor(T));
+  release(); hold = null;
+  await shoot('search-results', 'Results for "игр"', () => page.locator('.quick-search-dropdown__section').nth(1).waitFor({ timeout: 8000 }));
+  // The search is fuzzy and finds blogs for most nonsense, so try a few queries and keep the first that finds nothing.
+  await shoot('search-no-results', 'A query nothing matches', async () => {
+    const spinner = page.locator('.quick-search__dropdown .spinner');
+    for (const q of ['ъъъъъъъъъъъъ', '7q0x9z4k8j2w5v', '§§§§§§']) {
+      await field.fill(q);
+      await spinner.waitFor(T);
+      await spinner.waitFor({ state: 'detached', timeout: 8000 });
+      const n = await page.locator('.quick-search-dropdown__section').count();
+      console.log('  query', q, 'gave', n - 1, 'result sections');
+      if (n === 1) return;
+    }
+    throw new Error('every query found something');
+  });
+  await field.fill('игр');
+  await page.locator('.quick-search-dropdown__section').nth(1).waitFor({ timeout: 8000 });
+  await page.locator('.quick-search-dropdown__section').last().locator('.context-list-option').first().click(T); // opens that page and makes it a recent item
+  await page.waitForTimeout(PAUSE_MS);
+  lastLoad = Date.now();
+  if (!(await field.isVisible().catch(() => false))) await page.locator('.quick-search-button').click(T);
+  await field.fill(''); // the query survives the navigation; recent items show only when it is empty
+  await shoot('search-recent', 'Quick search with a recent item', () => page.waitForFunction(() => document.querySelectorAll('.quick-search-dropdown__section').length === 1 && document.querySelector('.quick-search-dropdown__heading'), null, T));
+  visits.push({ url: page.url(), finalUrl: page.url(), status: 200, width: 1440, note: 'in-page navigation from a search result', at: new Date().toISOString(), css: [...s.css] });
+  await s.done();
+};
+for (const width of [1440, 768, 390]) {
+  jobs[`home-signed-in-${width}`] = async () => {
+    if (!session()) return console.log('  SKIPPED: no auth.json');
+    const s = await open(width, PAGES.home, { signedIn: true });
+    const { page } = s;
+    const user = await page.evaluate(() => { try { return JSON.parse(localStorage.user)?.id; } catch { return null; } });
+    if (!user || await page.locator('.header a[href^="/auth"]').count()) { await s.done(); throw new Error('The saved session is no longer signed in: export a new auth.json'); }
+    await screens(s, 'home-signed-in', width);
+    await loadImages(page, width);
+    await freeze(s, 'home-signed-in', width, 'Home feed, signed in with the demo account');
+    if (width === 1440) {
+      await state(s, 'account-menu', width, 'Account menu, opened by click', (p) => p.locator('.account-button__inner').click(T));
+      await state(s, 'notifications', width, 'Notifications popover, opened by click', (p) => p.locator('.bell__button').click(T));
+    }
     await s.done();
   };
 }

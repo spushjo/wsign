@@ -146,7 +146,7 @@
      "file": "390.light@1x.png",
      "clip": {
       "x": 0,
-      "y": 149,
+      "y": 141,
       "width": 390,
       "height": 546
      }
@@ -155,7 +155,7 @@
      "file": "390.light@2x.png",
      "clip": {
       "x": 0,
-      "y": 149,
+      "y": 141,
       "width": 390,
       "height": 546
      }
@@ -177,7 +177,7 @@
      "file": "390.dark@1x.png",
      "clip": {
       "x": 0,
-      "y": 149,
+      "y": 141,
       "width": 390,
       "height": 546
      }
@@ -186,7 +186,7 @@
      "file": "390.dark@2x.png",
      "clip": {
       "x": 0,
-      "y": 149,
+      "y": 141,
       "width": 390,
       "height": 546
      }

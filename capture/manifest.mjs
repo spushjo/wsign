@@ -20,7 +20,7 @@ writeJson(file, {
   capturedAt: { from: visits.map((v) => v.at).sort()[0], to: visits.map((v) => v.at).sort().at(-1) },
   writtenAt: new Date().toISOString(),
   browser: readJson(path.join(CACHE, 'browser.json')),
-  settings: { ...CONTEXT, viewports: VIEWPORTS, componentScales: [1, 2], screenScale: 1, profile: 'clean, signed out' },
+  settings: { ...CONTEXT, viewports: VIEWPORTS, componentScales: [1, 2], screenScale: 1, profile: 'clean and signed out; visits marked signedIn use the demo account session' },
   provisional: { 'B-3': 'No written approval for automated captures is on file; /settings and /editor were not visited', 'B-4': { post: ORIGIN + PAGES.post, subsite: ORIGIN + PAGES.subsite } },
   urlsVisited: visits.map(({ url, finalUrl, status, width, at }) => ({ url, ...(finalUrl !== url && { finalUrl }), status, width, at })),
   cssFiles: css.map((u) => (u.startsWith(ORIGIN) ? path.basename(new URL(u).pathname) : u)),

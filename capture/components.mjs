@@ -15,7 +15,7 @@ const OUT = path.join(BASELINE, 'components');
 const PAD = 8;
 const wanted = defs.filter((d) => !only.length || only.includes(d.c));
 const SHARD = process.env.CAPTURE_SHARD === undefined ? null : Number(process.env.CAPTURE_SHARD);
-const SHARDS = Math.max(1, Math.min(5, Math.floor(os.cpus().length / 2)));
+const SHARDS = Math.max(1, Math.min(6, Math.floor(os.cpus().length / 2)));
 const defaultsFile = path.join(OUT, 'computed-defaults.json');
 const shardFile = (i) => path.join(CACHE, `shard-${i}.json`);
 
@@ -64,6 +64,7 @@ const defaults = JSON.parse(fs.readFileSync(defaultsFile, 'utf8')).properties;
 async function mount(page, d, st) {
   const ok = await page.evaluate(async ([o, mutateSrc]) => {
     let root;
+    window.__scroll ??= scrollY;
     if (o.kind === 'probe') {
       const host = document.createElement('div');
       host.setAttribute('data-capture-host', '');
@@ -94,6 +95,12 @@ async function mount(page, d, st) {
     if (!target) return false;
     target.setAttribute('data-capture-target', '');
     await Promise.all([...root.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
+    // Sprite icons are drawn a moment after they are inserted; until then their box is 0 x 0.
+    const undrawn = () => [...root.querySelectorAll('svg use')].filter((u) => u.closest('svg').getBoundingClientRect().width > 0 && u.getClientRects().length && u.getBoundingClientRect().width === 0 && u.getBoundingClientRect().height === 0);
+    for (const t = performance.now(); undrawn().length;) {
+      if (performance.now() - t > 4000) throw new Error(`icon not drawn: ${undrawn()[0].getAttribute('xlink:href') ?? undrawn()[0].getAttribute('href')}`);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
     return true;
   }, [{ kind: d.kind, html: st.html, sel: d.sel, bg: d.bg, width: d.width, args: d.args, target: st.target }, d.mutate?.toString()]);
   if (!ok) return 'element not found on this page';
@@ -101,8 +108,17 @@ async function mount(page, d, st) {
   await settle(page); // a reinserted element replays its entrance animation
   const target = page.locator('[data-capture-target]');
   if (st.act === 'focus') {
-    await target.evaluate((e) => e.focus());
-    return (await target.evaluate((e) => e.matches(':focus'))) ? null : 'element did not take focus';
+    // The browser draws its focus ring only for keyboard focus. A focus state is reached with keyboard input (Tab, then
+    // focus), a menu that people open with the pointer by a real click, after which the pointer moves away.
+    const keyboard = !st.byPointer;
+    if (keyboard) { await page.keyboard.press('Tab'); await target.evaluate((e) => e.focus()); } else {
+      const b = await target.boundingBox();
+      await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+      await page.mouse.move(0, 0);
+    }
+    const [focused, visible] = await target.evaluate((e) => [e.matches(':focus'), e.matches(':focus-visible')]);
+    if (!focused) return 'element did not take focus';
+    return visible === keyboard ? null : `focus is ${visible ? '' : 'not '}:focus-visible`;
   }
   await target.evaluate((e) => { const b = e.getBoundingClientRect(); if (b.top < 0 || b.bottom > innerHeight) e.scrollIntoView({ block: 'center' }); });
   // Aim at a point where the target is really on top.
@@ -129,6 +145,7 @@ async function unmount(page, d) {
     document.activeElement?.blur();
     if (kind === 'site' && window.__original) document.querySelector('[data-capture-root]')?.replaceWith(window.__original);
     window.__original = null;
+    window.scrollTo(0, window.__scroll ?? 0); // every state starts from the recorded scroll position
     document.querySelectorAll('[data-capture-hidden]').forEach((e) => { e.style.visibility = ''; e.removeAttribute('data-capture-hidden'); });
     document.querySelectorAll('[data-capture-target],[data-capture-root]').forEach((e) => { e.removeAttribute('data-capture-target'); e.removeAttribute('data-capture-root'); });
   }, d.kind);
@@ -209,7 +226,7 @@ async function run(job) {
         await mount2(lenses[1].page, d, st);
         await settle(lenses[1].page);
         for (const l of lenses) {
-          const { clip, png } = await shot(l.page, st.union);
+          const { clip, png } = await shot(l.page, st.union ?? d.union);
           fs.writeFileSync(path.join(dir, `${base}@${l.dpr}x.png`), png);
           (entry.screenshots ??= {})[`${l.dpr}x`] = { file: `${base}@${l.dpr}x.png`, clip };
         }
@@ -243,7 +260,8 @@ async function pool(jobs) {
   await Promise.all([0, 1].map(async () => { for (let j; (j = jobs.shift());) await run(j); }));
 }
 await pool(plan([1440]));
-await pool(plan([768, 390]));
+await pool(plan([768])); // one width at a time, so "sameAs" always points to the wider one
+await pool(plan([390]));
 for (const [id, r] of records) {
   r.captures.sort((a, b) => b.width - a.width || (a.mode < b.mode ? 1 : -1));
   writeJson(path.join(OUT, id, 'record.json'), r);

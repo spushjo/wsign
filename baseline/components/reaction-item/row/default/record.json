@@ -22,7 +22,7 @@
      "file": "1440.light@1x.png",
      "clip": {
       "x": 362,
-      "y": 671,
+      "y": 427,
       "width": 616,
       "height": 46
      }
@@ -31,7 +31,7 @@
      "file": "1440.light@2x.png",
      "clip": {
       "x": 362,
-      "y": 671,
+      "y": 427,
       "width": 616,
       "height": 46
      }
@@ -53,7 +53,7 @@
      "file": "1440.dark@1x.png",
      "clip": {
       "x": 362,
-      "y": 671,
+      "y": 427,
       "width": 616,
       "height": 46
      }
@@ -62,7 +62,7 @@
      "file": "1440.dark@2x.png",
      "clip": {
       "x": 362,
-      "y": 671,
+      "y": 427,
       "width": 616,
       "height": 46
      }
@@ -84,7 +84,7 @@
      "file": "768.light@1x.png",
      "clip": {
       "x": 76,
-      "y": 733,
+      "y": 489,
       "width": 616,
       "height": 46
      }
@@ -93,7 +93,7 @@
      "file": "768.light@2x.png",
      "clip": {
       "x": 76,
-      "y": 733,
+      "y": 489,
       "width": 616,
       "height": 46
      }
@@ -115,7 +115,7 @@
      "file": "768.dark@1x.png",
      "clip": {
       "x": 76,
-      "y": 733,
+      "y": 489,
       "width": 616,
       "height": 46
      }
@@ -124,7 +124,7 @@
      "file": "768.dark@2x.png",
      "clip": {
       "x": 76,
-      "y": 733,
+      "y": 489,
       "width": 616,
       "height": 46
      }
@@ -146,7 +146,7 @@
      "file": "390.light@1x.png",
      "clip": {
       "x": 8,
-      "y": 586,
+      "y": 578,
       "width": 374,
       "height": 47
      }
@@ -155,7 +155,7 @@
      "file": "390.light@2x.png",
      "clip": {
       "x": 8,
-      "y": 586,
+      "y": 578,
       "width": 374,
       "height": 47
      }
@@ -177,7 +177,7 @@
      "file": "390.dark@1x.png",
      "clip": {
       "x": 8,
-      "y": 586,
+      "y": 578,
       "width": 374,
       "height": 47
      }
@@ -186,7 +186,7 @@
      "file": "390.dark@2x.png",
      "clip": {
       "x": 8,
-      "y": 586,
+      "y": 578,
       "width": 374,
       "height": 47
      }

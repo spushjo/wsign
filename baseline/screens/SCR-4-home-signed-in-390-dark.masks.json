@@ -1,0 +1,35 @@
+{
+ "screen": "SCR-4",
+ "url": "https://dtf.ru/",
+ "width": 390,
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "mode": "dark",
+ "deviceScaleFactor": 1,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 390,
+  "height": 2532
+ },
+ "masks": [
+  {
+   "selector": "[class*=\"banner-close\"]",
+   "reason": "Ad slot (its close button is on the site; ad content is blocked)",
+   "x": 0,
+   "y": 102,
+   "width": 390,
+   "height": 200
+  },
+  {
+   "selector": "[class*=\"banner-close\"]",
+   "reason": "Ad slot (its close button is on the site; ad content is blocked)",
+   "x": 0,
+   "y": 1326.375,
+   "width": 390,
+   "height": 260
+  }
+ ]
+}

@@ -17,7 +17,27 @@
     "width": 32,
     "height": 32
    },
-   "sameAs": 390
+   "styles": "styles.768.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "768.light@1x.png",
+     "clip": {
+      "x": 644,
+      "y": 122,
+      "width": 48,
+      "height": 48
+     }
+    },
+    "2x": {
+     "file": "768.light@2x.png",
+     "clip": {
+      "x": 644,
+      "y": 122,
+      "width": 48,
+      "height": 48
+     }
+    }
+   }
   },
   {
    "width": 768,
@@ -28,7 +48,27 @@
     "width": 32,
     "height": 32
    },
-   "sameAs": 390
+   "styles": "styles.768.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "768.dark@1x.png",
+     "clip": {
+      "x": 644,
+      "y": 122,
+      "width": 48,
+      "height": 48
+     }
+    },
+    "2x": {
+     "file": "768.dark@2x.png",
+     "clip": {
+      "x": 644,
+      "y": 122,
+      "width": 48,
+      "height": 48
+     }
+    }
+   }
   },
   {
    "width": 390,
@@ -39,27 +79,7 @@
     "width": 32,
     "height": 32
    },
-   "styles": "styles.390.light.json",
-   "screenshots": {
-    "1x": {
-     "file": "390.light@1x.png",
-     "clip": {
-      "x": 334,
-      "y": 306,
-      "width": 48,
-      "height": 48
-     }
-    },
-    "2x": {
-     "file": "390.light@2x.png",
-     "clip": {
-      "x": 334,
-      "y": 306,
-      "width": 48,
-      "height": 48
-     }
-    }
-   }
+   "sameAs": 768
   },
   {
    "width": 390,
@@ -70,30 +90,10 @@
     "width": 32,
     "height": 32
    },
-   "styles": "styles.390.dark.json",
-   "screenshots": {
-    "1x": {
-     "file": "390.dark@1x.png",
-     "clip": {
-      "x": 334,
-      "y": 306,
-      "width": 48,
-      "height": 48
-     }
-    },
-    "2x": {
-     "file": "390.dark@2x.png",
-     "clip": {
-      "x": 334,
-      "y": 306,
-      "width": 48,
-      "height": 48
-     }
-    }
-   }
+   "sameAs": 768
   }
  ],
  "html": {
-  "390": "outer.html"
+  "768": "outer.html"
  }
 }

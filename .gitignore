@@ -1,2 +1,6 @@
 node_modules/
 capture/.cache/
+# Test account session: never commit (SPEC.md REF-8)
+auth.json
+*.auth.json
+capture/.auth/

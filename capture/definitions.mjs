@@ -88,8 +88,8 @@ const list = (selected) => `<div class="popover"><div class="popover__surface mo
 const chevron = (open) => `<span class="h6EBfzHf field__icon field__icon--right" data-state="${open ? 'b' : 'a'}" data-type="fade-scale"><span class="sPsHQ8tA" data-layer="a" aria-hidden="${open}">${icon('chevron_down', 22)}</span><span class="sPsHQ8tA" data-layer="b" aria-hidden="${!open}">${icon('chevron_up', 22)}</span></span>`;
 const select = ({ value, open, cls = '' } = {}) => field(`field--default ${cls}${open ? 'field--focused ' : ''}field--rounded field--select`, `<div class="select">${value ? `<div class="select__selected">${value}</div>` : '<div class="select__placeholder">Сортировка</div>'}</div>`, { right: chevron(open), after: open ? list(value ? 0 : -1) : '' }).replace('<div class="field', '<div tabindex="0" class="field');
 probe('select', 'default', 'Select render function; chevron and list markup as in the feed sorting menu on the site', {
-  closed: { html: select() }, hover: { html: select(), act: 'hover', target: '.field__wrapper' }, open: { html: select({ open: true }), act: 'focus', target: '.field', union: '.popover' },
-  selected: { html: select({ value: 'Сначала новые' }) }, 'open-selected': { html: select({ value: 'Сначала новые', open: true }), act: 'focus', target: '.field', union: '.popover' },
+  closed: { html: select() }, hover: { html: select(), act: 'hover', target: '.field__wrapper' }, open: { html: select({ open: true }), act: 'focus', byPointer: true, target: '.field', union: '.popover' },
+  selected: { html: select({ value: 'Сначала новые' }) }, 'open-selected': { html: select({ value: 'Сначала новые', open: true }), act: 'focus', byPointer: true, target: '.field', union: '.popover' },
   disabled: { html: select({ cls: 'field--disabled ' }) },
 }, { width: 320 });
 
@@ -158,6 +158,7 @@ site('post-card', 'image_bookmarked', 'home', `${CARD}:has(.block-media .andropo
   }, basis: 'Site element in the state ContentFooterButton renders for isLabelActive with iconActive bookmark_active',
 });
 site('post-card', 'video-still', 'home', `${CARD}:has(video)`, undefined, { widths: ALL });
+site('post-card', 'image_signed-in', 'home-signed-in', `${CARD}:has(.block-media .andropov-image):not(:has(video, .gallery))`, undefined, { widths: ALL });
 site('post-card', 'repost', 'reposts', `${CARD}:has(.content-repost-label)`);
 
 // CMP-17 News widget
@@ -190,10 +191,24 @@ site('header', 'signed-out_with-back-button', 'post', '.bar--top', undefined, { 
 site('header', 'signed-out_scrolled-down', 'scrolled-down', '.bar--top', undefined, { widths: [1440, 390] });
 site('header', 'signed-out_scrolled-up', 'scrolled-up', '.bar--top', undefined, { widths: [1440, 390] });
 
+site('header', 'signed-in', 'home-signed-in', '.bar--top', { default: {}, 'write-hover': { act: 'hover', widths: [1440], target: '.header .button--type-secondary' }, 'search-hover': { act: 'hover', widths: [1440], target: '.quick-search-button' }, 'bell-hover': { act: 'hover', widths: [1440], target: '.bell__button' }, 'account-hover': { act: 'hover', widths: [1440], target: '.account-button__inner' } }, { widths: ALL });
+site('header', 'signed-in_account-menu', 'account-menu', '.account-button', { open: {}, 'item-hover': { act: 'hover', target: '.account-menu button, .account-menu a[href]' } }, { union: '.account-button__menu' });
+site('header', 'signed-in_notifications-empty', 'notifications', '.bell', { open: {} }, { union: '.bell__popover' });
+
+// Search: asked for by the studio lead, not a SPEC.md component. The site has it only from 925 px up.
+site('search', 'button', 'home', '.quick-search-button', POINTER);
+const SEARCH = { union: '.quick-search__container, .quick-search__dropdown' };
+site('search', 'open_empty', 'search-empty', '.quick-search', undefined, SEARCH);
+site('search', 'open_loading', 'search-loading', '.quick-search', undefined, SEARCH);
+site('search', 'open_results', 'search-results', '.quick-search', { default: {}, 'option-hover': { act: 'hover', target: 'a.context-list-option' }, 'clear-hover': { act: 'hover', target: '.field__icon--right' } }, SEARCH);
+site('search', 'open_no-results', 'search-no-results', '.quick-search', undefined, SEARCH);
+site('search', 'open_recent', 'search-recent', '.quick-search', { default: {}, 'option-hover': { act: 'hover', target: 'a.context-list-option' }, 'clear-recent-hover': { act: 'hover', target: '.quick-search-dropdown__heading .link-button' } }, SEARCH);
+
 // CMP-21 Sidebar navigation. Item classes are hashed, so items are found by role and position.
 const NAV = '.aside--left a[href]:has(> .icon):has(> span)';
 site('sidebar-navigation', 'signed-out', 'home', '.aside--left', undefined);
 site('sidebar-navigation', 'signed-out_sections-expanded', 'sidebar-expanded', '.aside--left');
+site('sidebar-navigation', 'signed-in', 'home-signed-in', '.aside--left', undefined);
 site('sidebar-navigation', 'item_active', 'home', `${NAV}[href="/popular"]`, POINTER);
 site('sidebar-navigation', 'item', 'home', `${NAV}:not([href="/popular"])`, POINTER);
 site('sidebar-navigation', 'section-header', 'home', '.aside--left button[aria-expanded]', POINTER);
@@ -201,17 +216,19 @@ site('sidebar-navigation', 'section-header', 'home', '.aside--left button[aria-e
 // CMP-22 Tab bar
 site('tab-bar', 'active-item', 'home', '.tabbar', { default: {}, 'item-pressed': { act: 'press', target: '.tabbar__item:not(.tabbar__item--active)' } }, { widths: [390, 768] });
 site('tab-bar', 'default', 'subsite', '.tabbar', undefined, { widths: [390, 768] });
+site('tab-bar', 'signed-in_active-item', 'home-signed-in', '.tabbar', undefined, { widths: [390, 768] });
 
 export default defs;
 
 // Things that were looked for and are not captured. Written to baseline/gaps.json and shown by coverage.mjs.
 export const GAPS = {
-  slider: [{ variant: 'all (minimum, middle, maximum, pressed, step marks)', reason: 'Not on any public page, and none of the site scripts available signed out contains its markup. Only its CSS rules exist (authored-rules.css). Building it would mean guessing the DOM. Needs the signed-in /settings page (B-2, B-3).' }],
-  header: [{ variant: 'signed in', reason: 'Needs the demo account (B-2)' }, { variant: 'login, write and search hover at 768 and 390 px', reason: 'The site shows only the logo there' }],
-  'sidebar-navigation': [{ variant: 'signed in', reason: 'Needs the demo account (B-2)' }, { variant: '768 and 390 px', reason: 'The site hides the left column below 925 px' }],
+  slider: [{ variant: 'all (minimum, middle, maximum, pressed, step marks)', reason: 'Not on any public page, and none of the site scripts available signed out contains its markup. Only its CSS rules exist (authored-rules.css). Building it would mean guessing the DOM. The demo account can open /settings, but robots.txt disallows it, so it needs the client approval in B-3.' }],
+  header: [{ variant: 'signed in, with unread notifications', reason: 'The demo account has none' }, { variant: 'login, write and search hover at 768 and 390 px', reason: 'The site shows only the logo there' }],
+  'sidebar-navigation': [{ variant: '768 and 390 px', reason: 'The site hides the left column below 925 px' }],
   textarea: [{ variant: 'height while typing', reason: 'Set by script; only the CSS minimum is measured' }],
   'link-button': [{ variant: 'large', reason: 'The script accepts size "large" (24 px icon), but the site CSS has no link-button--large rule' }],
   'popover-menu': [{ variant: 'with-selected-item at 768 and 390 px', reason: 'The site hides the sorting menu that shows it below 925 px' }],
   checkbox: [{ variant: 'focus', reason: 'The input is visibility:hidden, so it cannot receive focus' }],
-  screens: [{ variant: 'SCR-4, SCR-5, SCR-6', reason: 'Signed-in screens need the demo account and written approval (B-2, B-3)' }],
+  search: [{ variant: '768 and 390 px', reason: 'The site has no quick search below 925 px; its tab bar links to /discovery instead' }, { variant: 'full results page (/discovery)', reason: 'robots.txt disallows it' }, { variant: 'AI search option', reason: 'The site did not offer it signed out' }],
+  screens: [{ variant: 'SCR-5, SCR-6', reason: 'robots.txt disallows /settings and /editor, so they need the client approval in B-3' }],
 };

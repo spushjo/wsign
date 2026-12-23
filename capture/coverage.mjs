@@ -29,6 +29,8 @@ const SPEC = {
   'CMP-20 Header': ['header', { 'signed out': ['signed-out/default'], 'signed in': ['signed-in/default'] }],
   'CMP-21 Sidebar navigation': ['sidebar-navigation', { 'signed out': ['signed-out/default'], 'signed in': ['signed-in/default'], 'active item': ['item_active/default'] }],
   'CMP-22 Tab bar': ['tab-bar', { default: ['default/default@390'], 'active item': ['active-item/default@390'] }],
+  // Not in SPEC.md: requested by the studio lead.
+  'Search (no SPEC ID)': ['search', { button: ['button/default', 'button/hover'], empty: ['open_empty/default'], loading: ['open_loading/default'], results: ['open_results/default', 'open_results/option-hover'], 'no results': ['open_no-results/default'], 'recent items': ['open_recent/default'] }],
 };
 const gaps = readJson(path.join(BASELINE, 'gaps.json'));
 const root = path.join(BASELINE, 'components');
@@ -65,7 +67,7 @@ for (const [label, [dir, want]] of Object.entries(SPEC)) {
 }
 const screens = fs.readdirSync(path.join(BASELINE, 'screens')).filter((f) => f.endsWith('.png'));
 const lines = ['# Baseline coverage', '', 'Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records come from elements dtf.ru rendered; "probe" records from elements built with its own classes and markup.', '',
-  '| Component | Spec minimum met | Variants | Records (site / probe) | States captured | Missing, and why |', '|---|---|---|---|---|---|',
+  '| Component | Minimum met | Variants | Records (site / probe) | States captured | Missing, and why |', '|---|---|---|---|---|---|',
   ...rows.map((r) => `| ${r.label} | ${r.required} | ${r.variants} | ${r.records} (${r.site} / ${r.probe}) | ${r.states.join(', ') || 'none'} | ${[...r.known.map((k) => `**${k.variant}**: ${k.reason}`), ...r.failed.map((f) => `**${f.variant}/${f.state} ${f.width} ${f.mode ?? ''}**: ${f.reason}`), ...r.broken].join('<br>') || 'Nothing'} |`), '',
   `Screens: ${screens.length} of 36 images (${[...new Set(screens.map((s) => s.slice(0, 5)))].join(', ')}). ${(gaps.known.screens ?? []).map((k) => `Missing ${k.variant}: ${k.reason}.`).join(' ')}`, ''];
 fs.writeFileSync(path.join(BASELINE, 'COVERAGE.md'), lines.join('\n'));

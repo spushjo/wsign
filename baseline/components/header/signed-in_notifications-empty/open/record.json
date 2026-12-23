@@ -1,0 +1,120 @@
+{
+ "component": "header",
+ "variant": "signed-in_notifications-empty",
+ "state": "open",
+ "source": "site",
+ "page": "https://dtf.ru/",
+ "selector": ".bell",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 1096,
+    "y": 37,
+    "width": 40,
+    "height": 40
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 759,
+      "y": 2,
+      "width": 391,
+      "height": 354
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 759,
+      "y": 2,
+      "width": 391,
+      "height": 354
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 1096,
+    "y": 37,
+    "width": 40,
+    "height": 40
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 759,
+      "y": 2,
+      "width": 391,
+      "height": 354
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 759,
+      "y": 2,
+      "width": 391,
+      "height": 354
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "1440": "outer.html"
+ },
+ "corners": {
+  "1440": [
+   {
+    "class": "notifications-popover bell__popover modal-toggle-surface",
+    "supported": {
+     "cornerShape": "superellipse(1.3)",
+     "borderRadius": "28.656px"
+    },
+    "notSupported": {
+     "borderRadius": "24px"
+    }
+   },
+   {
+    "class": "notifications notifications--compact",
+    "supported": {
+     "cornerShape": "superellipse(1.3)",
+     "borderRadius": "28.656px"
+    },
+    "notSupported": {
+     "borderRadius": "24px"
+    }
+   },
+   {
+    "class": "navbar",
+    "supported": {
+     "cornerShape": "superellipse(1.3)",
+     "borderRadius": "28.656px 28.656px 0px 0px"
+    },
+    "notSupported": {
+     "borderRadius": "24px 24px 0px 0px"
+    }
+   },
+   {
+    "class": "notifications__body",
+    "supported": {
+     "cornerShape": "superellipse(1.3)",
+     "borderRadius": "0px 0px 28.656px 28.656px"
+    },
+    "notSupported": {
+     "borderRadius": "0px 0px 24px 24px"
+    }
+   }
+  ]
+ }
+}

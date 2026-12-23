@@ -103,27 +103,7 @@
     "width": 103,
     "height": 18
    },
-   "styles": "styles.390.light.json",
-   "screenshots": {
-    "1x": {
-     "file": "390.light@1x.png",
-     "clip": {
-      "x": 40,
-      "y": 102,
-      "width": 119,
-      "height": 34
-     }
-    },
-    "2x": {
-     "file": "390.light@2x.png",
-     "clip": {
-      "x": 40,
-      "y": 102,
-      "width": 119,
-      "height": 34
-     }
-    }
-   }
+   "sameAs": 1440
   },
   {
    "width": 390,
@@ -138,7 +118,6 @@
   }
  ],
  "html": {
-  "390": "outer.html",
   "1440": "outer.html"
  }
 }

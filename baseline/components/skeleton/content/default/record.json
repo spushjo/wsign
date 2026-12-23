@@ -22,7 +22,7 @@
      "file": "1440.light@1x.png",
      "clip": {
       "x": 342,
-      "y": 530,
+      "y": 318,
       "width": 656,
       "height": 264
      }
@@ -31,7 +31,7 @@
      "file": "1440.light@2x.png",
      "clip": {
       "x": 342,
-      "y": 530,
+      "y": 318,
       "width": 656,
       "height": 264
      }
@@ -53,7 +53,7 @@
      "file": "1440.dark@1x.png",
      "clip": {
       "x": 342,
-      "y": 530,
+      "y": 318,
       "width": 656,
       "height": 264
      }
@@ -62,7 +62,7 @@
      "file": "1440.dark@2x.png",
      "clip": {
       "x": 342,
-      "y": 530,
+      "y": 318,
       "width": 656,
       "height": 264
      }

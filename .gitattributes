@@ -1,2 +1,5 @@
 # Hashes in baseline/manifest.json cover exact bytes: no line-ending conversion.
 baseline/** -text
+# The self-test edits these files by exact text. Fixtures are compared by SHA-256.
+checks/** text=auto eol=lf
+checks/fixtures/** -text

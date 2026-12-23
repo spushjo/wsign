@@ -1,0 +1,294 @@
+{
+ "screen": "SCR-2",
+ "width": 1440,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 1440,
+  "height": 2700
+ },
+ "instances": [
+  {
+   "component": "header",
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 60
+  },
+  {
+   "component": "button",
+   "x": 359,
+   "y": 9,
+   "width": 42,
+   "height": 42
+  },
+  {
+   "component": "search",
+   "x": 1079,
+   "y": 10,
+   "width": 40,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 1131,
+   "y": 9,
+   "width": 136,
+   "height": 42
+  },
+  {
+   "component": "button",
+   "x": 1279,
+   "y": 9,
+   "width": 81,
+   "height": 42
+  },
+  {
+   "component": "sidebar-navigation",
+   "x": 80,
+   "y": 60,
+   "width": 220,
+   "height": 840
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 96,
+   "width": 208,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 871,
+   "y": 102,
+   "width": 99,
+   "height": 28
+  },
+  {
+   "component": "skeleton",
+   "x": 1066,
+   "y": 98,
+   "width": 56,
+   "height": 56
+  },
+  {
+   "component": "skeleton",
+   "x": 1134,
+   "y": 110,
+   "width": 200,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 1134,
+   "y": 130,
+   "width": 200,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 1066,
+   "y": 166,
+   "width": 268,
+   "height": 34
+  },
+  {
+   "component": "author",
+   "x": 1066,
+   "y": 276,
+   "width": 268,
+   "height": 36
+  },
+  {
+   "component": "author",
+   "x": 1066,
+   "y": 414,
+   "width": 268,
+   "height": 36
+  }
+ ],
+ "icons": [
+  {
+   "icon": "cross",
+   "x": 1340,
+   "y": 13,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "chevron_left_big",
+   "x": 368,
+   "y": 18,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "search_enhanced",
+   "x": 1087,
+   "y": 18,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "pen",
+   "x": 1143,
+   "y": 18,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "feed",
+   "x": 102,
+   "y": 88,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "clock",
+   "x": 102,
+   "y": 140,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "my_feed",
+   "x": 102,
+   "y": 192,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "messenger",
+   "x": 102,
+   "y": 296,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "discovery",
+   "x": 102,
+   "y": 348,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "chatgpt",
+   "x": 102,
+   "y": 452,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "courses",
+   "x": 102,
+   "y": 504,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "marketplace",
+   "x": 102,
+   "y": 556,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "chevron_down",
+   "x": 102,
+   "y": 1336,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "info",
+   "x": 102,
+   "y": 1492,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "rules",
+   "x": 102,
+   "y": 1544,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "star",
+   "x": 102,
+   "y": 1596,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "palette",
+   "x": 102,
+   "y": 1648,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "apple",
+   "x": 94,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "google_play",
+   "x": 132,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "app_gallery",
+   "x": 170,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "ru_store",
+   "x": 208,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "pen_solid",
+   "x": 564,
+   "y": 121,
+   "width": 12,
+   "height": 12
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 878,
+   "y": 175.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "reaction_like",
+   "x": 598,
+   "y": 862,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 660,
+   "y": 862,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 722,
+   "y": 862,
+   "width": 20,
+   "height": 20
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "screen": "SCR-2",
+ "width": 768,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 768,
+  "height": 3072
+ },
+ "instances": [
+  {
+   "component": "header",
+   "x": 0,
+   "y": 0,
+   "width": 768,
+   "height": 102
+  },
+  {
+   "component": "button",
+   "x": 0,
+   "y": 51,
+   "width": 42,
+   "height": 42
+  },
+  {
+   "component": "author",
+   "x": 84,
+   "y": 138,
+   "width": 208,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 585,
+   "y": 144,
+   "width": 99,
+   "height": 28
+  },
+  {
+   "component": "tab-bar",
+   "x": 20,
+   "y": 964,
+   "width": 728,
+   "height": 50
+  }
+ ],
+ "icons": [
+  {
+   "icon": "cross",
+   "x": 728,
+   "y": 13,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "chevron_left_big",
+   "x": 9,
+   "y": 60,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "pen_solid",
+   "x": 278,
+   "y": 163,
+   "width": 12,
+   "height": 12
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 592,
+   "y": 217.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "reaction_like",
+   "x": 312,
+   "y": 926,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 374,
+   "y": 926,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 436,
+   "y": 926,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "home_thin",
+   "x": 66.656,
+   "y": 975,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "search_thin",
+   "x": 187.984,
+   "y": 975,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "eyes",
+   "x": 311.328,
+   "y": 977,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "bell_thin",
+   "x": 430.656,
+   "y": 975,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "messenger_thin",
+   "x": 551.984,
+   "y": 975,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "login_thin",
+   "x": 673.328,
+   "y": 975,
+   "width": 28,
+   "height": 28
+  }
+ ]
+}

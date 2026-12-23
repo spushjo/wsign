@@ -1,0 +1,721 @@
+{
+ "screen": "SCR-3",
+ "width": 1440,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 1440,
+  "height": 2700
+ },
+ "instances": [
+  {
+   "component": "header",
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 60
+  },
+  {
+   "component": "button",
+   "x": 359,
+   "y": 9,
+   "width": 42,
+   "height": 42
+  },
+  {
+   "component": "search",
+   "x": 1079,
+   "y": 10,
+   "width": 40,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 1131,
+   "y": 9,
+   "width": 136,
+   "height": 42
+  },
+  {
+   "component": "button",
+   "x": 1279,
+   "y": 9,
+   "width": 81,
+   "height": 42
+  },
+  {
+   "component": "sidebar-navigation",
+   "x": 80,
+   "y": 60,
+   "width": 220,
+   "height": 840
+  },
+  {
+   "component": "subsite-card",
+   "x": 350,
+   "y": 76,
+   "width": 640,
+   "height": 398
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 244,
+   "width": 90,
+   "height": 90
+  },
+  {
+   "component": "button",
+   "x": 807,
+   "y": 300,
+   "width": 121,
+   "height": 34
+  },
+  {
+   "component": "button",
+   "x": 936,
+   "y": 300,
+   "width": 34,
+   "height": 34
+  },
+  {
+   "component": "icon-button",
+   "x": 938,
+   "y": 498,
+   "width": 32,
+   "height": 32
+  },
+  {
+   "component": "post-card",
+   "x": 350,
+   "y": 542,
+   "width": 640,
+   "height": 639
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 562,
+   "width": 191,
+   "height": 40
+  },
+  {
+   "component": "link-button",
+   "x": 370,
+   "y": 1045,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "reaction-item",
+   "x": 370,
+   "y": 1091,
+   "width": 67,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 445,
+   "y": 1091,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 511,
+   "y": 1091,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 577,
+   "y": 1091,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 643,
+   "y": 1091,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 700,
+   "y": 1091,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 757,
+   "y": 1091,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 814,
+   "y": 1091,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 871,
+   "y": 1091,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 937,
+   "y": 1091,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "component": "skeleton",
+   "x": 350,
+   "y": 1194,
+   "width": 640,
+   "height": 248
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1212,
+   "width": 40,
+   "height": 40
+  },
+  {
+   "component": "skeleton",
+   "x": 420,
+   "y": 1216,
+   "width": 99,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 420,
+   "y": 1238,
+   "width": 123,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 551,
+   "y": 1238,
+   "width": 27,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1274,
+   "width": 508.5,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1296,
+   "width": 435.047,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1326,
+   "width": 316.391,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1348,
+   "width": 423.75,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1370,
+   "width": 508.5,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1392,
+   "width": 395.5,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1414,
+   "width": 113,
+   "height": 10
+  },
+  {
+   "component": "post-card",
+   "x": 350,
+   "y": 1443,
+   "width": 640,
+   "height": 665
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 1463,
+   "width": 162,
+   "height": 40
+  },
+  {
+   "component": "link-button",
+   "x": 370,
+   "y": 1972,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "reaction-item",
+   "x": 370,
+   "y": 2018,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 436,
+   "y": 2018,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 502,
+   "y": 2018,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 568,
+   "y": 2018,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 625,
+   "y": 2018,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 682,
+   "y": 2018,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 739,
+   "y": 2018,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 796,
+   "y": 2018,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 853,
+   "y": 2018,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 910,
+   "y": 2018,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "component": "post-card",
+   "x": 350,
+   "y": 2109,
+   "width": 640,
+   "height": 757
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 2129,
+   "width": 129,
+   "height": 40
+  },
+  {
+   "component": "link-button",
+   "x": 370,
+   "y": 2690,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "skeleton",
+   "x": 1066,
+   "y": 98,
+   "width": 56,
+   "height": 56
+  },
+  {
+   "component": "skeleton",
+   "x": 1134,
+   "y": 110,
+   "width": 200,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 1134,
+   "y": 130,
+   "width": 200,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 1066,
+   "y": 166,
+   "width": 268,
+   "height": 34
+  },
+  {
+   "component": "author",
+   "x": 1066,
+   "y": 276,
+   "width": 268,
+   "height": 36
+  },
+  {
+   "component": "author",
+   "x": 1066,
+   "y": 414,
+   "width": 268,
+   "height": 36
+  }
+ ],
+ "icons": [
+  {
+   "icon": "cross",
+   "x": 1340,
+   "y": 13,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "chevron_left_big",
+   "x": 368,
+   "y": 18,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "search_enhanced",
+   "x": 1087,
+   "y": 18,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "pen",
+   "x": 1143,
+   "y": 18,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "feed",
+   "x": 102,
+   "y": 88,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "clock",
+   "x": 102,
+   "y": 140,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "my_feed",
+   "x": 102,
+   "y": 192,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "messenger",
+   "x": 102,
+   "y": 296,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "discovery",
+   "x": 102,
+   "y": 348,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "chatgpt",
+   "x": 102,
+   "y": 452,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "courses",
+   "x": 102,
+   "y": 504,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "marketplace",
+   "x": 102,
+   "y": 556,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "chevron_down",
+   "x": 102,
+   "y": 1336,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "info",
+   "x": 102,
+   "y": 1492,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "rules",
+   "x": 102,
+   "y": 1544,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "star",
+   "x": 102,
+   "y": 1596,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "palette",
+   "x": 102,
+   "y": 1648,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "apple",
+   "x": 94,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "google_play",
+   "x": 132,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "app_gallery",
+   "x": 170,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "ru_store",
+   "x": 208,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "dots",
+   "x": 943,
+   "y": 307,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "sort",
+   "x": 942,
+   "y": 502,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 734,
+   "y": 615.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 543,
+   "y": 1049,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 942,
+   "y": 1096,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 370,
+   "y": 1138,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "bookmark",
+   "x": 444,
+   "y": 1138,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 510,
+   "y": 1138,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "gift",
+   "x": 558,
+   "y": 1138,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "repost",
+   "x": 816,
+   "y": 1138,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "eye",
+   "x": 919,
+   "y": 1138,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 812,
+   "y": 1542.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 543,
+   "y": 1976,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 915,
+   "y": 2023,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 370,
+   "y": 2065,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "bookmark",
+   "x": 444,
+   "y": 2065,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 510,
+   "y": 2065,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "gift",
+   "x": 558,
+   "y": 2065,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "eye",
+   "x": 915,
+   "y": 2065,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 468,
+   "y": 2234.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 543,
+   "y": 2694,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "chevron_up_big",
+   "x": 16,
+   "y": 856,
+   "width": 20,
+   "height": 20
+  }
+ ]
+}

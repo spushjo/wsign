@@ -1,0 +1,238 @@
+{
+ "screen": "SCR-6",
+ "width": 390,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 390,
+  "height": 844
+ },
+ "instances": [
+  {
+   "component": "header",
+   "x": 0,
+   "y": 0,
+   "width": 390,
+   "height": 102
+  },
+  {
+   "component": "skeleton",
+   "x": 28,
+   "y": 150,
+   "width": 64,
+   "height": 64
+  },
+  {
+   "component": "skeleton",
+   "x": 104,
+   "y": 166,
+   "width": 258,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 104,
+   "y": 186,
+   "width": 200,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 28,
+   "y": 228,
+   "width": 334,
+   "height": 34
+  },
+  {
+   "component": "icon-button",
+   "x": 342,
+   "y": 314,
+   "width": 32,
+   "height": 32
+  },
+  {
+   "component": "news-widget",
+   "x": 0,
+   "y": 358,
+   "width": 390,
+   "height": 430
+  },
+  {
+   "component": "post-card",
+   "x": 0,
+   "y": 796,
+   "width": 390,
+   "height": 529.359
+  },
+  {
+   "component": "author",
+   "x": 16,
+   "y": 812,
+   "width": 191,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 310,
+   "y": 818,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "component": "icon-button",
+   "x": 346,
+   "y": 819,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "component": "button",
+   "x": 326,
+   "y": 728,
+   "width": 48,
+   "height": 48
+  },
+  {
+   "component": "tab-bar",
+   "x": 16,
+   "y": 786,
+   "width": 358,
+   "height": 50
+  },
+  {
+   "component": "author",
+   "x": 52,
+   "y": 8,
+   "width": 124,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 332,
+   "y": 11,
+   "width": 34,
+   "height": 34
+  }
+ ],
+ "icons": [
+  {
+   "icon": "sort",
+   "x": 346,
+   "y": 318,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "comment",
+   "x": 178,
+   "y": 436,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "comment",
+   "x": 16,
+   "y": 526,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "comment",
+   "x": 180,
+   "y": 616,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "comment",
+   "x": 97,
+   "y": 706,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "chevron_down",
+   "x": 132,
+   "y": 746,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 316,
+   "y": 823.5,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "dots",
+   "x": 352,
+   "y": 825,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "pen",
+   "x": 338,
+   "y": 740,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "home_thin",
+   "x": 31.828,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "search_thin",
+   "x": 91.484,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "eyes",
+   "x": 153.156,
+   "y": 799,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "bell_thin",
+   "x": 210.828,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "messenger_thin",
+   "x": 270.484,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "chevron_left_big",
+   "x": 16,
+   "y": 16,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "chevron_down",
+   "x": 159,
+   "y": 31,
+   "width": 17,
+   "height": 17
+  },
+  {
+   "icon": "arrow_up",
+   "x": 339,
+   "y": 18,
+   "width": 20,
+   "height": 20
+  }
+ ]
+}

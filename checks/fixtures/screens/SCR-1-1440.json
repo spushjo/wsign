@@ -1,0 +1,854 @@
+{
+ "screen": "SCR-1",
+ "width": 1440,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 1440,
+  "height": 2700
+ },
+ "instances": [
+  {
+   "component": "header",
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 60
+  },
+  {
+   "component": "search",
+   "x": 1079,
+   "y": 10,
+   "width": 40,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 1131,
+   "y": 9,
+   "width": 136,
+   "height": 42
+  },
+  {
+   "component": "button",
+   "x": 1279,
+   "y": 9,
+   "width": 81,
+   "height": 42
+  },
+  {
+   "component": "sidebar-navigation",
+   "x": 80,
+   "y": 60,
+   "width": 220,
+   "height": 840
+  },
+  {
+   "component": "news-widget",
+   "x": 350,
+   "y": 110,
+   "width": 640,
+   "height": 326
+  },
+  {
+   "component": "post-card",
+   "x": 350,
+   "y": 444,
+   "width": 640,
+   "height": 639
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 464,
+   "width": 191,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 871,
+   "y": 470,
+   "width": 99,
+   "height": 28
+  },
+  {
+   "component": "link-button",
+   "x": 370,
+   "y": 947,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "reaction-item",
+   "x": 370,
+   "y": 993,
+   "width": 67,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 445,
+   "y": 993,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 511,
+   "y": 993,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 577,
+   "y": 993,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 643,
+   "y": 993,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 700,
+   "y": 993,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 757,
+   "y": 993,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 814,
+   "y": 993,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 871,
+   "y": 993,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 937,
+   "y": 993,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "component": "skeleton",
+   "x": 350,
+   "y": 1096,
+   "width": 640,
+   "height": 248
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1114,
+   "width": 40,
+   "height": 40
+  },
+  {
+   "component": "skeleton",
+   "x": 420,
+   "y": 1118,
+   "width": 99,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 420,
+   "y": 1140,
+   "width": 123,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 551,
+   "y": 1140,
+   "width": 27,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1176,
+   "width": 508.5,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1198,
+   "width": 435.047,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1228,
+   "width": 316.391,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1250,
+   "width": 423.75,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1272,
+   "width": 508.5,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1294,
+   "width": 395.5,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 370,
+   "y": 1316,
+   "width": 113,
+   "height": 10
+  },
+  {
+   "component": "post-card",
+   "x": 350,
+   "y": 1345,
+   "width": 640,
+   "height": 715
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 1365,
+   "width": 208,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 871,
+   "y": 1371,
+   "width": 99,
+   "height": 28
+  },
+  {
+   "component": "link-button",
+   "x": 370,
+   "y": 1874,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "reaction-item",
+   "x": 370,
+   "y": 1920,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 436,
+   "y": 1920,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 502,
+   "y": 1920,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 559,
+   "y": 1920,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 616,
+   "y": 1920,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 673,
+   "y": 1920,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 730,
+   "y": 1920,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 787,
+   "y": 1920,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 2009,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "component": "post-card",
+   "x": 350,
+   "y": 2061,
+   "width": 640,
+   "height": 679
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 2081,
+   "width": 175,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 871,
+   "y": 2087,
+   "width": 99,
+   "height": 28
+  },
+  {
+   "component": "link-button",
+   "x": 370,
+   "y": 2564,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "reaction-item",
+   "x": 370,
+   "y": 2610,
+   "width": 67,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 445,
+   "y": 2610,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 511,
+   "y": 2610,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 577,
+   "y": 2610,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 634,
+   "y": 2610,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 691,
+   "y": 2610,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 748,
+   "y": 2610,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 805,
+   "y": 2610,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 862,
+   "y": 2610,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 919,
+   "y": 2610,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "component": "author",
+   "x": 370,
+   "y": 2694,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "component": "skeleton",
+   "x": 1066,
+   "y": 98,
+   "width": 56,
+   "height": 56
+  },
+  {
+   "component": "skeleton",
+   "x": 1134,
+   "y": 110,
+   "width": 200,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 1134,
+   "y": 130,
+   "width": 200,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 1066,
+   "y": 166,
+   "width": 268,
+   "height": 34
+  },
+  {
+   "component": "author",
+   "x": 1066,
+   "y": 276,
+   "width": 268,
+   "height": 36
+  },
+  {
+   "component": "author",
+   "x": 1066,
+   "y": 414,
+   "width": 268,
+   "height": 36
+  }
+ ],
+ "icons": [
+  {
+   "icon": "cross",
+   "x": 1340,
+   "y": 13,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "search_enhanced",
+   "x": 1087,
+   "y": 18,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "pen",
+   "x": 1143,
+   "y": 18,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "feed",
+   "x": 102,
+   "y": 88,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "clock",
+   "x": 102,
+   "y": 140,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "my_feed",
+   "x": 102,
+   "y": 192,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "messenger",
+   "x": 102,
+   "y": 296,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "discovery",
+   "x": 102,
+   "y": 348,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "chatgpt",
+   "x": 102,
+   "y": 452,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "courses",
+   "x": 102,
+   "y": 504,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "marketplace",
+   "x": 102,
+   "y": 556,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "chevron_down",
+   "x": 102,
+   "y": 1336,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "info",
+   "x": 102,
+   "y": 1492,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "rules",
+   "x": 102,
+   "y": 1544,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "star",
+   "x": 102,
+   "y": 1596,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "palette",
+   "x": 102,
+   "y": 1648,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "apple",
+   "x": 94,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "google_play",
+   "x": 132,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "app_gallery",
+   "x": 170,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "ru_store",
+   "x": 208,
+   "y": 1860,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "chevron_down",
+   "x": 451,
+   "y": 84,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "comment",
+   "x": 658,
+   "y": 162,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "comment",
+   "x": 413,
+   "y": 226,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "comment",
+   "x": 556,
+   "y": 290,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "comment",
+   "x": 589,
+   "y": 354,
+   "width": 16,
+   "height": 16
+  },
+  {
+   "icon": "chevron_down",
+   "x": 486,
+   "y": 394,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 734,
+   "y": 517.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 543,
+   "y": 951,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 942,
+   "y": 998,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 370,
+   "y": 1040,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "bookmark",
+   "x": 444,
+   "y": 1040,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 510,
+   "y": 1040,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "gift",
+   "x": 558,
+   "y": 1040,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "repost",
+   "x": 816,
+   "y": 1040,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "eye",
+   "x": 919,
+   "y": 1040,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "pen_solid",
+   "x": 564,
+   "y": 1390,
+   "width": 12,
+   "height": 12
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 878,
+   "y": 1444.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 543,
+   "y": 1878,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 792,
+   "y": 1925,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 370,
+   "y": 1967,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "bookmark",
+   "x": 444,
+   "y": 1967,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 510,
+   "y": 1967,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "gift",
+   "x": 558,
+   "y": 1967,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "eye",
+   "x": 919,
+   "y": 1967,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "pen_solid",
+   "x": 531,
+   "y": 2106,
+   "width": 12,
+   "height": 12
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 820,
+   "y": 2134.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 543,
+   "y": 2568,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 924,
+   "y": 2615,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 370,
+   "y": 2657,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "bookmark",
+   "x": 444,
+   "y": 2657,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 510,
+   "y": 2657,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "gift",
+   "x": 558,
+   "y": 2657,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "repost",
+   "x": 808,
+   "y": 2657,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "eye",
+   "x": 919,
+   "y": 2657,
+   "width": 20,
+   "height": 20
+  }
+ ]
+}

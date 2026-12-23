@@ -1,0 +1,595 @@
+{
+ "screen": "SCR-3",
+ "width": 390,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 390,
+  "height": 2532
+ },
+ "instances": [
+  {
+   "component": "header",
+   "x": 0,
+   "y": 0,
+   "width": 390,
+   "height": 102
+  },
+  {
+   "component": "button",
+   "x": 2,
+   "y": 51,
+   "width": 42,
+   "height": 42
+  },
+  {
+   "component": "subsite-card",
+   "x": 0,
+   "y": 102,
+   "width": 390,
+   "height": 341.875
+  },
+  {
+   "component": "author",
+   "x": 16,
+   "y": 191.875,
+   "width": 90,
+   "height": 90
+  },
+  {
+   "component": "button",
+   "x": 211,
+   "y": 247.875,
+   "width": 121,
+   "height": 34
+  },
+  {
+   "component": "button",
+   "x": 340,
+   "y": 247.875,
+   "width": 34,
+   "height": 34
+  },
+  {
+   "component": "icon-button",
+   "x": 342,
+   "y": 467.875,
+   "width": 32,
+   "height": 32
+  },
+  {
+   "component": "post-card",
+   "x": 0,
+   "y": 511.875,
+   "width": 390,
+   "height": 529.375
+  },
+  {
+   "component": "author",
+   "x": 16,
+   "y": 527.875,
+   "width": 191,
+   "height": 40
+  },
+  {
+   "component": "link-button",
+   "x": 16,
+   "y": 905.25,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "reaction-item",
+   "x": 16,
+   "y": 949.25,
+   "width": 67,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 91,
+   "y": 949.25,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 157,
+   "y": 949.25,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 223,
+   "y": 949.25,
+   "width": 67,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 298,
+   "y": 949.25,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "component": "skeleton",
+   "x": 0,
+   "y": 1054.25,
+   "width": 390,
+   "height": 248
+  },
+  {
+   "component": "skeleton",
+   "x": 16,
+   "y": 1072.25,
+   "width": 40,
+   "height": 40
+  },
+  {
+   "component": "skeleton",
+   "x": 66,
+   "y": 1076.25,
+   "width": 99,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 66,
+   "y": 1098.25,
+   "width": 123,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 197,
+   "y": 1098.25,
+   "width": 27,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 16,
+   "y": 1134.25,
+   "width": 294.297,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 16,
+   "y": 1156.25,
+   "width": 251.781,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 16,
+   "y": 1186.25,
+   "width": 183.109,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 16,
+   "y": 1208.25,
+   "width": 245.25,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 16,
+   "y": 1230.25,
+   "width": 294.297,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 16,
+   "y": 1252.25,
+   "width": 228.891,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 16,
+   "y": 1274.25,
+   "width": 65.391,
+   "height": 10
+  },
+  {
+   "component": "post-card",
+   "x": 0,
+   "y": 1303.25,
+   "width": 390,
+   "height": 555.375
+  },
+  {
+   "component": "author",
+   "x": 16,
+   "y": 1319.25,
+   "width": 162,
+   "height": 40
+  },
+  {
+   "component": "link-button",
+   "x": 16,
+   "y": 1722.625,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "reaction-item",
+   "x": 16,
+   "y": 1766.625,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 82,
+   "y": 1766.625,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 148,
+   "y": 1766.625,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 214,
+   "y": 1766.625,
+   "width": 49,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 271,
+   "y": 1766.625,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 337,
+   "y": 1766.625,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "component": "post-card",
+   "x": 0,
+   "y": 1859.625,
+   "width": 390,
+   "height": 683.375
+  },
+  {
+   "component": "author",
+   "x": 16,
+   "y": 1875.625,
+   "width": 129,
+   "height": 40
+  },
+  {
+   "component": "link-button",
+   "x": 16,
+   "y": 2357,
+   "width": 193,
+   "height": 26
+  },
+  {
+   "component": "reaction-item",
+   "x": 16,
+   "y": 2401,
+   "width": 67,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 91,
+   "y": 2401,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 157,
+   "y": 2401,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 223,
+   "y": 2401,
+   "width": 58,
+   "height": 30
+  },
+  {
+   "component": "reaction-item",
+   "x": 289,
+   "y": 2401,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "component": "author",
+   "x": 16,
+   "y": 2490,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "component": "button",
+   "x": 326,
+   "y": 728,
+   "width": 48,
+   "height": 48
+  },
+  {
+   "component": "tab-bar",
+   "x": 16,
+   "y": 786,
+   "width": 358,
+   "height": 50
+  }
+ ],
+ "icons": [
+  {
+   "icon": "chevron_left_big",
+   "x": 11,
+   "y": 60,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "dots",
+   "x": 347,
+   "y": 254.875,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "sort",
+   "x": 346,
+   "y": 471.875,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 100,
+   "y": 607.375,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 189,
+   "y": 909.25,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 303,
+   "y": 954.25,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 16,
+   "y": 996.25,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "bookmark",
+   "x": 83.984,
+   "y": 996.25,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 143.969,
+   "y": 996.25,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "gift",
+   "x": 185.953,
+   "y": 996.25,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "repost",
+   "x": 273,
+   "y": 996.25,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "eye",
+   "x": 323,
+   "y": 996.25,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 304,
+   "y": 1424.75,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 189,
+   "y": 1726.625,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 342,
+   "y": 1771.625,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 16,
+   "y": 1813.625,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "bookmark",
+   "x": 83.984,
+   "y": 1813.625,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 143.969,
+   "y": 1813.625,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "gift",
+   "x": 185.953,
+   "y": 1813.625,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "eye",
+   "x": 319,
+   "y": 1813.625,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 336,
+   "y": 2007.125,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "chevron_down",
+   "x": 189,
+   "y": 2361,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "plus",
+   "x": 294,
+   "y": 2406,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 16,
+   "y": 2448,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "bookmark",
+   "x": 83.984,
+   "y": 2448,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 143.969,
+   "y": 2448,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "gift",
+   "x": 185.953,
+   "y": 2448,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "repost",
+   "x": 273,
+   "y": 2448,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "eye",
+   "x": 323,
+   "y": 2448,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "pen",
+   "x": 338,
+   "y": 740,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "home_thin",
+   "x": 31.828,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "search_thin",
+   "x": 91.484,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "eyes",
+   "x": 153.156,
+   "y": 799,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "bell_thin",
+   "x": 210.828,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "messenger_thin",
+   "x": 270.484,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "login_thin",
+   "x": 330.156,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  }
+ ]
+}

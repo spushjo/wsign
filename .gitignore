@@ -4,3 +4,5 @@ capture/.cache/
 auth.json
 *.auth.json
 capture/.auth/
+reports/
+storybook-static/

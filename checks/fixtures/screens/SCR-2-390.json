@@ -1,0 +1,161 @@
+{
+ "screen": "SCR-2",
+ "width": 390,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 390,
+  "height": 2532
+ },
+ "instances": [
+  {
+   "component": "header",
+   "x": 0,
+   "y": 0,
+   "width": 390,
+   "height": 102
+  },
+  {
+   "component": "button",
+   "x": 2,
+   "y": 51,
+   "width": 42,
+   "height": 42
+  },
+  {
+   "component": "skeleton",
+   "x": 28,
+   "y": 150,
+   "width": 64,
+   "height": 64
+  },
+  {
+   "component": "skeleton",
+   "x": 104,
+   "y": 166,
+   "width": 258,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 104,
+   "y": 186,
+   "width": 200,
+   "height": 10
+  },
+  {
+   "component": "skeleton",
+   "x": 28,
+   "y": 228,
+   "width": 334,
+   "height": 34
+  },
+  {
+   "component": "author",
+   "x": 16,
+   "y": 318,
+   "width": 208,
+   "height": 40
+  },
+  {
+   "component": "button",
+   "x": 275,
+   "y": 324,
+   "width": 99,
+   "height": 28
+  },
+  {
+   "component": "tab-bar",
+   "x": 16,
+   "y": 786,
+   "width": 358,
+   "height": 50
+  }
+ ],
+ "icons": [
+  {
+   "icon": "chevron_left_big",
+   "x": 11,
+   "y": 60,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "pen_solid",
+   "x": 210,
+   "y": 343,
+   "width": 12,
+   "height": 12
+  },
+  {
+   "icon": "tick_redaction",
+   "x": 172,
+   "y": 449.5,
+   "width": 22,
+   "height": 22
+  },
+  {
+   "icon": "reaction_like",
+   "x": 123,
+   "y": 746,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "comment",
+   "x": 185,
+   "y": 746,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "reply",
+   "x": 247,
+   "y": 746,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "icon": "home_thin",
+   "x": 31.828,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "search_thin",
+   "x": 91.484,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "eyes",
+   "x": 153.156,
+   "y": 799,
+   "width": 24,
+   "height": 24
+  },
+  {
+   "icon": "bell_thin",
+   "x": 210.828,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "messenger_thin",
+   "x": 270.484,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  },
+  {
+   "icon": "login_thin",
+   "x": 330.156,
+   "y": 797,
+   "width": 28,
+   "height": 28
+  }
+ ]
+}

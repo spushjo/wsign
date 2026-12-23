@@ -27,7 +27,7 @@
    "selector": "[class*=\"banner-close\"]",
    "reason": "Ad slot (its close button is on the site; ad content is blocked)",
    "x": 0,
-   "y": 1352.375,
+   "y": 1326.375,
    "width": 390,
    "height": 260
   }

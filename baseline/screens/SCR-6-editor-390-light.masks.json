@@ -1,0 +1,27 @@
+{
+ "screen": "SCR-6",
+ "url": "https://dtf.ru/?modal=editor",
+ "width": 390,
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "mode": "light",
+ "deviceScaleFactor": 1,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 390,
+  "height": 844
+ },
+ "masks": [
+  {
+   "selector": "[class*=\"banner-close\"]",
+   "reason": "Ad slot (its close button is on the site; ad content is blocked)",
+   "x": 0,
+   "y": 102,
+   "width": 390,
+   "height": 200
+  }
+ ]
+}

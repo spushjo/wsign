@@ -1,0 +1,18 @@
+{
+ "screen": "SCR-6",
+ "url": "https://dtf.ru/?modal=editor",
+ "width": 768,
+ "viewport": {
+  "width": 768,
+  "height": 1024
+ },
+ "mode": "light",
+ "deviceScaleFactor": 1,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 768,
+  "height": 1024
+ },
+ "masks": []
+}

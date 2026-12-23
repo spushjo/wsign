@@ -13,10 +13,14 @@ Only `record.mjs` opens the site: one page at a time, two seconds apart, with ad
 refuses paths that robots.txt disallows and stops if the site blocks it. Every other script works from its recording
 in `.cache/` (not in git). A new live run replaces `baseline/` with today's site.
 
-Pages are recorded signed out, except the signed-in home feed. That one needs the demo account's session as a Playwright
+Pages are recorded signed out, except the signed-in home feed and the post editor. Those need the demo account's session as a Playwright
 storage state in `auth.json` at the repo root; without it those jobs are skipped. The site may replace the token on
 use, so the newest session is kept in `capture/.auth/`. Both are ignored by git and must stay so (SPEC.md REF-8). While
-signed in, the script blocks every request that could change the account.
+signed in, the script blocks every request that could change the account. The editor is opened through `/?modal=editor`
+(robots.txt disallows `/editor`), and nothing is typed in it.
+
+Record everything in one run. The site can deploy at any time, and `manifest.mjs` fails if the pages come from more than
+one build.
 
 ## What is in `baseline/`
 
@@ -54,9 +58,10 @@ signed in, the script blocks every request that could change the account.
 - Videos are stills of the first frame, stored as the poster. Image URLs in the HTML point to the site's CDN.
 - Computed `grid-template-columns` and `-rows` include automatic tracks (a menu option with a tick reads
   `180px 20px 20px`, but its CSS is `minmax(0, 1fr) 20px`). Take grid tracks from `css/`.
-- Quick search (`components/search/`) was added on request and has no ID in SPEC.md. Its loading state was held open by
+- The loading state of Search (CMP-23) was held open by
   delaying the API answer. Clearing the field and picking a result are not recorded as states.
 - Two offline runs give the same HTML, boxes and styles. About 5% of the PNGs differ slightly in blended colours and
   scaled images, so compare components by the measurements first.
+- `components/editor/` is not a component. It holds the static parts of SCR-6.
 - Relative times and counters are as they were at capture time.
 - Classes such as `_1jPJHnAB` in the captured HTML are build hashes. Never use them in component code.

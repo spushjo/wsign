@@ -29,8 +29,9 @@ const SPEC = {
   'CMP-20 Header': ['header', { 'signed out': ['signed-out/default'], 'signed in': ['signed-in/default'] }],
   'CMP-21 Sidebar navigation': ['sidebar-navigation', { 'signed out': ['signed-out/default'], 'signed in': ['signed-in/default'], 'active item': ['item_active/default'] }],
   'CMP-22 Tab bar': ['tab-bar', { default: ['default/default@390'], 'active item': ['active-item/default@390'] }],
-  // Not in SPEC.md: requested by the studio lead.
-  'Search (no SPEC ID)': ['search', { button: ['button/default', 'button/hover'], empty: ['open_empty/default'], loading: ['open_loading/default'], results: ['open_results/default', 'open_results/option-hover'], 'no results': ['open_no-results/default'], 'recent items': ['open_recent/default'] }],
+  'CMP-23 Search': ['search', { button: ['button/default', 'button/hover'], empty: ['open_empty/default'], loading: ['open_loading/default'], results: ['open_results/default', 'open_results/option-hover'], 'no results': ['open_no-results/default'], 'recent items': ['open_recent/default'] }],
+  // Not a component: static parts of a screen.
+  'SCR-6 Post editor': ['editor', { 'just opened at 3 widths': ['default/default@1440', 'default/default@768', 'default/default@390'] }],
 };
 const gaps = readJson(path.join(BASELINE, 'gaps.json'));
 const root = path.join(BASELINE, 'components');
@@ -69,7 +70,7 @@ const screens = fs.readdirSync(path.join(BASELINE, 'screens')).filter((f) => f.e
 const lines = ['# Baseline coverage', '', 'Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records come from elements dtf.ru rendered; "probe" records from elements built with its own classes and markup.', '',
   '| Component | Minimum met | Variants | Records (site / probe) | States captured | Missing, and why |', '|---|---|---|---|---|---|',
   ...rows.map((r) => `| ${r.label} | ${r.required} | ${r.variants} | ${r.records} (${r.site} / ${r.probe}) | ${r.states.join(', ') || 'none'} | ${[...r.known.map((k) => `**${k.variant}**: ${k.reason}`), ...r.failed.map((f) => `**${f.variant}/${f.state} ${f.width} ${f.mode ?? ''}**: ${f.reason}`), ...r.broken].join('<br>') || 'Nothing'} |`), '',
-  `Screens: ${screens.length} of 36 images (${[...new Set(screens.map((s) => s.slice(0, 5)))].join(', ')}). ${(gaps.known.screens ?? []).map((k) => `Missing ${k.variant}: ${k.reason}.`).join(' ')}`, ''];
+  `Screens: ${screens.length} of 30 images (${[...new Set(screens.map((s) => s.slice(0, 5)))].join(', ')}). `, ''];
 fs.writeFileSync(path.join(BASELINE, 'COVERAGE.md'), lines.join('\n'));
 console.log(lines.join('\n'));
 if (bad) { console.error(`${bad} unexplained gaps or broken records`); process.exitCode = 1; }

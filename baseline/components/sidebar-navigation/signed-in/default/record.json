@@ -74,6 +74,7 @@
   "1440": "outer.html"
  },
  "keyframes": {
+  "update-in": "@keyframes update-in { \n  0% { transform: scale(0); }\n  70% { transform: scale(1.4); }\n}",
   "_0qEj0pw2": "@keyframes _0qEj0pw2 { \n  0% { background-position: var(--effect-shine-start-x); }\n  60% { background-position: var(--effect-shine-end-x); }\n  100% { background-position: var(--effect-shine-end-x); }\n}"
  }
 }

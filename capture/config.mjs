@@ -20,8 +20,9 @@ export const PAGES = {
   post: '/cinema/5492054-film-obssesiya-populyarnyy-na-imdb',
   subsite: '/games',
   store: '/store',
+  editor: '/?modal=editor', // robots.txt disallows /editor, not this address
 };
-export const SCREENS = { home: 'SCR-1', post: 'SCR-2', subsite: 'SCR-3', 'home-signed-in': 'SCR-4' };
+export const SCREENS = { home: 'SCR-1', post: 'SCR-2', subsite: 'SCR-3', 'home-signed-in': 'SCR-4', editor: 'SCR-6' };
 export const PROVISIONAL = ['post', 'subsite'];
 
 // Demo account session (B-2): a Playwright storage state. Never committed (REF-8).
@@ -29,7 +30,7 @@ export const AUTH_FILE = path.resolve(here, '../auth.json');
 // The site replaces the refresh token as it is used, so the current session is kept here between runs. Also ignored by git.
 export const SESSION_FILE = path.join(here, '.auth/session.json');
 
-// Paths robots.txt disallows. The recorder refuses to navigate to them (B-3).
+// Paths robots.txt disallows. The recorder refuses to navigate to them.
 export const DISALLOWED = /^\/(my|notifications|editor|repost|bookmarks|drafts|auth|settings|plus|appearance|discovery|admin|m|cabinet|collectibles)(\/|$)|[?&](redesign|modal=auth|ref=|writing=|comment=)/;
 
 // Ads and analytics: never requested, so their fonts and styles never reach the page.

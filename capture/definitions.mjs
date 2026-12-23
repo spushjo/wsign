@@ -195,7 +195,7 @@ site('header', 'signed-in', 'home-signed-in', '.bar--top', { default: {}, 'write
 site('header', 'signed-in_account-menu', 'account-menu', '.account-button', { open: {}, 'item-hover': { act: 'hover', target: '.account-menu button, .account-menu a[href]' } }, { union: '.account-button__menu' });
 site('header', 'signed-in_notifications-empty', 'notifications', '.bell', { open: {} }, { union: '.bell__popover' });
 
-// Search: asked for by the studio lead, not a SPEC.md component. The site has it only from 925 px up.
+// CMP-23 Search. The site has it only from 925 px up.
 site('search', 'button', 'home', '.quick-search-button', POINTER);
 const SEARCH = { union: '.quick-search__container, .quick-search__dropdown' };
 site('search', 'open_empty', 'search-empty', '.quick-search', undefined, SEARCH);
@@ -218,11 +218,16 @@ site('tab-bar', 'active-item', 'home', '.tabbar', { default: {}, 'item-pressed':
 site('tab-bar', 'default', 'subsite', '.tabbar', undefined, { widths: [390, 768] });
 site('tab-bar', 'signed-in_active-item', 'home-signed-in', '.tabbar', undefined, { widths: [390, 768] });
 
+// SCR-6 Post editor: not a component, kept as data for the static parts of that screen
+site('editor', 'default', 'editor', '.modal-fullpage', undefined, { widths: ALL });
+site('editor', 'body-started', 'editor-body', '.modal-fullpage', { focus: { act: 'focus', target: '.ce-block ~ .ce-block [contenteditable="true"]' } }, { widths: ALL }); // its placeholder shows only with focus
+site('editor', 'insert-menu', 'editor-insert-menu', '.modal-fullpage');
+
 export default defs;
 
 // Things that were looked for and are not captured. Written to baseline/gaps.json and shown by coverage.mjs.
 export const GAPS = {
-  slider: [{ variant: 'all (minimum, middle, maximum, pressed, step marks)', reason: 'Not on any public page, and none of the site scripts available signed out contains its markup. Only its CSS rules exist (authored-rules.css). Building it would mean guessing the DOM. The demo account can open /settings, but robots.txt disallows it, so it needs the client approval in B-3.' }],
+  slider: [{ variant: 'all (minimum, middle, maximum, pressed, step marks)', reason: 'The site does not use it: none of the 113 scripts of the build of 2026-12-23, settings pages included, contains its markup. Only its CSS rules remain (authored-rules.css). Building it would mean guessing the DOM' }],
   header: [{ variant: 'signed in, with unread notifications', reason: 'The demo account has none' }, { variant: 'login, write and search hover at 768 and 390 px', reason: 'The site shows only the logo there' }],
   'sidebar-navigation': [{ variant: '768 and 390 px', reason: 'The site hides the left column below 925 px' }],
   textarea: [{ variant: 'height while typing', reason: 'Set by script; only the CSS minimum is measured' }],
@@ -230,5 +235,4 @@ export const GAPS = {
   'popover-menu': [{ variant: 'with-selected-item at 768 and 390 px', reason: 'The site hides the sorting menu that shows it below 925 px' }],
   checkbox: [{ variant: 'focus', reason: 'The input is visibility:hidden, so it cannot receive focus' }],
   search: [{ variant: '768 and 390 px', reason: 'The site has no quick search below 925 px; its tab bar links to /discovery instead' }, { variant: 'full results page (/discovery)', reason: 'robots.txt disallows it' }, { variant: 'AI search option', reason: 'The site did not offer it signed out' }],
-  screens: [{ variant: 'SCR-5, SCR-6', reason: 'robots.txt disallows /settings and /editor, so they need the client approval in B-3' }],
 };

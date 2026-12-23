@@ -12,7 +12,7 @@ Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records co
 | CMP-06 Select | 4/4 | 1 | 6 (0 / 6) | closed, disabled, hover, open, open-selected, selected | Nothing |
 | CMP-07 Checkbox | 3/3 | 2 | 8 (0 / 8) | default, disabled, hover, invalid | **focus**: The input is visibility:hidden, so it cannot receive focus |
 | CMP-08 Radio | 3/3 | 2 | 10 (0 / 10) | default, disabled, focus, hover, invalid | Nothing |
-| CMP-09 Slider | 0/5 | 0 | 0 (0 / 0) | none | **all (minimum, middle, maximum, pressed, step marks)**: Not on any public page, and none of the site scripts available signed out contains its markup. Only its CSS rules exist (authored-rules.css). Building it would mean guessing the DOM. The demo account can open /settings, but robots.txt disallows it, so it needs the client approval in B-3. |
+| CMP-09 Slider | 0/5 | 0 | 0 (0 / 0) | none | **all (minimum, middle, maximum, pressed, step marks)**: The site does not use it: none of the 113 scripts of the build of 2026-12-23, settings pages included, contains its markup. Only its CSS rules remain (authored-rules.css). Building it would mean guessing the DOM |
 | CMP-10 Popover menu | 3/3 | 2 | 5 (5 / 0) | item-hover, open, selected-item-hover | **with-selected-item at 768 and 390 px**: The site hides the sorting menu that shows it below 925 px |
 | CMP-11 Modal | 1/1 | 1 | 2 (2 / 0) | close-hover, open | Nothing |
 | CMP-12 Alert | 1/1 | 4 | 5 (2 / 3) | default, close-hover | Nothing |
@@ -26,6 +26,7 @@ Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records co
 | CMP-20 Header | 2/2 | 7 | 15 (15 / 0) | default, account-hover, bell-hover, item-hover, login-hover, open, search-hover, write-hover | **signed in, with unread notifications**: The demo account has none<br>**login, write and search hover at 768 and 390 px**: The site shows only the logo there |
 | CMP-21 Sidebar navigation | 3/3 | 6 | 12 (12 / 0) | default, hover, pressed | **768 and 390 px**: The site hides the left column below 925 px |
 | CMP-22 Tab bar | 2/2 | 3 | 4 (4 / 0) | default, item-pressed | Nothing |
-| Search (no SPEC ID) | 6/6 | 6 | 12 (12 / 0) | default, clear-hover, clear-recent-hover, hover, option-hover, pressed | **768 and 390 px**: The site has no quick search below 925 px; its tab bar links to /discovery instead<br>**full results page (/discovery)**: robots.txt disallows it<br>**AI search option**: The site did not offer it signed out |
+| CMP-23 Search | 6/6 | 6 | 12 (12 / 0) | default, clear-hover, clear-recent-hover, hover, option-hover, pressed | **768 and 390 px**: The site has no quick search below 925 px; its tab bar links to /discovery instead<br>**full results page (/discovery)**: robots.txt disallows it<br>**AI search option**: The site did not offer it signed out |
+| SCR-6 Post editor | 1/1 | 3 | 3 (3 / 0) | default, focus | Nothing |
 
-Screens: 24 of 36 images (SCR-1, SCR-2, SCR-3, SCR-4). Missing SCR-5, SCR-6: robots.txt disallows /settings and /editor, so they need the client approval in B-3.
+Screens: 30 of 30 images (SCR-1, SCR-2, SCR-3, SCR-4, SCR-6). 

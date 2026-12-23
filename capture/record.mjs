@@ -82,6 +82,7 @@ async function open(width, url, { signedIn = false } = {}) {
   for (let i = 1; i <= 5; i++) { await page.mouse.wheel(0, VIEWPORTS[width].height * 0.8); await page.waitForTimeout(350); }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(700);
+  if (signedIn) saveSession(await context.storageState()); // now, so a job that fails later cannot lose a replaced token
   return { page, context, css, visit, done: async () => { await Promise.all(pending); visit.css = [...css]; if (signedIn) saveSession(await context.storageState()); await context.close(); }, flush: () => Promise.all(pending) };
 }
 
@@ -121,10 +122,12 @@ async function screens(s, name, width) {
     await setMode(page, mode);
     await settle(page);
     const full = await page.evaluate(() => document.documentElement.scrollHeight);
-    const clip = { x: 0, y: 0, width, height: Math.min(full, height * 3) };
+    // The editor locks the page behind it and fills one viewport, so that is where its page ends.
+    const locked = await page.evaluate(() => getComputedStyle(document.documentElement).overflowY === 'hidden');
+    const clip = { x: 0, y: 0, width, height: locked ? height : Math.min(full, height * 3) };
     const file = path.join(BASELINE, 'screens', `${SCREENS[name]}-${name}-${width}-${mode}`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    await page.screenshot({ path: `${file}.png`, fullPage: true, clip, animations: 'disabled', caret: 'hide' });
+    await page.screenshot({ path: `${file}.png`, fullPage: !locked, clip, animations: 'disabled', caret: 'hide' });
     const masks = await page.evaluate(([rules, h]) => rules.flatMap(({ selector, reason, island }) => [...document.querySelectorAll(selector)].map((e) => {
       const t = island ? e.closest('.sticky-stack-sidebar__section, .rotator, .content-list__item') ?? e.parentElement : e;
       const b = t.getBoundingClientRect();
@@ -178,7 +181,7 @@ async function freeze(s, name, width, note) {
 }
 
 /** Run one interaction, freeze the result, then put the page back. A miss is logged, not hidden. */
-async function state(s, name, width, note, act) {
+async function state(s, name, width, note, act, { stay = false } = {}) {
   try {
     await act(s.page);
     await s.page.waitForTimeout(600);
@@ -187,6 +190,7 @@ async function state(s, name, width, note, act) {
   } catch (e) {
     console.log('  MISSED', `${name}-${width}`, e.message.split('\n')[0]);
   }
+  if (stay) return; // Escape would close the editor
   await s.page.keyboard.press('Escape');
   await s.page.mouse.move(2, 400);
   await s.page.waitForTimeout(400);
@@ -282,13 +286,36 @@ jobs['search-1440'] = async () => {
   visits.push({ url: page.url(), finalUrl: page.url(), status: 200, width: 1440, note: 'in-page navigation from a search result', at: new Date().toISOString(), css: [...s.css] });
   await s.done();
 };
+async function signedInOrStop({ page, done }) {
+  const user = await page.evaluate(() => { try { return JSON.parse(localStorage.user)?.id; } catch { return null; } });
+  if (!user || await page.locator('.header a[href^="/auth"]').count()) { await done(); throw new Error('The saved session is no longer signed in: export a new auth.json'); }
+}
 for (const width of [1440, 768, 390]) {
+  jobs[`editor-${width}`] = async () => {
+    // Nothing is typed: text makes the editor save a draft.
+    if (!session()) return console.log('  SKIPPED: no auth.json');
+    const s = await open(width, PAGES.editor, { signedIn: true });
+    const { page } = s;
+    await signedInOrStop(s);
+    await page.locator('.modal-fullpage .codex-editor').waitFor({ timeout: 10000 });
+    await page.waitForTimeout(800);
+    await screens(s, 'editor', width);
+    await freeze(s, 'editor', width, 'Post editor, just opened, signed in with the demo account');
+    const body = async (p) => { await p.locator('.codex-editor__bottom').click({ ...T, position: { x: 100, y: 40 } }); await p.locator('.editor .ce-block').nth(1).waitFor(T); };
+    await state(s, 'editor-body', width, 'Post editor after a click below the title', body, { stay: true });
+    if (width === 1440) await state(s, 'editor-insert-menu', width, 'Post editor with the insert menu open', async (p) => {
+      if (await p.locator('.editor .ce-block').count() < 2) await body(p);
+      await p.locator('.editor .ce-block').nth(1).click(T);
+      await p.locator('.ce-toolbar__plus').click(T);
+      await p.locator('.ce-toolbox__item').first().waitFor(T);
+    });
+    await s.done();
+  };
   jobs[`home-signed-in-${width}`] = async () => {
     if (!session()) return console.log('  SKIPPED: no auth.json');
     const s = await open(width, PAGES.home, { signedIn: true });
     const { page } = s;
-    const user = await page.evaluate(() => { try { return JSON.parse(localStorage.user)?.id; } catch { return null; } });
-    if (!user || await page.locator('.header a[href^="/auth"]').count()) { await s.done(); throw new Error('The saved session is no longer signed in: export a new auth.json'); }
+    await signedInOrStop(s);
     await screens(s, 'home-signed-in', width);
     await loadImages(page, width);
     await freeze(s, 'home-signed-in', width, 'Home feed, signed in with the demo account');

@@ -136,7 +136,7 @@
    "mode": "light",
    "box": {
     "x": 0,
-    "y": 822,
+    "y": 796,
     "width": 390,
     "height": 529.375
    },
@@ -167,7 +167,7 @@
    "mode": "dark",
    "box": {
     "x": 0,
-    "y": 822,
+    "y": 796,
     "width": 390,
     "height": 529.375
    },
@@ -199,6 +199,9 @@
   "768": "outer.768.html",
   "1440": "outer.html"
  },
+ "keyframes": {
+  "skeleton-loading": "@keyframes skeleton-loading { \n  0% { opacity: 1; }\n  100% { opacity: 0.5; }\n}"
+ },
  "corners": {
   "768": [
    {
@@ -224,8 +227,5 @@
     }
    }
   ]
- },
- "keyframes": {
-  "skeleton-loading": "@keyframes skeleton-loading { \n  0% { opacity: 1; }\n  100% { opacity: 0.5; }\n}"
  }
 }

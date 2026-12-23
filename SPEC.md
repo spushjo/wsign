@@ -1,6 +1,8 @@
 # DTF design system: specification
 
-Version 1.0, 2026-12-23. Status: draft until B-1 is closed.
+Version 1.1, 2026-12-23. Status: draft until B-1 is closed.
+
+Changes from 1.0: the settings screen (SCR-5) is removed, the editor is captured through `/?modal=editor`, and Search (CMP-23) is added. SCR-5 is not reused.
 
 This spec defines a React design system that matches https://dtf.ru, and how the client accepts or rejects it. The client owns the site. Work is accepted when every requirement below passes. Any failure means rejection, unless the client approver has signed a deviation (ACC-3).
 
@@ -9,9 +11,9 @@ This spec defines a React design system that matches https://dtf.ru, and how the
 | Topic | In the first release |
 |---|---|
 | Theme | `classic`, light and dark, plus `auto` |
-| Components | The 22 in section 5 |
+| Components | The 23 in section 5 |
 | Signed-out screens | Home feed, one post with comments, one subsite page |
-| Signed-in screens | Home feed, settings, post editor |
+| Signed-in screens | Home feed, post editor |
 | Screen widths | 390, 768 and 1440 px |
 | Browser | One pinned Chromium version |
 | Language | Russian |
@@ -25,6 +27,8 @@ This spec defines a React design system that matches https://dtf.ru, and how the
 - The other nine themes: `contrast`, `gta`, `games`, `dtf`, `cinema`, `kojima`, `music`, `new-year`, `tarantino`.
 - **Layouts from 925 to 1365 px wide.** The site changes layout at 925, 1025, 1240 and 1366 px, but no proof screen falls between 925 and 1365. Acceptance says nothing about those widths.
 - Safari and Firefox.
+- The settings pages.
+- The search results page (`/discovery`). Search covers only the search that opens in the header.
 - API calls, routing, real login, and saving or publishing from the editor.
 - Reusable editor components. The editor's toolbar, insert menu and blocks exist only as static parts of that screen.
 - Accessibility fixes. The site is matched as it is, and gaps are reported (A11Y-1).
@@ -40,8 +44,8 @@ This spec defines a React design system that matches https://dtf.ru, and how the
 | ID | Needed | From | Blocks |
 |---|---|---|---|
 | B-1 | Name of the client approver | Client | All sign-offs |
-| B-2 | Dedicated dtf.ru account with agreed demo content and no personal data | Client | Signed-in captures |
-| B-3 | Written approval for automated captures, including `/settings` and `/editor`, which the site's robots.txt disallows for crawlers | Client | Captures |
+| B-2 | Dedicated dtf.ru account with agreed demo content and no personal data. **Closed 2026-12-23:** account `Jojoe` (`id3584999`), confirmed by the studio lead | Client | Signed-in captures |
+| B-3 | Written approval for automated captures. The capture opens only addresses that the site's robots.txt allows | Client | Captures |
 | B-4 | Choice of post and subsite. The post needs at least 20 comments, nested replies and an image. Proposed subsite: `/games` | Client approver | Captures |
 
 ## 3. Reference snapshot
@@ -50,9 +54,9 @@ The live site changes with every deploy, so all checks run against one frozen sn
 
 | ID | Requirement | Pass condition | Checked by |
 |---|---|---|---|
-| REF-1 | The snapshot stores the HTML, CSS, images, icon sprite, Roboto font files and screenshots for all six screens. | `reference/manifest.json` lists every file with its URL, capture time and SHA-256, and all hashes match. | Script |
-| REF-2 | The snapshot replays offline. | All six screens render with network access blocked and no failed requests, except those on the mask list. | Script |
-| REF-3 | Comparisons are repeatable. | Two replays of the same screen differ by 0 pixels, for all 36 screen captures. | Script |
+| REF-1 | The snapshot stores the HTML, CSS, images, icon sprite, Roboto font files and screenshots for all five screens. | `reference/manifest.json` lists every file with its URL, capture time and SHA-256, and all hashes match. | Script |
+| REF-2 | The snapshot replays offline. | All five screens render with network access blocked and no failed requests, except those on the mask list. | Script |
+| REF-3 | Comparisons are repeatable. | Two replays of the same screen differ by 0 pixels, for all 30 screen captures. | Script |
 | REF-4 | An inventory lists every component variant and state, with its reference. | Every row in `reference/inventory.json` names a snapshot element, or is marked `constructed` under REF-5. | Script |
 | REF-5 | A variant that never appears on the captured pages is rendered from the snapshot's own markup patterns and CSS classes. That render is its reference. | Each `constructed` row has a source class list and a reference image. If the site's CSS doesn't define the variant, the row is marked `n/a` and signed by the client approver. | Script, then client approver |
 | REF-6 | Masks cover only ads and third-party embeds. | Each entry in `reference/masks.json` has a selector and a reason, and the client approver has signed the list. | Client approver |
@@ -101,6 +105,7 @@ Each component must pass every requirement in section 6. Its required variants a
 | CMP-20 | Header | Signed out, signed in | Menu opens; scroll behavior as on the site |
 | CMP-21 | Sidebar navigation | Signed out, signed in, active item | Links; sections expand |
 | CMP-22 | Tab bar | Default, active item, at 390 px | Switches the active item |
+| CMP-23 | Search | Header button; open: empty, loading, results, no results, recent items. At 1440 px only: the site has no header search below 925 px | Opens from the button and with Ctrl+K; the cross clears the query; arrow keys move the selection; closes on Esc and outside click |
 
 If a required variant can't be found on the site, REF-5 applies.
 
@@ -130,17 +135,16 @@ Each screen is a Storybook story built from the components above, with content f
 | SCR-2 | Post with comments | B-4 | No |
 | SCR-3 | Subsite page | B-4 | No |
 | SCR-4 | Home feed | `/` | Yes |
-| SCR-5 | Settings | `/settings`, to be confirmed with the account | Yes |
-| SCR-6 | Post editor | `/editor`, to be confirmed with the account | Yes |
+| SCR-6 | Post editor | `/?modal=editor`, just opened and empty | Yes |
 
-Each screen is compared at 390 × 844, 768 × 1024 and 1440 × 900, in light and dark. That makes 36 comparisons. Each capture runs from the top of the page to three viewport heights, or to the end of the page if that comes first.
+Each screen is compared at 390 × 844, 768 × 1024 and 1440 × 900, in light and dark. That makes 30 comparisons. Each capture runs from the top of the page to three viewport heights, or to the end of the page if that comes first. The editor locks the page behind it, so its captures are one viewport high.
 
 | ID | Requirement | Pass condition | Checked by |
 |---|---|---|---|
-| PIX-1 | Screens match. | At most **2%** of unmasked pixels differ in each of the 36 comparisons. No averaging. | Script |
+| PIX-1 | Screens match. | At most **2%** of unmasked pixels differ in each of the 30 comparisons. No averaging. | Script |
 | PIX-2 | Nothing is missing or moved. | Every component instance in the reference area exists in ours, in the same order, with position and size within 0.5 px. | Script |
-| PIX-3 | Screens use the real components. | Every instance of the 22 components on a screen is rendered by the library component. Static parts are allowed only for page layout, article text, and editor or settings parts outside the 22. | Studio lead |
-| PIX-4 | Screens look right to the client. | The client approver reviews the 36 image pairs and signs. An objection must cite a failed requirement. | Client approver |
+| PIX-3 | Screens use the real components. | Every instance of the 23 components on a screen is rendered by the library component. Static parts are allowed only for page layout, article text, and editor parts outside the 23. | Studio lead |
+| PIX-4 | Screens look right to the client. | The client approver reviews the 30 image pairs and signs. An objection must cite a failed requirement. | Client approver |
 
 PIX-2 exists because a 2% pixel limit alone could hide a missing icon or button.
 
@@ -168,7 +172,7 @@ PIX-2 exists because a 2% pixel limit alone could hide a missing icon or button.
 
 | ID | Requirement | Pass condition | Checked by |
 |---|---|---|---|
-| A11Y-1 | Accessibility gaps are copied, not fixed, and reported to the client. | `docs/A11Y-GAPS.md` lists every violation an axe scan finds in the 22 components, plus the keyboard and focus gaps found under BEH-2. Each has a component ID. | Script for axe findings, studio lead for the rest |
+| A11Y-1 | Accessibility gaps are copied, not fixed, and reported to the client. | `docs/A11Y-GAPS.md` lists every violation an axe scan finds in the 23 components, plus the keyboard and focus gaps found under BEH-2. Each has a component ID. | Script for axe findings, studio lead for the rest |
 
 One lead to check: on 2026-12-23 the site's main stylesheet had no `:focus-visible` rules, so keyboard focus may be hard to see.
 
@@ -178,7 +182,7 @@ One lead to check: on 2026-12-23 the site's main stylesheet had no `:focus-visib
 |---|---|---|---|
 | DEL-1 | A static Storybook is delivered. | It builds from a clean checkout and opens with no network access. | Script |
 | DEL-2 | The design system is published with `/design-sync`. | The studio lead runs the command from the repo root, and it finishes without errors. | Studio lead |
-| DEL-3 | The published system is complete. | It lists all 22 components, and its previews match the Storybook stories. The client approver can open it. | Studio lead, client approver |
+| DEL-3 | The published system is complete. | It lists all 23 components, and its previews match the Storybook stories. The client approver can open it. | Studio lead, client approver |
 | ACC-1 | All scripted requirements pass on the delivered commit. | `npm run verify` exits 0, and `results.json` shows no failed or skipped ID. | Script |
 | ACC-2 | The client accepts. | `ACCEPTANCE.md` records the commit hash, the snapshot hash, the date and both names. | Both signatories |
 | ACC-3 | Deviations are explicit. | Each entry in `DEVIATIONS.md` names a requirement ID, the reason, the client approver and a date. `verify` accepts only failures listed there. | Client approver, script |

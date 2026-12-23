@@ -21,9 +21,11 @@ writeJson(file, {
   writtenAt: new Date().toISOString(),
   browser: readJson(path.join(CACHE, 'browser.json')),
   settings: { ...CONTEXT, viewports: VIEWPORTS, componentScales: [1, 2], screenScale: 1, profile: 'clean and signed out; visits marked signedIn use the demo account session' },
-  provisional: { 'B-3': 'No written approval for automated captures is on file; /settings and /editor were not visited', 'B-4': { post: ORIGIN + PAGES.post, subsite: ORIGIN + PAGES.subsite } },
+  provisional: { 'B-3': 'No written approval for automated captures is on file', 'B-4': { post: ORIGIN + PAGES.post, subsite: ORIGIN + PAGES.subsite } },
   urlsVisited: visits.map(({ url, finalUrl, status, width, at }) => ({ url, ...(finalUrl !== url && { finalUrl }), status, width, at })),
   cssFiles: css.map((u) => (u.startsWith(ORIGIN) ? path.basename(new URL(u).pathname) : u)),
+  siteBuilds: css.filter((u) => /\/index-[^/]+\.css$/.test(u)).map((u) => path.basename(u)),
   files,
 });
 console.log(`manifest: ${Object.keys(files).length} files, ${visits.length} page loads, ${css.length} stylesheets`);
+if (css.filter((u) => /\/index-[^/]+\.css$/.test(u)).length > 1) { console.error('WARNING: pages come from more than one deploy of the site. Record everything again in one run.'); process.exitCode = 1; }

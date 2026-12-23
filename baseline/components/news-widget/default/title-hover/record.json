@@ -140,7 +140,7 @@
     "x": 0,
     "y": 358,
     "width": 390,
-    "height": 456
+    "height": 430
    },
    "styles": "styles.390.light.json",
    "screenshots": {
@@ -148,18 +148,18 @@
      "file": "390.light@1x.png",
      "clip": {
       "x": 0,
-      "y": 186,
+      "y": 199,
       "width": 390,
-      "height": 472
+      "height": 446
      }
     },
     "2x": {
      "file": "390.light@2x.png",
      "clip": {
       "x": 0,
-      "y": 186,
+      "y": 199,
       "width": 390,
-      "height": 472
+      "height": 446
      }
     }
    }
@@ -171,7 +171,7 @@
     "x": 0,
     "y": 358,
     "width": 390,
-    "height": 456
+    "height": 430
    },
    "styles": "styles.390.dark.json",
    "screenshots": {
@@ -179,18 +179,18 @@
      "file": "390.dark@1x.png",
      "clip": {
       "x": 0,
-      "y": 186,
+      "y": 199,
       "width": 390,
-      "height": 472
+      "height": 446
      }
     },
     "2x": {
      "file": "390.dark@2x.png",
      "clip": {
       "x": 0,
-      "y": 186,
+      "y": 199,
       "width": 390,
-      "height": 472
+      "height": 446
      }
     }
    }

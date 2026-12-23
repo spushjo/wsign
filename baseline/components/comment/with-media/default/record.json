@@ -12,7 +12,7 @@
    "mode": "light",
    "box": {
     "x": 350,
-    "y": 9474.625,
+    "y": 9730.625,
     "width": 640,
     "height": 431.297
    },
@@ -22,7 +22,7 @@
      "file": "1440.light@1x.png",
      "clip": {
       "x": 342,
-      "y": 9466,
+      "y": 9722,
       "width": 656,
       "height": 448
      }
@@ -31,7 +31,7 @@
      "file": "1440.light@2x.png",
      "clip": {
       "x": 342,
-      "y": 9466,
+      "y": 9722,
       "width": 656,
       "height": 448
      }
@@ -43,7 +43,7 @@
    "mode": "dark",
    "box": {
     "x": 350,
-    "y": 9474.625,
+    "y": 9730.625,
     "width": 640,
     "height": 431.297
    },
@@ -74,18 +74,38 @@
    "mode": "light",
    "box": {
     "x": 64,
-    "y": 9516.625,
+    "y": 9772.625,
     "width": 640,
     "height": 431.297
    },
-   "sameAs": 1440
+   "styles": "styles.768.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "768.light@1x.png",
+     "clip": {
+      "x": 56,
+      "y": 9764,
+      "width": 656,
+      "height": 448
+     }
+    },
+    "2x": {
+     "file": "768.light@2x.png",
+     "clip": {
+      "x": 56,
+      "y": 9764,
+      "width": 656,
+      "height": 448
+     }
+    }
+   }
   },
   {
    "width": 768,
    "mode": "dark",
    "box": {
     "x": 64,
-    "y": 9516.625,
+    "y": 9772.625,
     "width": 640,
     "height": 431.297
    },
@@ -96,7 +116,7 @@
    "mode": "light",
    "box": {
     "x": 0,
-    "y": 9437.641,
+    "y": 9745.641,
     "width": 390,
     "height": 459.641
    },
@@ -106,7 +126,7 @@
      "file": "390.light@1x.png",
      "clip": {
       "x": 0,
-      "y": 184,
+      "y": 9737,
       "width": 390,
       "height": 477
      }
@@ -115,7 +135,7 @@
      "file": "390.light@2x.png",
      "clip": {
       "x": 0,
-      "y": 184,
+      "y": 9737,
       "width": 390,
       "height": 477
      }
@@ -127,7 +147,7 @@
    "mode": "dark",
    "box": {
     "x": 0,
-    "y": 9437.641,
+    "y": 9745.641,
     "width": 390,
     "height": 459.641
    },
@@ -156,6 +176,7 @@
  ],
  "html": {
   "390": "outer.html",
+  "768": "outer.html",
   "1440": "outer.html"
  }
 }

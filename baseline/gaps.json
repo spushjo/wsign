@@ -1,0 +1,66 @@
+{
+ "known": {
+  "slider": [
+   {
+    "variant": "all (minimum, middle, maximum, pressed, step marks)",
+    "reason": "Not on any public page, and none of the site scripts available signed out contains its markup. Only its CSS rules exist (authored-rules.css). Building it would mean guessing the DOM. Needs the signed-in /settings page (B-2, B-3)."
+   }
+  ],
+  "header": [
+   {
+    "variant": "signed in",
+    "reason": "Needs the demo account (B-2)"
+   },
+   {
+    "variant": "login, write and search hover at 768 and 390 px",
+    "reason": "The site shows only the logo there"
+   }
+  ],
+  "sidebar-navigation": [
+   {
+    "variant": "signed in",
+    "reason": "Needs the demo account (B-2)"
+   },
+   {
+    "variant": "768 and 390 px",
+    "reason": "The site hides the left column below 925 px"
+   }
+  ],
+  "textarea": [
+   {
+    "variant": "height while typing",
+    "reason": "Set by script; only the CSS minimum is measured"
+   }
+  ],
+  "link-button": [
+   {
+    "variant": "large",
+    "reason": "The script accepts size \"large\" (24 px icon), but the site CSS has no link-button--large rule"
+   }
+  ],
+  "popover-menu": [
+   {
+    "variant": "with-selected-item at 768 and 390 px",
+    "reason": "The site hides the sorting menu that shows it below 925 px"
+   }
+  ],
+  "checkbox": [
+   {
+    "variant": "focus",
+    "reason": "The input is visibility:hidden, so it cannot receive focus"
+   }
+  ],
+  "screens": [
+   {
+    "variant": "SCR-4, SCR-5, SCR-6",
+    "reason": "Signed-in screens need the demo account and written approval (B-2, B-3)"
+   }
+  ]
+ },
+ "failedCaptures": [],
+ "assetsMissingOffline": [
+  "https://leonardo.osnova.io/16a86f14-0c64-5698-882a-5d500d2ff9e2/-/scale_crop/1184x/-/format/webp/",
+  "https://leonardo.osnova.io/16a86f14-0c64-5698-882a-5d500d2ff9e2/-/scale_crop/592x/-/format/webp/",
+  "https://leonardo.osnova.io/30b2db8c-6582-51cb-8a8d-7f251a993637/-/scale_crop/72x72/-/format/webp/"
+ ]
+}

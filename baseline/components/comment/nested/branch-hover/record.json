@@ -1,0 +1,163 @@
+{
+ "component": "comment",
+ "variant": "nested",
+ "state": "branch-hover",
+ "source": "site",
+ "page": "https://dtf.ru/cinema/5492054-film-obssesiya-populyarnyy-na-imdb",
+ "selector": ".comment-tree-item:not(.comment-tree-item--root):not(:has(.comment-media)):has(.comment-text)",
+ "action": "hover",
+ "target": ".comment-branch--interactable",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 350,
+    "y": 7604.625,
+    "width": 640,
+    "height": 322
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 342,
+      "y": 498,
+      "width": 656,
+      "height": 339
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 342,
+      "y": 498,
+      "width": 656,
+      "height": 339
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 350,
+    "y": 7604.625,
+    "width": 640,
+    "height": 322
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 342,
+      "y": 280,
+      "width": 656,
+      "height": 339
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 342,
+      "y": 280,
+      "width": 656,
+      "height": 339
+     }
+    }
+   }
+  },
+  {
+   "width": 768,
+   "mode": "light",
+   "box": {
+    "x": 64,
+    "y": 7646.625,
+    "width": 640,
+    "height": 322
+   },
+   "sameAs": 1440
+  },
+  {
+   "width": 768,
+   "mode": "dark",
+   "box": {
+    "x": 64,
+    "y": 7646.625,
+    "width": 640,
+    "height": 322
+   },
+   "sameAs": 1440
+  },
+  {
+   "width": 390,
+   "mode": "light",
+   "box": {
+    "x": 0,
+    "y": 7003.641,
+    "width": 390,
+    "height": 504
+   },
+   "styles": "styles.390.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "390.light@1x.png",
+     "clip": {
+      "x": 0,
+      "y": 161,
+      "width": 390,
+      "height": 521
+     }
+    },
+    "2x": {
+     "file": "390.light@2x.png",
+     "clip": {
+      "x": 0,
+      "y": 161,
+      "width": 390,
+      "height": 521
+     }
+    }
+   }
+  },
+  {
+   "width": 390,
+   "mode": "dark",
+   "box": {
+    "x": 0,
+    "y": 7003.641,
+    "width": 390,
+    "height": 504
+   },
+   "styles": "styles.390.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "390.dark@1x.png",
+     "clip": {
+      "x": 0,
+      "y": 161,
+      "width": 390,
+      "height": 521
+     }
+    },
+    "2x": {
+     "file": "390.dark@2x.png",
+     "clip": {
+      "x": 0,
+      "y": 161,
+      "width": 390,
+      "height": 521
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "390": "outer.html",
+  "1440": "outer.html"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "component": "post-card",
+ "variant": "image_bookmarked",
+ "state": "default",
+ "source": "probe",
+ "basis": "Site element in the state ContentFooterButton renders for isLabelActive with iconActive bookmark_active",
+ "page": "https://dtf.ru/",
+ "selector": ".content.content--short:has(.block-media .andropov-image):not(:has(video, .gallery))",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 350,
+    "y": 1345,
+    "width": 640,
+    "height": 715
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 342,
+      "y": 84,
+      "width": 656,
+      "height": 731
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 342,
+      "y": 84,
+      "width": 656,
+      "height": 731
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 350,
+    "y": 1345,
+    "width": 640,
+    "height": 715
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 342,
+      "y": 84,
+      "width": 656,
+      "height": 731
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 342,
+      "y": 84,
+      "width": 656,
+      "height": 731
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "1440": "outer.html"
+ },
+ "keyframes": {
+  "splash": "@keyframes splash { \n  0% { transform: scale(1); opacity: 1; }\n  100% { transform: scale(2); opacity: 0; }\n}"
+ }
+}

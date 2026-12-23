@@ -1,0 +1,78 @@
+{
+ "component": "reaction-item",
+ "variant": "with-count_selected",
+ "state": "pressed",
+ "source": "probe",
+ "basis": "Site element plus reaction-item--active, the class the render function adds for `active`",
+ "page": "https://dtf.ru/",
+ "selector": ".reactions-row__variable .reaction-item:not([data-hidden=\"true\"])",
+ "action": "press",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 370,
+    "y": 993,
+    "width": 67,
+    "height": 30
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 362,
+      "y": 312,
+      "width": 83,
+      "height": 46
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 362,
+      "y": 312,
+      "width": 83,
+      "height": 46
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 370,
+    "y": 993,
+    "width": 67,
+    "height": 30
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 362,
+      "y": 312,
+      "width": 83,
+      "height": 46
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 362,
+      "y": 312,
+      "width": 83,
+      "height": 46
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "1440": "outer.html"
+ }
+}

@@ -1,0 +1,264 @@
+// Live stage. Loads one page at a time with a two-second pause, takes the screens,
+// and freezes each page state (DOM + assets) into .cache/ for the offline stages.
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASELINE, BLOCKED, CACHE, CONTEXT, DISALLOWED, MASKS, MODES, ORIGIN, PAGES, PAUSE_MS, SCREENS, VIEWPORTS } from './config.mjs';
+import { launch, setMode, settle, sha256, writeJson } from './lib/browser.mjs';
+
+const only = process.argv.slice(2);
+if (!only.length) for (const d of [CACHE, path.join(BASELINE, 'screens')]) fs.rmSync(d, { recursive: true, force: true }); // a full run starts clean
+fs.mkdirSync(path.join(CACHE, 'pages'), { recursive: true });
+fs.mkdirSync(path.join(CACHE, 'assets'), { recursive: true });
+const assetsFile = path.join(CACHE, 'assets.json');
+const logFile = path.join(CACHE, 'visits.json');
+const assets = only.length && fs.existsSync(assetsFile) ? JSON.parse(fs.readFileSync(assetsFile)) : {};
+const visits = only.length && fs.existsSync(logFile) ? JSON.parse(fs.readFileSync(logFile)) : [];
+
+class Blocked extends Error {}
+const browser = await launch();
+let lastLoad = 0;
+
+function store(url, type, body) {
+  const sha = sha256(body);
+  fs.writeFileSync(path.join(CACHE, 'assets', sha), body);
+  assets[url] = { sha, type, size: body.length };
+}
+
+async function open(width, url) {
+  if (DISALLOWED.test(url)) throw new Error(`robots.txt disallows ${url}`);
+  const context = await browser.newContext({ ...CONTEXT, viewport: VIEWPORTS[width], permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await context.newPage();
+  const css = new Set();
+  const pending = new Set();
+  await context.route('**/*', (r) => {
+    const q = r.request();
+    const u = new URL(q.url());
+    if (BLOCKED.test(q.url())) return r.abort();
+    if (q.isNavigationRequest() && u.origin === ORIGIN && DISALLOWED.test(u.pathname + u.search)) return r.abort();
+    return r.continue();
+  });
+  page.on('response', (r) => {
+    const type = r.request().resourceType();
+    if (type === 'stylesheet') css.add(r.url());
+    if (r.status() !== 200 || !['stylesheet', 'image', 'font', 'other'].includes(type) || r.url().startsWith('data:')) return;
+    const job = r.body().then((b) => store(r.url(), r.headers()['content-type'] ?? '', b)).catch(() => {}).finally(() => pending.delete(job));
+    pending.add(job);
+  });
+  const wait = lastLoad + PAUSE_MS - Date.now();
+  if (wait > 0) await page.waitForTimeout(wait);
+  const res = await page.goto(ORIGIN + url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  lastLoad = Date.now();
+  const title = await page.title();
+  const captcha = await page.locator('iframe[src*="captcha"], form[action*="captcha"], #captcha').count();
+  if ([401, 403, 429, 503].includes(res.status()) || captcha || /captcha|just a moment|доступ ограничен/i.test(title)) {
+    throw new Blocked(`dtf.ru blocked the browser on ${url}: HTTP ${res.status()}, title "${title}"`);
+  }
+  visits.push({ url: ORIGIN + url, finalUrl: page.url(), status: res.status(), width, at: new Date().toISOString(), css: [] });
+  const visit = visits.at(-1);
+  await page.addStyleTag({ content: '.cookie-consent-banner{display:none!important}' }).then((h) => h.evaluate((e) => e.setAttribute('data-capture', '')));
+  await page.waitForLoadState('load').catch(() => {});
+  // Scroll the reference area once so lazy images and comments load.
+  for (let i = 1; i <= 5; i++) { await page.mouse.wheel(0, VIEWPORTS[width].height * 0.8); await page.waitForTimeout(350); }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(700);
+  return { page, context, css, visit, done: async () => { await Promise.all(pending); visit.css = [...css]; await context.close(); }, flush: () => Promise.all(pending) };
+}
+
+/** Scroll through the page so lazy images load: the site hides an image until its own script has seen it load. */
+async function loadImages(page, width, steps = 12) {
+  const h = VIEWPORTS[width].height;
+  for (let i = 0; i < steps; i++) {
+    await page.evaluate((y) => window.scrollTo(0, y), i * h * 0.9);
+    await page.waitForFunction(() => ![...document.querySelectorAll('[data-loaded="false"]')].some((e) => { const b = e.getBoundingClientRect(); return b.width && b.bottom > 0 && b.top < innerHeight; }), null, { timeout: 2500 }).catch(() => {});
+    if (await page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2)) break;
+    await page.waitForTimeout(120);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+}
+
+async function stillVideos(page) {
+  await page.evaluate(() => Promise.all([...document.querySelectorAll('video')].map(async (v) => {
+    const until = (ok, event, ms) => ok() || new Promise((r) => { v.addEventListener(event, r, { once: true }); setTimeout(r, ms); });
+    if (v.getBoundingClientRect().top + scrollY > innerHeight * 3) return v.pause();
+    if (v.readyState < 2) { v.preload = 'auto'; v.load(); }
+    await until(() => v.readyState >= 2, 'loadeddata', 8000);
+    v.pause();
+    if (v.currentTime !== 0) { v.currentTime = 0; await until(() => !v.seeking, 'seeked', 3000); }
+    if (v.readyState < 2) v.setAttribute('data-capture-undecoded', '');
+  })));
+  const bad = await page.locator('video[data-capture-undecoded]').count();
+  if (bad) console.log(`  WARNING: ${bad} video(s) never decoded a frame`);
+}
+
+async function screens(s, name, width) {
+  const { height } = VIEWPORTS[width];
+  const { page } = s;
+  await page.mouse.move(0, 0);
+  await stillVideos(page);
+  for (const mode of MODES) {
+    await setMode(page, mode);
+    await settle(page);
+    const full = await page.evaluate(() => document.documentElement.scrollHeight);
+    const clip = { x: 0, y: 0, width, height: Math.min(full, height * 3) };
+    const file = path.join(BASELINE, 'screens', `${SCREENS[name]}-${name}-${width}-${mode}`);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    await page.screenshot({ path: `${file}.png`, fullPage: true, clip, animations: 'disabled', caret: 'hide' });
+    const masks = await page.evaluate(([rules, h]) => rules.flatMap(({ selector, reason, island }) => [...document.querySelectorAll(selector)].map((e) => {
+      const t = island ? e.closest('.sticky-stack-sidebar__section, .rotator, .content-list__item') ?? e.parentElement : e;
+      const b = t.getBoundingClientRect();
+      return { selector, reason, x: b.x, y: b.y + scrollY, width: b.width, height: b.height };
+    })).filter((m) => m.width > 0 && m.height > 0 && m.y < h), [MASKS, clip.height]);
+    writeJson(`${file}.masks.json`, { screen: SCREENS[name], url: s.visit.finalUrl, width, viewport: VIEWPORTS[width], mode, deviceScaleFactor: 1, image: clip, provisional: name === 'home' ? undefined : 'B-4 is open', masks });
+  }
+  await setMode(page, 'light');
+}
+
+/** Save the DOM as it is now, so it can be measured again without the network or the site's scripts. */
+async function freeze(s, name, width, note) {
+  const { page } = s;
+  await stillVideos(page);
+  // Each video becomes a still: the drawn frame is stored as its poster.
+  for (const v of await page.locator('video').all()) {
+    if (!(await v.isVisible())) continue;
+    const box = await v.boundingBox();
+    if (!box || box.y + box.height < 0 || box.y > 3 * VIEWPORTS[width].height) continue;
+    const png = await v.screenshot({ timeout: 4000 }).catch(() => null);
+    if (!png) continue;
+    const url = `${ORIGIN}/__still/${sha256(png).slice(0, 16)}.png`;
+    store(url, 'image/png', png);
+    await v.evaluate((e, u) => e.setAttribute('data-capture-poster', u), url);
+  }
+  const data = await page.evaluate(() => {
+    for (const e of document.querySelectorAll('input, textarea')) e.setAttribute('data-capture-value', e.value);
+    for (const e of document.querySelectorAll('*')) if (e.scrollTop > 0 && e !== document.documentElement) e.setAttribute('data-capture-scroll', e.scrollTop);
+    const css = [...document.querySelectorAll('style')].map((e) => [...(e.sheet?.cssRules ?? [])].map((r) => r.cssText).join('\n'));
+    const root = document.documentElement.cloneNode(true);
+    root.querySelectorAll('style').forEach((e, i) => { if (!e.textContent.trim()) e.textContent = css[i]; });
+    root.querySelectorAll('script, noscript, iframe, link[rel*="preload"], link[rel="preconnect"], link[rel="manifest"], style[data-capture], .cookie-consent-banner').forEach((e) => e.remove());
+    root.querySelectorAll('img').forEach((e) => e.setAttribute('loading', 'eager'));
+    root.querySelectorAll('video').forEach((e) => {
+      e.removeAttribute('src'); e.removeAttribute('autoplay'); e.querySelectorAll('source').forEach((x) => x.remove());
+      if (e.dataset.capturePoster) { e.setAttribute('poster', e.dataset.capturePoster); e.removeAttribute('data-capture-poster'); }
+    });
+    root.querySelectorAll('[data-capture-value]').forEach((e) => {
+      if (e.tagName === 'TEXTAREA') e.textContent = e.dataset.captureValue; else e.setAttribute('value', e.dataset.captureValue);
+      e.removeAttribute('data-capture-value');
+    });
+    document.querySelectorAll('[data-capture-value],[data-capture-scroll]').forEach((e) => { e.removeAttribute('data-capture-value'); e.removeAttribute('data-capture-scroll'); });
+    return { html: '<!DOCTYPE html>\n' + root.outerHTML, scrollY: window.scrollY };
+  });
+  await s.flush();
+  fs.writeFileSync(path.join(CACHE, 'pages', `${name}-${width}.html`), data.html);
+  writeJson(path.join(CACHE, 'pages', `${name}-${width}.json`), { url: s.visit.url, finalUrl: page.url(), width, scrollY: data.scrollY, note, at: new Date().toISOString() });
+  console.log('  froze', `${name}-${width}`);
+}
+
+/** Run one interaction, freeze the result, then put the page back. A miss is logged, not hidden. */
+async function state(s, name, width, note, act) {
+  try {
+    await act(s.page);
+    await s.page.waitForTimeout(600);
+    await settle(s.page);
+    await freeze(s, name, width, note);
+  } catch (e) {
+    console.log('  MISSED', `${name}-${width}`, e.message.split('\n')[0]);
+  }
+  await s.page.keyboard.press('Escape');
+  await s.page.mouse.move(2, 400);
+  await s.page.waitForTimeout(400);
+}
+
+const T = { timeout: 5000 };
+const closeModal = (p) => p.locator('.modal-window__close').click(T).catch(() => {});
+const jobs = {};
+for (const width of [1440, 768, 390]) {
+  jobs[`home-${width}`] = async () => {
+    const s = await open(width, PAGES.home);
+    await screens(s, 'home', width);
+    await loadImages(s.page, width);
+    await freeze(s, 'home', width, 'Home feed, signed out');
+    await state(s, 'popover-selected', width, 'Feed sorting menu, opened by click', (p) => p.locator('.dropdown__label:visible').first().click(T));
+    await state(s, 'popover-share', width, 'Share menu, opened by click', (p) => p.locator('.content-share button').first().click(T));
+    await state(s, 'modal', width, 'Post statistics modal, opened from the view counter', (p) => p.locator('.content-stats-item').first().click(T));
+    await closeModal(s.page);
+    await state(s, 'alert', width, 'Alert after copying a link', async (p) => { await p.locator('.content-share button').first().click(T); await p.locator('.context-list-option', { hasText: 'ссылку' }).click(T); });
+    if (width === 1440) {
+      await state(s, 'reactions', width, 'Reactions row, expanded by its plus button', (p) => p.locator('.reaction-item--icon-only').first().click(T));
+      await state(s, 'subsite-preview', width, 'Subsite preview card, opened by hovering an author name', async (p) => { await p.locator('.author__name').first().hover(T); await p.locator('.subsite-card--preview').waitFor(T); });
+      await state(s, 'sidebar-expanded', width, 'Sidebar topics, expanded by their button', async (p) => { await p.locator('.aside--left button:has(.icon--chevron_down)').last().click(T); });
+      await state(s, 'quick-search', width, 'Quick search with a focused field', (p) => p.locator('.quick-search-button').click(T));
+    }
+    if (width !== 768) {
+      await s.page.evaluate(() => window.scrollTo(0, 0));
+      await state(s, 'scrolled-down', width, 'Header after scrolling down 1200 px', async (p) => { for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 200); await p.waitForTimeout(80); } });
+      await state(s, 'scrolled-up', width, 'Header after scrolling down 1200 px, then up 300 px', async (p) => { for (let i = 0; i < 3; i++) { await p.mouse.wheel(0, -100); await p.waitForTimeout(80); } });
+    }
+    await s.done();
+  };
+  jobs[`post-${width}`] = async () => {
+    const s = await open(width, PAGES.post);
+    await screens(s, 'post', width);
+    await loadImages(s.page, width);
+    await freeze(s, 'post', width, 'Post with comments, collapsed replies');
+    await state(s, 'comments-expanded', width, 'Replies opened with the expand buttons', async (p) => {
+      const more = p.locator('.comments-limit__expand button, .comments-limit__expand').first();
+      if (await more.count()) { await more.click(T).catch(() => {}); await p.waitForTimeout(1500); }
+      for (let i = 0; i < 3; i++) { await p.locator('.comment-tree-item__expand:visible').nth(i).click(T).catch(() => {}); await p.waitForTimeout(700); }
+      await loadImages(p, width);
+    });
+    if (width === 1440) await state(s, 'comment-form', width, 'Comment form after a click', (p) => p.locator('.comments__form').first().click(T));
+    await s.done();
+  };
+  jobs[`subsite-${width}`] = async () => {
+    const s = await open(width, PAGES.subsite);
+    await screens(s, 'subsite', width);
+    await freeze(s, 'subsite', width, 'Subsite page, signed out');
+    await s.done();
+  };
+}
+jobs['store-1440'] = async () => {
+  const s = await open(1440, PAGES.store);
+  await freeze(s, 'store', 1440, 'Store page: text fields as the site renders them');
+  await state(s, 'store-focus', 1440, 'Store text field, focused by click', (p) => p.locator('.field:visible input').first().click(T));
+  await s.done();
+};
+jobs.fonts = async () => {
+  // Pages only pull the faces they use. SPEC.md FND-1 needs all six, so fetch the Cyrillic and Latin files of each.
+  const context = await browser.newContext(CONTEXT);
+  for (const [url, a] of Object.entries(assets)) {
+    if (!url.includes('fonts.googleapis.com')) continue;
+    const css = fs.readFileSync(path.join(CACHE, 'assets', a.sha), 'utf8');
+    for (const m of css.matchAll(/\/\*\s*(cyrillic|latin)\s*\*\/\s*@font-face\s*\{[^}]*url\(([^)]+)\)/g)) {
+      if (assets[m[2]]) continue;
+      const r = await context.request.get(m[2]);
+      if (r.ok()) store(m[2], 'font/woff2', await r.body());
+    }
+  }
+  await context.close();
+};
+jobs['reposts-1440'] = async () => {
+  // A public list of reposts of one feed post: the only signed-out place a repost card is certain to appear.
+  const html = fs.readFileSync(path.join(CACHE, 'pages', 'home-1440.html'), 'utf8');
+  const url = html.match(/href="([^"]+)"[^>]*class="content-repost-replies|class="content-repost-replies[^>]*href="([^"]+)"/);
+  const href = url?.[1] ?? url?.[2];
+  if (!href) return console.log('  MISSED reposts: no repost link on the home feed');
+  const s = await open(1440, href.replace(ORIGIN, ''));
+  await freeze(s, 'reposts', 1440, 'Reposts of a feed post');
+  await s.done();
+};
+
+try {
+  for (const [name, job] of Object.entries(jobs)) {
+    if (only.length && !only.includes(name)) continue;
+    console.log(name);
+    await job();
+    writeJson(assetsFile, assets);
+    writeJson(logFile, visits);
+  }
+  writeJson(path.join(CACHE, 'browser.json'), { name: 'Chromium', version: browser.version(), platform: process.platform, userAgent: await (await browser.newPage()).evaluate(() => navigator.userAgent) });
+} catch (e) {
+  if (e instanceof Blocked) { console.error(`STOPPED. ${e.message}`); process.exitCode = 2; } else throw e;
+} finally {
+  await browser.close();
+}

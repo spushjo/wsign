@@ -1,0 +1,51 @@
+# Baseline capture
+
+Records the design of https://dtf.ru into `baseline/`, so components can be rebuilt without opening the site.
+This is working data. It is not the signed `reference/` snapshot (SPEC.md section 3), and `npm run capture` at the
+repo root is still to be built.
+
+    cd capture
+    npm install && npx playwright install chromium
+    npm run capture              # live run
+    npm run capture -- --offline # rebuild baseline/ from the last recording
+
+Only `record.mjs` opens the site: signed out, one page at a time, two seconds apart, with ads and analytics blocked. It
+refuses paths that robots.txt disallows and stops if the site blocks it. Every other script works from its recording
+in `.cache/` (not in git). A new live run replaces `baseline/` with today's site.
+
+## What is in `baseline/`
+
+| Path | Content |
+|---|---|
+| `tokens.json` | `themes.<theme>.<mode>.<name>` = `{ authored, resolved }`. `responsive` lists the properties that change with width. `authoredRules` holds every root rule with its media conditions |
+| `components/<component>/<variant>/<state>/` | See below |
+| `components/computed-defaults.json` | Shared style table, needed to read any `styles.*.json` |
+| `icons/` | One SVG per sprite symbol, path data unchanged |
+| `screens/` | PNG at scale 1, plus a `.masks.json` with the regions to mask |
+| `css/`, `fonts/` | The site's stylesheets as served, and the Roboto files. Use them for hover rules, breakpoints and keyframes |
+| `probe-checks.json` | Site elements compared with a copy of themselves in the probe container |
+| `gaps.json`, `COVERAGE.md` | What is missing, and why |
+| `manifest.json` | Date, browser, URLs, stylesheets, SHA-256 of every file. Check it with `node capture/manifest.mjs --check` |
+
+## Reading a component record
+
+- `record.json`: start here. `source` is `site` (dtf.ru rendered it) or `probe` (built from the site's own classes and
+  markup; `basis` says from what). `captures` has one entry per width and mode. `sameAs: 1440` means the HTML, boxes and
+  styles were identical at 1440 px, so no files were written.
+- `outer.html`: the element. `outer.<width>.html` exists only where the markup differs.
+- `styles.<width>.<mode>.json`: `elements` lists every element with its box relative to the root (`null` if it is not
+  rendered), and indexes into `styles`. Full computed style = `{ ...computed-defaults.properties, ...styles[index] }`. `before` and `after` are present
+  only when the pseudo-element is generated. `context` lists custom properties inherited from the page.
+- `<width>.<mode>@1x.png` and `@2x.png`: the element plus 8 px around it.
+- `corners`: radii where `corner-shape` is supported and where it is not.
+
+## Things to know
+
+- Infinite animations are held at time 0 and transitions are finished, so styles show the settled state. Durations and
+  easings are still in the computed styles, and keyframes are in `record.json`.
+- Styles and boxes are measured at scale 1 (SPEC.md MET-1).
+- Videos are stills of the first frame, stored as the poster. Image URLs in the HTML point to the site's CDN.
+- Computed `grid-template-columns` and `-rows` include automatic tracks (a menu option with a tick reads
+  `180px 20px 20px`, but its CSS is `minmax(0, 1fr) 20px`). Take grid tracks from `css/`.
+- Relative times and counters are as they were at capture time.
+- Classes such as `_1jPJHnAB` in the captured HTML are build hashes. Never use them in component code.

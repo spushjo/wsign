@@ -1,0 +1,28 @@
+{
+ "screen": "SCR-3",
+ "url": "https://dtf.ru/games",
+ "width": 390,
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "mode": "dark",
+ "deviceScaleFactor": 1,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 390,
+  "height": 2532
+ },
+ "provisional": "B-4 is open",
+ "masks": [
+  {
+   "selector": "[class*=\"banner-close\"]",
+   "reason": "Ad slot (its close button is on the site; ad content is blocked)",
+   "x": 0,
+   "y": 1042.25,
+   "width": 390,
+   "height": 260
+  }
+ ]
+}

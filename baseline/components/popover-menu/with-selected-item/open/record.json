@@ -1,0 +1,93 @@
+{
+ "component": "popover-menu",
+ "variant": "with-selected-item",
+ "state": "open",
+ "source": "site",
+ "page": "https://dtf.ru/",
+ "selector": ".popover",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 370,
+    "y": 114,
+    "width": 171,
+    "height": 236
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 362,
+      "y": 79,
+      "width": 187,
+      "height": 252
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 362,
+      "y": 79,
+      "width": 187,
+      "height": 252
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 370,
+    "y": 114,
+    "width": 171,
+    "height": 236
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 362,
+      "y": 79,
+      "width": 187,
+      "height": 252
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 362,
+      "y": 79,
+      "width": 187,
+      "height": 252
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "1440": "outer.html"
+ },
+ "keyframes": {
+  "modal-toggle-enter": "@keyframes modal-toggle-enter { \n  0% { opacity: 0; transform: scale(0.96); pointer-events: none; }\n  100% { opacity: 1; transform: scale(1); pointer-events: auto; }\n}"
+ },
+ "corners": {
+  "1440": [
+   {
+    "class": "popover__surface modal-toggle-surface",
+    "supported": {
+     "cornerShape": "superellipse(1.3)",
+     "borderRadius": "28.656px"
+    },
+    "notSupported": {
+     "borderRadius": "24px"
+    }
+   }
+  ]
+ }
+}

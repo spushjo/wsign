@@ -1,0 +1,19 @@
+{
+ "screen": "SCR-2",
+ "url": "https://dtf.ru/cinema/5492054-film-obssesiya-populyarnyy-na-imdb",
+ "width": 768,
+ "viewport": {
+  "width": 768,
+  "height": 1024
+ },
+ "mode": "light",
+ "deviceScaleFactor": 1,
+ "image": {
+  "x": 0,
+  "y": 0,
+  "width": 768,
+  "height": 3072
+ },
+ "provisional": "B-4 is open",
+ "masks": []
+}

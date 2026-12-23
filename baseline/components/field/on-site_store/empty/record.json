@@ -1,0 +1,76 @@
+{
+ "component": "field",
+ "variant": "on-site_store",
+ "state": "empty",
+ "source": "site",
+ "page": "https://dtf.ru/store",
+ "selector": ".field:has(input[placeholder=\"Логин\"])",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 390,
+    "y": 305,
+    "width": 270,
+    "height": 65.938
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 382,
+      "y": 297,
+      "width": 286,
+      "height": 82
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 382,
+      "y": 297,
+      "width": 286,
+      "height": 82
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 390,
+    "y": 305,
+    "width": 270,
+    "height": 65.938
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 382,
+      "y": 297,
+      "width": 286,
+      "height": 82
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 382,
+      "y": 297,
+      "width": 286,
+      "height": 82
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "1440": "outer.html"
+ }
+}

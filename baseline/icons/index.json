@@ -1,0 +1,1041 @@
+{
+ "sprite": "https://dtf.ru/assets/spritemap.7d041e8c.svg",
+ "symbols": 207,
+ "icons": [
+  {
+   "name": "appstore",
+   "file": "appstore.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "playstation",
+   "file": "playstation.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "steam",
+   "file": "steam.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "achievement",
+   "file": "achievement.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "adult",
+   "file": "adult.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "ai_assistant_static",
+   "file": "ai_assistant_static.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "alert",
+   "file": "alert.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "app_gallery",
+   "file": "app_gallery.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "app_icon",
+   "file": "app_icon.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "apple",
+   "file": "apple.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "arrow_down_outline",
+   "file": "arrow_down_outline.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "arrow_left",
+   "file": "arrow_left.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "arrow_right",
+   "file": "arrow_right.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "arrow_up_outline",
+   "file": "arrow_up_outline.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "arrow_up_right",
+   "file": "arrow_up_right.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "arrow_up",
+   "file": "arrow_up.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "audio",
+   "file": "audio.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "back",
+   "file": "back.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "badge_plus_static",
+   "file": "badge_plus_static.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "badge_pro_static",
+   "file": "badge_pro_static.svg",
+   "viewBox": "0 0 89 88"
+  },
+  {
+   "name": "badge_tick",
+   "file": "badge_tick.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "ban",
+   "file": "ban.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "barcode",
+   "file": "barcode.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "bell_strike",
+   "file": "bell_strike.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "bell_thin",
+   "file": "bell_thin.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "bell",
+   "file": "bell.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "bolt",
+   "file": "bolt.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "bookmark_active",
+   "file": "bookmark_active.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "bookmark",
+   "file": "bookmark.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "chart",
+   "file": "chart.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "chatgpt",
+   "file": "chatgpt.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "chevron_down_big",
+   "file": "chevron_down_big.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "chevron_down",
+   "file": "chevron_down.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "chevron_left_big",
+   "file": "chevron_left_big.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "chevron_left",
+   "file": "chevron_left.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "chevron_right",
+   "file": "chevron_right.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "chevron_up_big",
+   "file": "chevron_up_big.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "chevron_up",
+   "file": "chevron_up.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "circle_attention",
+   "file": "circle_attention.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "circle_cross",
+   "file": "circle_cross.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "circle_tick",
+   "file": "circle_tick.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "claude",
+   "file": "claude.svg",
+   "viewBox": "0 0 256 257"
+  },
+  {
+   "name": "clock",
+   "file": "clock.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "code",
+   "file": "code.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "comment",
+   "file": "comment.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "copy",
+   "file": "copy.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "courses_thin",
+   "file": "courses_thin.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "courses",
+   "file": "courses.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "cross",
+   "file": "cross.svg",
+   "viewBox": "0 0 22 22"
+  },
+  {
+   "name": "delete_thread",
+   "file": "delete_thread.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "delete",
+   "file": "delete.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "diamond_flat",
+   "file": "diamond_flat.svg",
+   "viewBox": "0 0 12 12"
+  },
+  {
+   "name": "diamond",
+   "file": "diamond.svg",
+   "viewBox": "0 0 12 12"
+  },
+  {
+   "name": "discount",
+   "file": "discount.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "discovery",
+   "file": "discovery.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "dots",
+   "file": "dots.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "double_tick",
+   "file": "double_tick.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "download",
+   "file": "download.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "enter",
+   "file": "enter.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "eye_filled",
+   "file": "eye_filled.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "eye",
+   "file": "eye.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "eyes",
+   "file": "eyes.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "feed",
+   "file": "feed.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "file",
+   "file": "file.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "filter",
+   "file": "filter.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "flag",
+   "file": "flag.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "flash",
+   "file": "flash.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "fullscreen_off",
+   "file": "fullscreen_off.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "fullscreen_on",
+   "file": "fullscreen_on.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "game",
+   "file": "game.svg",
+   "viewBox": "0 0 60 60"
+  },
+  {
+   "name": "gif",
+   "file": "gif.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "gift_filled",
+   "file": "gift_filled.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "gift",
+   "file": "gift.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "google_day",
+   "file": "google_day.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "google_play_bw",
+   "file": "google_play_bw.svg",
+   "viewBox": "0 0 12 12"
+  },
+  {
+   "name": "google_play",
+   "file": "google_play.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "google",
+   "file": "google.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "headphones",
+   "file": "headphones.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "heart",
+   "file": "heart.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "home_thin",
+   "file": "home_thin.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "home",
+   "file": "home.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "image",
+   "file": "image.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "info",
+   "file": "info.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "like_filled",
+   "file": "like_filled.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "like",
+   "file": "like.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "link",
+   "file": "link.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "lock",
+   "file": "lock.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "login_filled",
+   "file": "login_filled.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "login_thin",
+   "file": "login_thin.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "login",
+   "file": "login.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "logout",
+   "file": "logout.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "mail",
+   "file": "mail.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "marketplace_thin",
+   "file": "marketplace_thin.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "marketplace",
+   "file": "marketplace.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "maximize",
+   "file": "maximize.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "mention_clear",
+   "file": "mention_clear.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "messenger_thin",
+   "file": "messenger_thin.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "messenger",
+   "file": "messenger.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "minimize",
+   "file": "minimize.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "minus",
+   "file": "minus.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "more_vertical",
+   "file": "more_vertical.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "move",
+   "file": "move.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "mute",
+   "file": "mute.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "my_feed",
+   "file": "my_feed.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "neuro",
+   "file": "neuro.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "new_static",
+   "file": "new_static.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "no_theme",
+   "file": "no_theme.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "noad",
+   "file": "noad.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "nowrap",
+   "file": "nowrap.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "palette",
+   "file": "palette.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "pause_small",
+   "file": "pause_small.svg",
+   "viewBox": "0 0 8 8"
+  },
+  {
+   "name": "pause",
+   "file": "pause.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "pen_solid",
+   "file": "pen_solid.svg",
+   "viewBox": "0 0 12 12"
+  },
+  {
+   "name": "pen_square",
+   "file": "pen_square.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "pen",
+   "file": "pen.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "pin_filled",
+   "file": "pin_filled.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "pin",
+   "file": "pin.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "plane",
+   "file": "plane.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "play_small",
+   "file": "play_small.svg",
+   "viewBox": "0 0 8 8"
+  },
+  {
+   "name": "play",
+   "file": "play.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "playback_speed",
+   "file": "playback_speed.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "plus",
+   "file": "plus.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "pointer",
+   "file": "pointer.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "pro_outline",
+   "file": "pro_outline.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "promo",
+   "file": "promo.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "qr",
+   "file": "qr.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "quiz_colorized_static",
+   "file": "quiz_colorized_static.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "quiz",
+   "file": "quiz.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "rating_outline",
+   "file": "rating_outline.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "reaction_add",
+   "file": "reaction_add.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "reaction_like",
+   "file": "reaction_like.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "refresh",
+   "file": "refresh.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "reply_to",
+   "file": "reply_to.svg",
+   "viewBox": "0 0 14 14"
+  },
+  {
+   "name": "reply",
+   "file": "reply.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "repost",
+   "file": "repost.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "rocket_filled",
+   "file": "rocket_filled.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "rocket",
+   "file": "rocket.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "rouble",
+   "file": "rouble.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "ru_store",
+   "file": "ru_store.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "rules",
+   "file": "rules.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "save",
+   "file": "save.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "search_enhanced",
+   "file": "search_enhanced.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "search_thin",
+   "file": "search_thin.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "search_tick",
+   "file": "search_tick.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "search",
+   "file": "search.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "settings",
+   "file": "settings.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "share",
+   "file": "share.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "sidebar_open",
+   "file": "sidebar_open.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "sidebar_toggle",
+   "file": "sidebar_toggle.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "sort",
+   "file": "sort.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "spoiler",
+   "file": "spoiler.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "star_filled",
+   "file": "star_filled.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "star",
+   "file": "star.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "steam_stroke_thin",
+   "file": "steam_stroke_thin.svg",
+   "viewBox": "0 0 28 28"
+  },
+  {
+   "name": "stop_filled",
+   "file": "stop_filled.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "subs",
+   "file": "subs.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "success",
+   "file": "success.svg",
+   "viewBox": "0 0 140 140"
+  },
+  {
+   "name": "summary",
+   "file": "summary.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "telegram",
+   "file": "telegram.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "tick_redaction",
+   "file": "tick_redaction.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "tick",
+   "file": "tick.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "triangle_down",
+   "file": "triangle_down.svg",
+   "viewBox": "0 0 6 8"
+  },
+  {
+   "name": "triangle_up",
+   "file": "triangle_up.svg",
+   "viewBox": "0 0 6 8"
+  },
+  {
+   "name": "typograph",
+   "file": "typograph.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "unsubscribe",
+   "file": "unsubscribe.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "version",
+   "file": "version.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "vk",
+   "file": "vk.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "volume_half",
+   "file": "volume_half.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "volume_max",
+   "file": "volume_max.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "volume_min",
+   "file": "volume_min.svg",
+   "viewBox": "0 0 20 20"
+  },
+  {
+   "name": "vpn",
+   "file": "vpn.svg",
+   "viewBox": "0 0 22 22"
+  },
+  {
+   "name": "wrap",
+   "file": "wrap.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "yandex",
+   "file": "yandex.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "category_ai",
+   "file": "category_ai.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_b2b",
+   "file": "category_b2b.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_banks",
+   "file": "category_banks.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_city",
+   "file": "category_city.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_cloud",
+   "file": "category_cloud.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_communication",
+   "file": "category_communication.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_construction",
+   "file": "category_construction.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_content",
+   "file": "category_content.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_crypto",
+   "file": "category_crypto.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_design",
+   "file": "category_design.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_dev",
+   "file": "category_dev.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_education",
+   "file": "category_education.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_finance",
+   "file": "category_finance.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_health",
+   "file": "category_health.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_hr",
+   "file": "category_hr.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_invest",
+   "file": "category_invest.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_law",
+   "file": "category_law.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_logistics",
+   "file": "category_logistics.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_manufacture",
+   "file": "category_manufacture.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_marketing",
+   "file": "category_marketing.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_marketplaces",
+   "file": "category_marketplaces.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_migration",
+   "file": "category_migration.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_realestate",
+   "file": "category_realestate.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_retail",
+   "file": "category_retail.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_seo",
+   "file": "category_seo.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_telegram",
+   "file": "category_telegram.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "category_travel",
+   "file": "category_travel.svg",
+   "viewBox": "0 0 16 17"
+  },
+  {
+   "name": "comment_filled",
+   "file": "comment_filled.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "donate",
+   "file": "donate.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "lock_full",
+   "file": "lock_full.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "mention",
+   "file": "mention.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "reply_filled",
+   "file": "reply_filled.svg",
+   "viewBox": "0 0 16 16"
+  },
+  {
+   "name": "sad",
+   "file": "sad.svg",
+   "viewBox": "0 0 24 24"
+  },
+  {
+   "name": "tick_filled",
+   "file": "tick_filled.svg",
+   "viewBox": "0 0 16 16"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "component": "author",
+ "variant": "compact-comment_36",
+ "state": "name-hover",
+ "source": "site",
+ "page": "https://dtf.ru/",
+ "selector": ".comment-item--compact .author",
+ "action": "hover",
+ "target": ".author__name",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 1066,
+    "y": 834,
+    "width": 268,
+    "height": 36
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 1058,
+      "y": 268,
+      "width": 284,
+      "height": 52
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 1058,
+      "y": 268,
+      "width": 284,
+      "height": 52
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 1066,
+    "y": 834,
+    "width": 268,
+    "height": 36
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 1058,
+      "y": 268,
+      "width": 284,
+      "height": 52
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 1058,
+      "y": 268,
+      "width": 284,
+      "height": 52
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "1440": "outer.html"
+ }
+}

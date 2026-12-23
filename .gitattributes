@@ -1,0 +1,2 @@
+# Hashes in baseline/manifest.json cover exact bytes: no line-ending conversion.
+baseline/** -text

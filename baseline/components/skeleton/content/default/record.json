@@ -1,0 +1,164 @@
+{
+ "component": "skeleton",
+ "variant": "content",
+ "state": "default",
+ "source": "site",
+ "page": "https://dtf.ru/",
+ "selector": ".skeleton-content",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 350,
+    "y": 1096,
+    "width": 640,
+    "height": 248
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 342,
+      "y": 530,
+      "width": 656,
+      "height": 264
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 342,
+      "y": 530,
+      "width": 656,
+      "height": 264
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 350,
+    "y": 1096,
+    "width": 640,
+    "height": 248
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 342,
+      "y": 530,
+      "width": 656,
+      "height": 264
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 342,
+      "y": 530,
+      "width": 656,
+      "height": 264
+     }
+    }
+   }
+  },
+  {
+   "width": 768,
+   "mode": "light",
+   "box": {
+    "x": 64,
+    "y": 1160,
+    "width": 640,
+    "height": 248
+   },
+   "sameAs": 1440
+  },
+  {
+   "width": 768,
+   "mode": "dark",
+   "box": {
+    "x": 64,
+    "y": 1160,
+    "width": 640,
+    "height": 248
+   },
+   "sameAs": 1440
+  },
+  {
+   "width": 390,
+   "mode": "light",
+   "box": {
+    "x": 0,
+    "y": 1364.375,
+    "width": 390,
+    "height": 248
+   },
+   "styles": "styles.390.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "390.light@1x.png",
+     "clip": {
+      "x": 0,
+      "y": 290,
+      "width": 390,
+      "height": 265
+     }
+    },
+    "2x": {
+     "file": "390.light@2x.png",
+     "clip": {
+      "x": 0,
+      "y": 290,
+      "width": 390,
+      "height": 265
+     }
+    }
+   }
+  },
+  {
+   "width": 390,
+   "mode": "dark",
+   "box": {
+    "x": 0,
+    "y": 1364.375,
+    "width": 390,
+    "height": 248
+   },
+   "styles": "styles.390.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "390.dark@1x.png",
+     "clip": {
+      "x": 0,
+      "y": 290,
+      "width": 390,
+      "height": 265
+     }
+    },
+    "2x": {
+     "file": "390.dark@2x.png",
+     "clip": {
+      "x": 0,
+      "y": 290,
+      "width": 390,
+      "height": 265
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "390": "outer.html",
+  "1440": "outer.html"
+ },
+ "keyframes": {
+  "skeleton-loading": "@keyframes skeleton-loading { \n  0% { opacity: 1; }\n  100% { opacity: 0.5; }\n}"
+ }
+}

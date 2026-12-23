@@ -1,0 +1,78 @@
+{
+ "component": "field",
+ "variant": "on-site_quick-search",
+ "state": "focus",
+ "source": "site",
+ "page": "https://dtf.ru/",
+ "selector": ".quick-search .field",
+ "action": "focus",
+ "target": "input",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 350,
+    "y": 218,
+    "width": 640,
+    "height": 48
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 342,
+      "y": 0,
+      "width": 656,
+      "height": 62
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 342,
+      "y": 0,
+      "width": 656,
+      "height": 62
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 350,
+    "y": 217,
+    "width": 640,
+    "height": 50
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 342,
+      "y": 0,
+      "width": 656,
+      "height": 63
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 342,
+      "y": 0,
+      "width": 656,
+      "height": 63
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "1440": "outer.html"
+ }
+}

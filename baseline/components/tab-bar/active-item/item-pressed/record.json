@@ -1,0 +1,141 @@
+{
+ "component": "tab-bar",
+ "variant": "active-item",
+ "state": "item-pressed",
+ "source": "site",
+ "page": "https://dtf.ru/",
+ "selector": ".tabbar",
+ "action": "press",
+ "target": ".tabbar__item:not(.tabbar__item--active)",
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 768,
+   "mode": "light",
+   "box": {
+    "x": 20,
+    "y": 1524,
+    "width": 728,
+    "height": 50
+   },
+   "styles": "styles.768.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "768.light@1x.png",
+     "clip": {
+      "x": 12,
+      "y": 956,
+      "width": 744,
+      "height": 66
+     }
+    },
+    "2x": {
+     "file": "768.light@2x.png",
+     "clip": {
+      "x": 12,
+      "y": 956,
+      "width": 744,
+      "height": 66
+     }
+    }
+   }
+  },
+  {
+   "width": 768,
+   "mode": "dark",
+   "box": {
+    "x": 20,
+    "y": 1524,
+    "width": 728,
+    "height": 50
+   },
+   "styles": "styles.768.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "768.dark@1x.png",
+     "clip": {
+      "x": 12,
+      "y": 956,
+      "width": 744,
+      "height": 66
+     }
+    },
+    "2x": {
+     "file": "768.dark@2x.png",
+     "clip": {
+      "x": 12,
+      "y": 956,
+      "width": 744,
+      "height": 66
+     }
+    }
+   }
+  },
+  {
+   "width": 390,
+   "mode": "light",
+   "box": {
+    "x": 16,
+    "y": 1459,
+    "width": 358,
+    "height": 50
+   },
+   "styles": "styles.390.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "390.light@1x.png",
+     "clip": {
+      "x": 8,
+      "y": 778,
+      "width": 374,
+      "height": 66
+     }
+    },
+    "2x": {
+     "file": "390.light@2x.png",
+     "clip": {
+      "x": 8,
+      "y": 778,
+      "width": 374,
+      "height": 66
+     }
+    }
+   }
+  },
+  {
+   "width": 390,
+   "mode": "dark",
+   "box": {
+    "x": 16,
+    "y": 1459,
+    "width": 358,
+    "height": 50
+   },
+   "styles": "styles.390.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "390.dark@1x.png",
+     "clip": {
+      "x": 8,
+      "y": 778,
+      "width": 374,
+      "height": 66
+     }
+    },
+    "2x": {
+     "file": "390.dark@2x.png",
+     "clip": {
+      "x": 8,
+      "y": 778,
+      "width": 374,
+      "height": 66
+     }
+    }
+   }
+  }
+ ],
+ "html": {
+  "390": "outer.html",
+  "768": "outer.html"
+ }
+}

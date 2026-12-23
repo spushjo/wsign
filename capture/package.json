@@ -1,0 +1,12 @@
+{
+  "name": "dtf-baseline-capture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "coverage": "node coverage.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

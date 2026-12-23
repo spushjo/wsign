@@ -1,0 +1,124 @@
+{
+ "component": "link-button",
+ "variant": "default_fancy",
+ "state": "focus",
+ "source": "probe",
+ "basis": "LinkButton render function: props to, size, disabled, icon, isFancy",
+ "action": "focus",
+ "probeHost": {
+  "background": "var(--theme-color-background-content)",
+  "width": "auto"
+ },
+ "theme": "classic",
+ "captures": [
+  {
+   "width": 1440,
+   "mode": "light",
+   "box": {
+    "x": 64,
+    "y": 104,
+    "width": 133,
+    "height": 26
+   },
+   "styles": "styles.1440.light.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.light@1x.png",
+     "clip": {
+      "x": 56,
+      "y": 96,
+      "width": 149,
+      "height": 42
+     }
+    },
+    "2x": {
+     "file": "1440.light@2x.png",
+     "clip": {
+      "x": 56,
+      "y": 96,
+      "width": 149,
+      "height": 42
+     }
+    }
+   }
+  },
+  {
+   "width": 1440,
+   "mode": "dark",
+   "box": {
+    "x": 64,
+    "y": 104,
+    "width": 133,
+    "height": 26
+   },
+   "styles": "styles.1440.dark.json",
+   "screenshots": {
+    "1x": {
+     "file": "1440.dark@1x.png",
+     "clip": {
+      "x": 56,
+      "y": 96,
+      "width": 149,
+      "height": 42
+     }
+    },
+    "2x": {
+     "file": "1440.dark@2x.png",
+     "clip": {
+      "x": 56,
+      "y": 96,
+      "width": 149,
+      "height": 42
+     }
+    }
+   }
+  },
+  {
+   "width": 768,
+   "mode": "light",
+   "box": {
+    "x": 64,
+    "y": 104,
+    "width": 133,
+    "height": 26
+   },
+   "sameAs": 1440
+  },
+  {
+   "width": 768,
+   "mode": "dark",
+   "box": {
+    "x": 64,
+    "y": 104,
+    "width": 133,
+    "height": 26
+   },
+   "sameAs": 1440
+  },
+  {
+   "width": 390,
+   "mode": "light",
+   "box": {
+    "x": 48,
+    "y": 104,
+    "width": 133,
+    "height": 26
+   },
+   "sameAs": 1440
+  },
+  {
+   "width": 390,
+   "mode": "dark",
+   "box": {
+    "x": 48,
+    "y": 104,
+    "width": 133,
+    "height": 26
+   },
+   "sameAs": 1440
+  }
+ ],
+ "html": {
+  "1440": "outer.html"
+ }
+}

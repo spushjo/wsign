@@ -41,7 +41,9 @@ if (SHARD === null) {
   const rules = fs.readdirSync(cssDir).flatMap((f) => (fs.readFileSync(path.join(cssDir, f), 'utf8').match(/(?:@media[^{]+\{)?\.slider[^{}]*\{[^}]*\}/g) ?? []).map((r) => `/* ${f} */ ${r}${r.startsWith('@media') ? '}' : ''}`));
   fs.mkdirSync(path.join(OUT, 'slider'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'slider', 'authored-rules.css'), rules.join('\n') + '\n');
-  if (!only.length) writeJson(path.join(BASELINE, 'gaps.json'), { known: GAPS, failedCaptures: failures, assetsMissingOffline: missed });
+  // A partial run knows only its own failures, so it updates just the list of known gaps.
+  const gapsFile = path.join(BASELINE, 'gaps.json');
+  writeJson(gapsFile, only.length ? { ...JSON.parse(fs.readFileSync(gapsFile, 'utf8')), known: GAPS } : { known: GAPS, failedCaptures: failures, assetsMissingOffline: missed });
   console.log(`${parts.reduce((n, p) => n + p.states, 0)} states in ${Math.round((Date.now() - t0) / 1000)} s; ${failures.length} failures; ${missed.length} assets missing`);
   for (const f of failures) console.log('  FAIL', JSON.stringify(f));
   process.exit(failures.length ? 1 : 0);

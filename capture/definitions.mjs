@@ -227,7 +227,7 @@ export default defs;
 
 // Things that were looked for and are not captured. Written to baseline/gaps.json and shown by coverage.mjs.
 export const GAPS = {
-  slider: [{ variant: 'all (minimum, middle, maximum, pressed, step marks)', reason: 'The site does not use it: none of the 113 scripts of the build of 2026-12-23, settings pages included, contains its markup. Only its CSS rules remain (authored-rules.css). Building it would mean guessing the DOM' }],
+  slider: [{ variant: 'all (minimum, middle, maximum, pressed, step marks)', reason: 'The site does not use it: none of the 126 scripts of the build of 2026-12-23 contains its markup, including the settings pages and the auth and other modals. The audio player volume bar only borrows its --theme-color-slider-step-background colour; the video player and clips have sliders of their own. Only its CSS rules remain (authored-rules.css). Building it would mean guessing the DOM' }],
   header: [{ variant: 'signed in, with unread notifications', reason: 'The demo account has none' }, { variant: 'login, write and search hover at 768 and 390 px', reason: 'The site shows only the logo there' }],
   'sidebar-navigation': [{ variant: '768 and 390 px', reason: 'The site hides the left column below 925 px' }],
   textarea: [{ variant: 'height while typing', reason: 'Set by script; only the CSS minimum is measured' }],

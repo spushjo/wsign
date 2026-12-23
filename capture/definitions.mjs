@@ -112,6 +112,9 @@ site('popover-menu', 'with-icons', 'popover-share', '.popover', { open: {}, 'ite
 
 // CMP-11 Modal
 site('modal', 'default', 'modal', '.modal-overlay', { open: {}, 'close-hover': { act: 'hover', target: '.modal-window__close' } }, { widths: ALL });
+// The two steps of one modal. The change between them is in baseline/motion/modal-steps/ (record.mjs)
+site('modal', 'steps_first', 'modal-step-1', '.modal-overlay', { open: {} }, { widths: ALL });
+site('modal', 'steps_second', 'modal-step-2', '.modal-overlay', { open: {}, 'back-hover': { act: 'hover', target: '.modal-window__back' } }, { widths: ALL });
 
 // CMP-12 Alert
 const alert = (ic, text, btn) => `<div class="alert">${icon(ic, 24, 'alert__icon')}<p class="alert__text">${text}</p>${btn ? '<button class="link-button link-button--small alert__button">Отменить</button>' : `<button class="xyOaXyd- mKGpm5HX alert__close">${icon('cross', 16)}</button>`}</div>`;
@@ -227,7 +230,7 @@ export default defs;
 
 // Things that were looked for and are not captured. Written to baseline/gaps.json and shown by coverage.mjs.
 export const GAPS = {
-  modal: [{ variant: 'step change', reason: 'In modals with several steps the content slides 150 px sideways between steps (200 ms, reversed when going back). It is a view transition with no state to hold still, so it is not measured. The rules are in css/: modal-content-enter, modal-content-leave and --modal-slide-distance' }],
+  modal: [{ variant: 'steps of the auth, donation, Pro and onboarding modals', reason: 'They use the same modal window and the same change between steps. robots.txt disallows ?modal=auth, and the others need a purchase, a registration or a new account' }],
   header: [{ variant: 'signed in, with unread notifications', reason: 'The demo account has none' }, { variant: 'login, write and search hover at 768 and 390 px', reason: 'The site shows only the logo there' }],
   'sidebar-navigation': [{ variant: '768 and 390 px', reason: 'The site hides the left column below 925 px' }],
   textarea: [{ variant: 'height while typing', reason: 'Set by script; only the CSS minimum is measured' }],

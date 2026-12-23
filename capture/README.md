@@ -13,7 +13,7 @@ Only `record.mjs` opens the site: one page at a time, two seconds apart, with ad
 refuses paths that robots.txt disallows and stops if the site blocks it. Every other script works from its recording
 in `.cache/` (not in git). A new live run replaces `baseline/` with today's site.
 
-Pages are recorded signed out, except the signed-in home feed and the post editor. Those need the demo account's session as a Playwright
+Pages are recorded signed out, except the signed-in home feed, the post editor and the Plus modal. Those need the demo account's session as a Playwright
 storage state in `auth.json` at the repo root; without it those jobs are skipped. The site may replace the token on
 use, so the newest session is kept in `capture/.auth/`. Both are ignored by git and must stay so (SPEC.md REF-8). While
 signed in, the script blocks every request that could change the account. The editor is opened through `/?modal=editor`
@@ -31,6 +31,7 @@ one build.
 | `components/computed-defaults.json` | Shared style table, needed to read any `styles.*.json` |
 | `icons/` | One SVG per sprite symbol, path data unchanged |
 | `screens/` | PNG at scale 1, plus a `.masks.json` with the regions to mask |
+| `motion/modal-steps/` | The change between two steps of a modal, see below |
 | `css/`, `fonts/` | The site's stylesheets as served, and the Roboto files. Use them for hover rules, breakpoints and keyframes |
 | `probe-checks.json` | Site elements compared with a copy of themselves in the probe container |
 | `gaps.json`, `COVERAGE.md` | What is missing, and why |
@@ -47,6 +48,24 @@ one build.
   only when the pseudo-element is generated. `context` lists custom properties inherited from the page.
 - `<width>.<mode>@1x.png` and `@2x.png`: the element plus 8 px around it.
 - `corners`: radii where `corner-shape` is supported and where it is not.
+
+## Modal steps (CMP-11)
+
+Modals have their own routing. The `?modal=` value picks the modal, and a slash leads to a further step:
+`/?modal=plus`, then `/?modal=plus/promocode`. Opening a step adds it to a stack and shows the back button.
+
+`motion/modal-steps/` holds that example:
+
+- `<width>.json`: `routing` lists the address, the back button and the direction after each action. `forward` and `back`
+  list every animated layer with its duration, easing and keyframes, and the window box before and after.
+- `<width>.<mode>.<direction>.<time>.png`: the change stopped at that time.
+
+The change is a browser view transition with three layers: window, header and content. All take 200 ms with `ease`. The
+content moves 150 px and fades, the header fades, and the window changes from one size and place to the other. With
+`prefers-reduced-motion` the site sets the duration and distance to 0 (see `css/`).
+
+A flaw of the site to copy: after the browser's Back, the first step still shows a back button. After the modal's own
+back button it doesn't.
 
 ## Things to know
 

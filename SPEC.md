@@ -2,7 +2,7 @@
 
 Version 1.1, 2026-12-23. Status: draft until B-1 is closed.
 
-Changes from 1.0: the settings screen (SCR-5) is removed, the editor is captured through `/?modal=editor`, Search (CMP-23) is added, and Slider (CMP-09) is removed because nothing on the site uses it. SCR-5 and CMP-09 are not reused.
+Changes from 1.0: the settings screen (SCR-5) is removed, the editor is captured through `/?modal=editor`, Search (CMP-23) is added, Slider (CMP-09) is removed because nothing on the site uses it, and Modal (CMP-11) now covers modals with steps. SCR-5 and CMP-09 are not reused.
 
 This spec defines a React design system that matches https://dtf.ru, and how the client accepts or rejects it. The client owns the site. Work is accepted when every requirement below passes. Any failure means rejection, unless the client approver has signed a deviation (ACC-3).
 
@@ -29,7 +29,7 @@ This spec defines a React design system that matches https://dtf.ru, and how the
 - Safari and Firefox.
 - The settings pages.
 - The search results page (`/discovery`). Search covers only the search that opens in the header.
-- API calls, routing, real login, and saving or publishing from the editor.
+- API calls, routing (except the `?modal=` address of a modal, CMP-11), real login, and saving or publishing from the editor.
 - Reusable editor components. The editor's toolbar, insert menu and blocks exist only as static parts of that screen.
 - Accessibility fixes. The site is matched as it is, and gaps are reported (A11Y-1).
 - An npm package and an HTML match report.
@@ -92,7 +92,7 @@ Each component must pass every requirement in section 6. Its required variants a
 | CMP-07 | Checkbox | Off, on, disabled | Toggles |
 | CMP-08 | Radio | Off, on, disabled | One choice per group |
 | CMP-10 | Popover menu | Open, item hover, selected item | Opens; closes on outside click |
-| CMP-11 | Modal | Open, with overlay, at all three widths | Opens and closes |
+| CMP-11 | Modal | Open, with overlay, at all three widths; a modal with two steps (`/?modal=plus`, then `/?modal=plus/promocode`): both steps, and the change between them forward and back | Opens and closes. Each step has its own `?modal=` address. A link to the next step slides the content forward and shows a back button; the back button and the browser's Back slide it the other way; closing clears the address |
 | CMP-12 | Alert | All types found | Appears and dismisses |
 | CMP-13 | Skeleton | Bar, circle, content | Animates as on the site |
 | CMP-14 | Avatar and Author | All sizes found; with and without subsite | Links |

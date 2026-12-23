@@ -20,6 +20,7 @@ export const PAGES = {
   post: '/cinema/5492054-film-obssesiya-populyarnyy-na-imdb',
   subsite: '/games',
   store: '/store',
+  modal: '/?modal=plus', // a modal with a second step, /?modal=plus/promocode
   editor: '/?modal=editor', // robots.txt disallows /editor, not this address
 };
 export const SCREENS = { home: 'SCR-1', post: 'SCR-2', subsite: 'SCR-3', 'home-signed-in': 'SCR-4', editor: 'SCR-6' };

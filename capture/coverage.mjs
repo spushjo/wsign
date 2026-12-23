@@ -16,7 +16,7 @@ const SPEC = {
   'CMP-07 Checkbox': ['checkbox', { off: ['off/default'], on: ['on/default'], disabled: ['off/disabled', 'on/disabled'] }],
   'CMP-08 Radio': ['radio', { off: ['off/default'], on: ['on/default'], disabled: ['off/disabled', 'on/disabled'] }],
   'CMP-10 Popover menu': ['popover-menu', { open: ['with-icons/open'], 'item hover': ['with-icons/item-hover'], 'selected item': ['with-selected-item/open'] }],
-  'CMP-11 Modal': ['modal', { 'open with overlay at 3 widths': ['default/open@1440', 'default/open@768', 'default/open@390'] }],
+  'CMP-11 Modal': ['modal', { 'open with overlay at 3 widths': ['default/open@1440', 'default/open@768', 'default/open@390'], 'two steps at 3 widths': [1440, 768, 390].flatMap((w) => [`steps_first/open@${w}`, `steps_second/open@${w}`]) }, { 'step change, both directions': [1440, 768, 390].flatMap((w) => [`motion/modal-steps/${w}.json`, ...['light', 'dark'].flatMap((m) => ['forward', 'back'].flatMap((d) => ['000', '050', '100', '150', '200'].map((t) => `motion/modal-steps/${w}.${m}.${d}.${t}ms.png`)))]) }],
   'CMP-12 Alert': ['alert', { 'types found': ['success/default', 'error/default', 'warning/default'] }],
   'CMP-13 Skeleton': ['skeleton', { bar: ['bar/default'], circle: ['circle/default'], content: ['content/default'] }],
   'CMP-14 Avatar and Author': ['author', { 'with subsite': ['post_40_with-subsite/default'], 'without subsite': ['post_40_without-subsite/default'], 'sizes found': ['comment_36/default', 'avatar_subsite-page_90/default', 'avatar_content-comment_28/default'] }],
@@ -47,7 +47,7 @@ function load(dir) {
 }
 let bad = 0;
 const rows = [];
-for (const [label, [dir, want]] of Object.entries(SPEC)) {
+for (const [label, [dir, want, files = {}]] of Object.entries(SPEC)) {
   const base = path.join(root, dir);
   const recs = {};
   for (const v of fs.existsSync(base) ? fs.readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory()) : []) for (const s of fs.readdirSync(path.join(base, v.name))) { const r = load(path.join(base, v.name, s)); if (r) recs[`${v.name}/${s}`] = r; }
@@ -56,19 +56,24 @@ for (const [label, [dir, want]] of Object.entries(SPEC)) {
     const lack = paths.filter((p) => { const [k, w] = p.split('@'); const r = recs[k]; return !r || r.broken.length || r.modes.size < 2 || (w && !r.widths.has(+w)); });
     if (lack.length) missing.push(lack.length === paths.length ? name : `${name} (${lack.length} of ${paths.length})`);
   }
+  for (const [name, paths] of Object.entries(files)) { // files outside components/
+    const lack = paths.filter((p) => !fs.existsSync(path.join(BASELINE, p)) || fs.statSync(path.join(BASELINE, p)).size === 0);
+    if (lack.length) missing.push(lack.length === paths.length ? name : `${name} (${lack.length} of ${paths.length})`);
+  }
+  const total = Object.keys(want).length + Object.keys(files).length;
   const broken = Object.entries(recs).filter(([, r]) => r.broken.length);
   const known = gaps.known[dir] ?? [];
   const failed = gaps.failedCaptures.filter((f) => f.component === dir);
-  bad += broken.length + failed.length + (missing.length && !known.length ? 1 : 0);
+  bad += broken.length + failed.length + missing.length;
   const variants = new Set(Object.keys(recs).map((k) => k.split('/')[0]));
   const states = [...new Set(Object.keys(recs).map((k) => k.split('/')[1]))].sort((a, b) => (a === 'default' ? -1 : b === 'default' ? 1 : a.localeCompare(b)));
   const sources = Object.values(recs).reduce((n, r) => ({ ...n, [r.source]: (n[r.source] ?? 0) + 1 }), {});
-  rows.push({ label, dir, required: `${Object.keys(want).length - missing.filter((m) => !m.includes(' of ')).length}/${Object.keys(want).length}`, variants: variants.size, records: Object.keys(recs).length, site: sources.site ?? 0, probe: sources.probe ?? 0, states, missing, known, broken: broken.map(([k, r]) => `${k}: ${r.broken.join(', ')}`), failed });
+  rows.push({ label, dir, required: `${total - missing.length}/${total}`, variants: variants.size, records: Object.keys(recs).length, site: sources.site ?? 0, probe: sources.probe ?? 0, states, missing, known, broken: broken.map(([k, r]) => `${k}: ${r.broken.join(', ')}`), failed });
 }
 const screens = fs.readdirSync(path.join(BASELINE, 'screens')).filter((f) => f.endsWith('.png'));
 const lines = ['# Baseline coverage', '', 'Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records come from elements dtf.ru rendered; "probe" records from elements built with its own classes and markup.', '',
   '| Component | Minimum met | Variants | Records (site / probe) | States captured | Missing, and why |', '|---|---|---|---|---|---|',
-  ...rows.map((r) => `| ${r.label} | ${r.required} | ${r.variants} | ${r.records} (${r.site} / ${r.probe}) | ${r.states.join(', ') || 'none'} | ${[...r.known.map((k) => `**${k.variant}**: ${k.reason}`), ...r.failed.map((f) => `**${f.variant}/${f.state} ${f.width} ${f.mode ?? ''}**: ${f.reason}`), ...r.broken].join('<br>') || 'Nothing'} |`), '',
+  ...rows.map((r) => `| ${r.label} | ${r.required} | ${r.variants} | ${r.records} (${r.site} / ${r.probe}) | ${r.states.join(', ') || 'none'} | ${[...r.missing.map((m) => `**REQUIRED, NOT CAPTURED**: ${m}`), ...r.known.map((k) => `**${k.variant}**: ${k.reason}`), ...r.failed.map((f) => `**${f.variant}/${f.state} ${f.width} ${f.mode ?? ''}**: ${f.reason}`), ...r.broken].join('<br>') || 'Nothing'} |`), '',
   `Screens: ${screens.length} of 30 images (${[...new Set(screens.map((s) => s.slice(0, 5)))].join(', ')}). `, ''];
 fs.writeFileSync(path.join(BASELINE, 'COVERAGE.md'), lines.join('\n'));
 console.log(lines.join('\n'));

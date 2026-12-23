@@ -13,7 +13,7 @@ Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records co
 | CMP-07 Checkbox | 3/3 | 2 | 8 (0 / 8) | default, disabled, hover, invalid | **focus**: The input is visibility:hidden, so it cannot receive focus |
 | CMP-08 Radio | 3/3 | 2 | 10 (0 / 10) | default, disabled, focus, hover, invalid | Nothing |
 | CMP-10 Popover menu | 3/3 | 2 | 5 (5 / 0) | item-hover, open, selected-item-hover | **with-selected-item at 768 and 390 px**: The site hides the sorting menu that shows it below 925 px |
-| CMP-11 Modal | 1/1 | 1 | 2 (2 / 0) | close-hover, open | **step change**: In modals with several steps the content slides 150 px sideways between steps (200 ms, reversed when going back). It is a view transition with no state to hold still, so it is not measured. The rules are in css/: modal-content-enter, modal-content-leave and --modal-slide-distance |
+| CMP-11 Modal | 3/3 | 3 | 5 (5 / 0) | back-hover, close-hover, open | **steps of the auth, donation, Pro and onboarding modals**: They use the same modal window and the same change between steps. robots.txt disallows ?modal=auth, and the others need a purchase, a registration or a new account |
 | CMP-12 Alert | 1/1 | 4 | 5 (2 / 3) | default, close-hover | Nothing |
 | CMP-13 Skeleton | 3/3 | 3 | 3 (3 / 0) | default | Nothing |
 | CMP-14 Avatar and Author | 3/3 | 7 | 11 (11 / 0) | default, name-hover | Nothing |

@@ -6,7 +6,7 @@ import { AUTH_FILE, BASELINE, BLOCKED, CACHE, CONTEXT, DISALLOWED, MASKS, MODES,
 import { launch, setMode, settle, sha256, writeJson } from './lib/browser.mjs';
 
 const only = process.argv.slice(2);
-if (!only.length) for (const d of [CACHE, path.join(BASELINE, 'screens')]) fs.rmSync(d, { recursive: true, force: true }); // a full run starts clean
+if (!only.length) for (const d of [CACHE, path.join(BASELINE, 'screens'), path.join(BASELINE, 'motion')]) fs.rmSync(d, { recursive: true, force: true }); // a full run starts clean
 fs.mkdirSync(path.join(CACHE, 'pages'), { recursive: true });
 fs.mkdirSync(path.join(CACHE, 'assets'), { recursive: true });
 const assetsFile = path.join(CACHE, 'assets.json');
@@ -324,6 +324,102 @@ for (const width of [1440, 768, 390]) {
       await state(s, 'notifications', width, 'Notifications popover, opened by click', (p) => p.locator('.bell__button').click(T));
     }
     await s.done();
+  };
+}
+// A modal can have steps. Each has its own ?modal= address, and the change between them is a view transition, which only
+// the live page can run. It is paused as it starts and moved to fixed times, so the frames are exact.
+const FRAMES = [0, 50, 100, 150, 200];
+for (const width of [1440, 768, 390]) {
+  jobs[`modal-steps-${width}`] = async () => {
+    if (!session()) return console.log('  SKIPPED: no auth.json');
+    const s = await open(width, PAGES.modal, { signedIn: true });
+    const { page } = s;
+    await signedInOrStop(s);
+    const out = path.join(BASELINE, 'motion', 'modal-steps');
+    fs.mkdirSync(out, { recursive: true });
+    const win = page.locator('.modal-window');
+    const promo = page.locator('.modal-window a[href*="promocode"]').first();
+    await promo.waitFor({ timeout: 10000 });
+    await page.waitForTimeout(1200);
+    const now = () => page.evaluate(() => ({ address: location.search.replace(/&source=[^&]*/, ''), backButton: !!document.querySelector('.modal-window__back'), open: !!document.querySelector('.modal-window') }));
+    await freeze(s, 'modal-step-1', width, 'Plus modal, first step');
+    await page.evaluate(() => {
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = (update) => {
+        const t = start(update);
+        window.__motion = t.ready.then(() => {
+          const all = document.getAnimations().filter((a) => a.effect?.pseudoElement?.startsWith('::view-transition'));
+          for (const a of all) { a.pause(); a.currentTime = 0; }
+          window.__animations = all;
+          return {
+            direction: document.documentElement.dataset.modalTransition,
+            animations: all.map((a) => {
+              const { duration, easing, delay, fill } = a.effect.getTiming();
+              return { layer: a.effect.pseudoElement, name: a.animationName, duration, delay, fill, easing, keyframes: a.effect.getKeyframes().map(({ computedOffset, offset, composite, ...k }) => ({ at: computedOffset, ...k })) };
+            }).sort((a, b) => (a.layer + a.name < b.layer + b.name ? -1 : 1)),
+          };
+        });
+        return t;
+      };
+    });
+    /** Do something that changes the step, and return the transition it starts. */
+    const change = async (act, shoot) => {
+      const before = await win.boundingBox();
+      await page.evaluate(() => { window.__motion = undefined; });
+      await act();
+      await page.waitForFunction(() => window.__motion, null, T);
+      const motion = await page.evaluate(() => window.__motion);
+      const after = await win.boundingBox();
+      if (shoot) {
+        const x = Math.max(0, Math.floor(Math.min(before.x, after.x) - 8)); const y = Math.max(0, Math.floor(Math.min(before.y, after.y) - 8));
+        const clip = { x, y, width: Math.min(width, Math.ceil(Math.max(before.x + before.width, after.x + after.width) + 8)) - x, height: Math.min(VIEWPORTS[width].height, Math.ceil(Math.max(before.y + before.height, after.y + after.height) + 8)) - y };
+        motion.clip = clip; motion.window = { before, after };
+        for (const t of FRAMES) {
+          await page.evaluate((ms) => { for (const a of window.__animations) a.currentTime = ms; }, t);
+          await page.screenshot({ path: path.join(out, `${width}.${shoot}.${motion.direction}.${String(t).padStart(3, '0')}ms.png`), clip, animations: 'allow', caret: 'hide' });
+        }
+      }
+      await page.evaluate(() => { for (const a of window.__animations) a.finish(); });
+      await page.waitForTimeout(400);
+      return motion;
+    };
+    const record = { width, viewport: VIEWPORTS[width], frames: FRAMES, routing: [{ action: 'open the address', ...(await now()) }] };
+    for (const mode of MODES) {
+      await setMode(page, mode);
+      await page.waitForTimeout(300);
+      const forward = await change(() => promo.click(T), mode);
+      if (mode === 'light') { record.forward = forward; record.routing.push({ action: 'click the link to the next step', direction: forward.direction, ...(await now()) }); await freeze(s, 'modal-step-2', width, 'Plus modal, second step (promo code) with the back button'); }
+      const back = await change(() => page.locator('.modal-window__back').click(T), mode);
+      if (mode === 'light') { record.back = back; record.routing.push({ action: 'click the back button of the modal', direction: back.direction, ...(await now()) }); }
+    }
+    if (width === 1440) {
+      await change(() => promo.click(T));
+      const m = await change(() => page.goBack()).catch(() => null);
+      record.routing.push({ action: 'after going forward and back once with the modal button: next step, then Back in the browser', direction: m?.direction ?? 'no transition', ...(await now()) });
+      await change(() => promo.click(T)).catch(() => {});
+      await page.locator('.modal-window__close').click(T);
+      await page.waitForTimeout(600);
+      record.routing.push({ action: 'next step, then close', ...(await now()) });
+    }
+    await s.done();
+    if (width === 1440) {
+      const look = (p) => p.evaluate(() => ({ direction: document.documentElement.dataset.modalTransition, address: location.search.replace(/&source=[^&]*/, ''), backButton: !!document.querySelector('.modal-window__back'), open: !!document.querySelector('.modal-window') }));
+      const f = await open(width, PAGES.modal, { signedIn: true });
+      await f.page.locator('.modal-window a[href*="promocode"]').first().click(T);
+      await f.page.locator('.modal-window__back').waitFor(T);
+      await f.page.waitForTimeout(600);
+      await f.page.goBack();
+      await f.page.waitForTimeout(1000);
+      record.routing.push({ action: 'freshly opened: next step, then Back in the browser', ...(await look(f.page)) });
+      await f.done();
+      const d = await open(width, `${PAGES.modal}/promocode`, { signedIn: true });
+      await d.page.locator('.modal-window').waitFor({ timeout: 10000 });
+      await d.page.waitForTimeout(800);
+      record.routing.push({ action: 'open the address of the second step directly', ...(await look(d.page)) });
+      await d.done();
+    }
+    writeJson(path.join(out, `${width}.json`), record);
+    console.log('  motion', record.routing.map((r) => `\n    ${r.action}: ${r.address || '(no ?modal=)'} back button ${r.backButton} ${r.open ? 'open' : 'closed'} ${r.direction ?? ''}`).join(''));
   };
 }
 jobs['store-1440'] = async () => {

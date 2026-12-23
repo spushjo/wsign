@@ -2,8 +2,8 @@
  "known": {
   "modal": [
    {
-    "variant": "step change",
-    "reason": "In modals with several steps the content slides 150 px sideways between steps (200 ms, reversed when going back). It is a view transition with no state to hold still, so it is not measured. The rules are in css/: modal-content-enter, modal-content-leave and --modal-slide-distance"
+    "variant": "steps of the auth, donation, Pro and onboarding modals",
+    "reason": "They use the same modal window and the same change between steps. robots.txt disallows ?modal=auth, and the others need a purchase, a registration or a new account"
    }
   ],
   "header": [

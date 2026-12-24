@@ -1,0 +1,81 @@
+pair,verdict,what differs,where,confidence
+001,same,,,5
+002,same,,,5
+003,same,"132 scattered pixels, max 7/255, not visible",,5
+004,same,,,5
+005,different,"spacing: everything from the 2nd headline down sits 2px lower in b; card bottom edge also 2px lower","gap between 1st and 2nd headline",5
+006,same,"114 pixels off by 1/255 in avatar",,5
+007,same,,,5
+008,same,,,5
+009,same,,,5
+010,same,,,5
+011,same,,,5
+012,same,,,5
+013,same,,,5
+014,same,,,5
+015,same,,,5
+016,same,,,5
+017,same,"98 pixels, max 16/255, faint anti-aliasing at top of green check icon and in shadow",,4
+018,same,,,5
+019,same,,,5
+020,same,,,5
+021,same,,,5
+022,same,,,5
+023,same,"139 pixels off by 1/255",,5
+024,different,"font weight: a is heavier and slightly wider than b","label 'Показывать'",5
+025,same,,,5
+026,same,,,5
+027,different,"corner shape: b has a smaller radius (squarer) on the box and its pale halo","checkbox",5
+028,same,,,5
+029,same,,,5
+030,same,,,5
+031,same,,,5
+032,same,"12 isolated pixels on text edges, not visible",,4
+033,same,,,5
+034,same,,,5
+035,same,,,5
+036,same,,,5
+037,different,"text colour: a is lighter; 'Офтоп' #181818 in a vs #000000 in b; '08:42' #717171 in a vs #595959 in b","second line, topic and time",5
+038,same,,,5
+039,same,,,5
+040,different,"link colour: blue #0B5DD7 in a vs black #000000 in b; banner image also resampled very slightly differently, not visible","'ggsel.net' in the description",5
+041,same,,,5
+042,same,"141 pixels off by 1/255 in avatar",,5
+043,same,,,5
+044,same,"20 pixels off by 1/255",,5
+045,same,,,5
+046,same,,,5
+047,same,,,5
+048,same,,,5
+049,same,,,5
+050,same,,,5
+051,same,,,5
+052,same,,,5
+053,same,"53 pixels, max 2/255",,5
+054,same,"7 pixels off by 1/255",,5
+055,same,,,5
+056,same,"87 pixels, max 2/255",,5
+057,same,,,5
+058,different,"horizontal padding: button 186px wide in a vs 182px in b; label starts 2px further left in b","button 'Кнопка', left and right padding",5
+059,same,"208 pixels, max 15/255, faint anti-aliasing at top of red icon and in shadow",,4
+060,different,"corner shape: rounded rectangle in a, full pill in b","text field 'Ведьмак 4', all four corners",5
+061,different,"font weight: a is heavier and slightly wider than b","inactive tab 'Свежее'",5
+062,same,,,5
+063,same,,,5
+064,same,,,5
+065,different,"text colour: #000000 in a vs #1C1C1C in b","comment body text, all four lines",5
+066,different,"font weight: a is heavier and wider; chevron sits about 2px further left in b","'Показать ещё' and its chevron",5
+067,same,,,5
+068,same,,,5
+069,same,,,5
+070,same,,,5
+071,same,,,5
+072,same,,,5
+073,same,,,5
+074,same,,,5
+075,same,"142 pixels off by 1/255 in avatar",,5
+076,same,,,5
+077,different,"scrollbar 8px wide present in a, absent in b; diamond facets shaded differently, e.g. #74D2FF in a vs #81D2FF in b, possibly an animation frame","right edge of the dialog; diamond icon",5
+078,same,"39 pixels off by 1/255",,5
+079,different,"corner shape: full pill in a, smaller radius (rounded rectangle) in b; border and shadow follow the shape","toast 'Пост удалён', all four corners",5
+080,same,"1 isolated pixel, not visible","edge of a digit in '506 307'",5

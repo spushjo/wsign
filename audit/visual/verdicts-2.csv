@@ -1,0 +1,81 @@
+pair,verdict,what differs,where,confidence
+001,different,"button background shape: a is a rounded square, b is a full circle; bell icon identical","muted-bell button at right, x 1104-1171, y 464-531",5
+002,same,nothing (files are byte-identical),,5
+003,same,nothing (files are byte-identical),,5
+004,different,"a shows the profile menu half faded in (panel, border, shadow, text, icons, no avatar); b shows no menu, only the page background",whole image,5
+005,different,"avatar, name and handle sit about 2px lower in b","profile header row, x 48-336, y 128-225",5
+006,same,nothing (files are byte-identical),,5
+007,different,"text and chevron colour: b is a lighter blue (sample 36,88,165 in a, 53,106,182 in b); shapes and position identical",whole label and chevron,5
+008,different,"button background shape: a is a full circle, b is a rounded square; dots identical",button corners,5
+009,same,"only edge anti-aliasing noise (239 px, max 14 levels), not visible",cover corners and lower edges of two round buttons,4
+010,same,nothing (files are byte-identical),,5
+011,same,nothing (files are byte-identical),,5
+012,same,"only edge anti-aliasing noise (510 px, 42 of them above 8 levels), not visible","panel corners, avatar edge, pill ends, pencil icon",4
+013,same,"14 px differ by 1 level, not visible",left and right ends of the bar,5
+014,same,nothing (files are byte-identical),,5
+015,different,"press ripple/highlight extent: a has a partial circle in the middle over a darker pill, b has the highlight over nearly the whole pill",reaction pill background,5
+016,same,nothing (files are byte-identical),,5
+017,same,nothing (files are byte-identical),,5
+018,same,nothing (files are byte-identical),,5
+019,same,nothing (files are byte-identical),,5
+020,same,nothing (files are byte-identical),,5
+021,same,nothing (files are byte-identical),,5
+022,same,nothing (files are byte-identical),,5
+023,same,nothing (files are byte-identical),,5
+024,same,nothing (files are byte-identical),,5
+025,different,"modal is smaller, lower and fainter in a; larger, higher and brighter in b (looks like different points of an opening animation)","whole modal, including avatar, title and top-right buttons",5
+026,same,nothing (files are byte-identical),,5
+027,same,nothing (files are byte-identical),,5
+028,same,"only edge anti-aliasing noise (214 px, max 10 levels), not visible",cover corners and lower edges of two round buttons,4
+029,different,"placeholder text colour: a is darker grey, b is lighter grey; glyphs and position identical","title placeholder, x 169-361, y 152-179",5
+030,same,nothing (files are byte-identical),,5
+031,same,nothing (files are byte-identical),,5
+032,same,"79 px differ by 1 level, not visible",label text and chevron,5
+033,different,"grey highlight behind search icon: a has a circle extending outside the lens, b has fill only inside the lens; bar and icons also slightly smaller in a, so icons shift 1-3px and look softer",search tab at x 170-222; slight scale change across the bar,5
+034,different,"press ripple/highlight extent: a covers nearly the whole pill, b is a partial circle in the middle over a darker pill",menu item background,5
+035,same,"only resampling and edge noise (118 px, 6 of them above 8 levels), not visible","large avatar, x 58-113, y 59-132",4
+036,different,"pill background tint: a is neutral grey 53,53,53, b is slightly lighter and bluish 56,57,58; tiny edge difference at left and right ends",reaction pill background,4
+037,different,title placeholder is about 10px higher and darker in b; top corner radius is also very slightly different,"title at x 208-416, y 192-237; top-left and top-right modal corners",5
+038,same,nothing (files are byte-identical),,5
+039,same,nothing (files are byte-identical),,5
+040,same,"16 px differ by at most 6 levels, not visible",lower edge of bookmark icon,5
+041,same,nothing (files are byte-identical),,5
+042,same,nothing (files are byte-identical),,5
+043,different,"button is about 4px wider in b (right edge x 177 in a, 181 in b) and the label starts 2px further right; label weight the same","whole button, horizontal padding",5
+044,same,nothing (files are byte-identical),,5
+045,same,nothing (files are byte-identical),,5
+046,same,nothing (files are byte-identical),,5
+047,different,"bar and all icons are larger in a (bar left edge x 3 in a, 16 in b); highlight circle behind search is much larger in a and clipped by the bar","whole tab bar, strongest at search tab",5
+048,same,nothing (files are byte-identical),,5
+049,different,"press ripple/highlight extent: a fills nearly the whole circle, b is a smaller inner circle with a darker ring",plus button background,5
+050,same,nothing (files are byte-identical),,5
+051,same,nothing (files are byte-identical),,5
+052,same,nothing (files are byte-identical),,5
+053,same,"panel outline and edge shadow differ by mostly 1-2 levels (max 10), not visible; could be a very small border or shadow opacity difference",around the panel outline,3
+054,same,"panel outline and edge shadow differ by mostly 1-2 levels, plus anti-aliasing noise on the avatar (max 27); could be a very small border or shadow opacity difference",around the panel outline; avatar edge,3
+055,same,nothing (files are byte-identical),,5
+056,same,nothing (files are byte-identical),,5
+057,same,nothing (files are byte-identical),,5
+058,different,"section under the Services heading: a shows two faded items, b shows the section closed with the Games heading and a quiz item moved up; scrollbar thumb is at y 958 down in a and y 40-818 in b","below y 780, and scrollbar at right edge",5
+059,different,"press ripple/highlight extent: a is a smaller inner circle with a darker ring, b fills nearly the whole circle",filter button background,5
+060,different,"press ripple/highlight extent: a fills the whole circle, b is a smaller inner circle with a much darker ring",back-arrow button background,5
+061,same,nothing (files are byte-identical),,5
+062,different,"label font weight: a is bolder, b is lighter; pill is about 2px narrower in b",button label and right edge,5
+063,same,nothing (files are byte-identical),,5
+064,same,nothing (files are byte-identical),,5
+065,different,"the two items under the Services heading are dimmer and 1-2px higher in a; scrollbar thumb is longer in a (ends y 815, against y 753 in b)","x 60-288, y 784-947, and scrollbar at right edge",5
+066,different,"heading text colour: a is pure black, b is dark grey 28,28,28; glyphs and position identical","empty-state heading, x 206-576, y 355-384",5
+067,same,"only edge anti-aliasing noise (82 px, 6 of them above 8 levels), not visible","bag icon, x 66-101, y 1024-1048",4
+068,different,"first inactive tab label is bolder in b and wider, pushing the next label about 2px right","tab labels, x 263-552, y 60-81",5
+069,different,modal is larger and more opaque with darker text and a darker backdrop in a; smaller and fainter with a lighter backdrop in b (looks like different points of an opening or closing animation),whole image,5
+070,same,nothing (files are byte-identical),,5
+071,same,nothing (files are byte-identical),,5
+072,same,nothing (files are byte-identical),,5
+073,same,"96 px differ by 1 level, not visible","x 104-351, y 16-72",5
+074,same,nothing (files are byte-identical),,5
+075,same,nothing (files are byte-identical),,5
+076,same,nothing (files are byte-identical),,5
+077,different,faint scrollbar thumb runs y 511-1153 in b but only from y 1120 in a; diamond facets also have slightly different shading (up to 11 levels),"scrollbar at x 803-811; diamond at x 226-368, y 624-752",4
+078,same,nothing (files are byte-identical),,5
+079,same,nothing (files are byte-identical),,5
+080,same,nothing (files are byte-identical),,5

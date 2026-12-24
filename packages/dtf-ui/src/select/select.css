@@ -1,0 +1,30 @@
+/* CMP-06. The frame is in field.css, the list in popover.css. */
+.dtf-select {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+}
+.dtf-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtf-select__placeholder {
+  color: var(--theme-color-text-secondary);
+}
+.dtf-field_disabled .dtf-select__placeholder {
+  color: inherit;
+}
+.dtf-select__list {
+  --popover-top: calc(var(--height) + 10px);
+  --popover-width: 100%;
+  z-index: 2;
+}
+.dtf-field[data-component="select"]:not(.dtf-field_disabled) > .dtf-field__frame {
+  cursor: pointer;
+}

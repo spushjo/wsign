@@ -1,0 +1,28 @@
+/* CMP-12 */
+.dtf-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 22px;
+  background-color: var(--theme-color-popover-background);
+  box-shadow: var(--theme-shadow-floating);
+  color: var(--theme-color-text-primary);
+  font-size: 15px;
+  line-height: 22px;
+}
+.dtf-alert__icon {
+  flex-shrink: 0;
+  color: var(--theme-color-on-fill);
+}
+.dtf-alert__text {
+  align-self: center;
+  margin-right: auto;
+}
+.dtf-alert__action {
+  flex-shrink: 0;
+}
+.dtf-alert__close {
+  margin-left: 2px;
+}

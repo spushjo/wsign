@@ -1,0 +1,52 @@
+/* The reference page for tokens and icons. Not part of the library. */
+.foundations {
+  padding: 24px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.foundations h2 {
+  margin: 32px 0 12px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+.foundations h2:first-child {
+  margin-top: 0;
+}
+.foundations table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--theme-color-background-content);
+}
+.foundations th,
+.foundations td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--theme-color-border);
+  text-align: left;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.foundations thead th {
+  color: var(--theme-color-text-secondary);
+}
+.foundations__swatch {
+  width: 48px;
+  height: 24px;
+  border: 1px solid var(--theme-color-border);
+}
+.foundations__icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foundations__icons li {
+  padding: 12px;
+  background: var(--theme-color-background-content);
+  overflow-wrap: anywhere;
+}
+.foundations__icons svg {
+  margin-bottom: 8px;
+}

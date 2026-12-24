@@ -1,0 +1,38 @@
+/* CMP-03 */
+.dtf-link-button {
+  display: inline-flex;
+  align-items: center;
+  color: var(--theme-color-accent);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dtf-link-button_default {
+  font-size: 17px;
+  line-height: 26px;
+}
+.dtf-link-button_small {
+  font-size: 15px;
+  line-height: 22px;
+}
+.dtf-link-button_tiny {
+  font-size: 13px;
+  line-height: 18px;
+}
+.dtf-link-button svg {
+  margin-top: 2px;
+  margin-left: 4px;
+}
+.dtf-link-button_fancy {
+  background-image: var(--theme-gradient-fancy);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (hover: hover) {
+  .dtf-link-button:hover {
+    opacity: .72;
+  }
+}
+.dtf-link-button_disabled {
+  opacity: .5;
+  pointer-events: none;
+}

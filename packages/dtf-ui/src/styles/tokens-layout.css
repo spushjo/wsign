@@ -1,0 +1,126 @@
+/* Generated from baseline/ by scripts/generate.mjs. Do not edit. Layout tokens. */
+:root {
+  --modal-transition-duration: .2s;
+  --modal-slide-distance: 150px;
+}
+:root[data-modal-transition="back"] {
+  --modal-slide-distance: -150px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, :root[data-modal-transition="back"] {
+    --modal-slide-distance: 0px;
+    --modal-transition-duration: 0ms;
+  }
+}
+:root {
+  --layout-z-index-header: 10;
+  --layout-z-index-navbar: 2;
+  --layout-z-modal-overlay: calc(var(--layout-z-index-header) + 1);
+  --layout-z-index-feed: 1;
+  --layout-z-index-feed-sorting: calc(var(--layout-z-index-feed) + 1);
+  --layout-z-index-floating-updates: calc(var(--layout-z-index-feed) + 2);
+  --layout-z-alerts: calc(var(--layout-z-index-header) + 2);
+  --layout-z-floating-player: calc(var(--layout-z-index-floating-updates) - 1);
+  --smooth-corners-scale: 1;
+}
+@supports (corner-shape: superellipse(1.3)) {
+  :root {
+    --smooth-corners-scale: 1.194;
+  }
+}
+:root {
+  --layout-border-radius: 24px;
+  --layout-border-radius-smooth: calc(var(--layout-border-radius) * var(--smooth-corners-scale));
+  --layout-island-border-radius: 0px;
+  --layout-island-border-radius-smooth: calc(var(--layout-island-border-radius) * var(--smooth-corners-scale));
+  --layout-tabbar-height: 50px;
+  --layout-header-height-default: 60px;
+  --layout-header-height: var(--layout-header-height-large, var(--layout-header-height-default));
+  --layout-view-offset-y: 0px;
+  --layout-max-width: 640px;
+  --layout-max-width-three-columns: 1280px;
+  --layout-max-content-width: 640px;
+  --layout-content-offset-x: 16px;
+  --layout-left-aside-width: 220px;
+  --layout-left-aside-offset: 10px;
+  --layout-right-aside-width: 320px;
+  --layout-right-aside-offset: 20px;
+  --layout-island-gap-y: 8px;
+  --layout-feed-gap-y: 1px;
+  --layout-modal-view-width: 520px;
+  --layout-modal-view-height: 720px;
+  --layout-content-gap-default: 12px;
+  --layout-content-gap-media: 20px;
+  --layout-content-gap-header: 20px;
+  --layout-content-gap-telegram-button: 20px;
+  --layout-content-right-indent: 15px;
+  --safe-tabbar-height: calc(var(--layout-tabbar-height) + env(safe-area-inset-bottom));
+  --layout-settings-input-max-width: 390px;
+  --layout-updates-button-size: 32px;
+  --layout-floating-footer-offset: 18px;
+  --layout-header-banner-height: 0px;
+  --layout-content-banner-height: 200px;
+  --layout-vertical-banner-height: 600px;
+  --layout-video-banner-height: 169px;
+  --layout-sidebar-banner-width: 300px;
+  --layout-post-banner-size: 300px;
+}
+@media (min-width: 925px) {
+  :root {
+    --layout-max-width: 884px;
+    --layout-tabbar-height: 0px;
+    --layout-floating-footer-offset: 8px;
+  }
+}
+@media (min-width: 1240px) {
+  :root {
+    --layout-max-width: var(--layout-max-width-three-columns);
+  }
+}
+@media (min-width: 640px) {
+  :root {
+    --layout-island-border-radius: var(--layout-border-radius);
+    --layout-content-offset-x: 20px;
+    --layout-view-offset-y: 16px;
+    --layout-island-gap-y: 8px;
+    --layout-header-height: var(--layout-header-height-default);
+    --layout-header-banner-height: 250px;
+    --layout-content-banner-height: 130px;
+  }
+}
+:root[data-layout="blank"] {
+  --layout-header-height: 0;
+  --layout-tabbar-height: 0;
+}
+:root {
+  --safe-tabbar-height: calc(var(--layout-tabbar-height) + env(safe-area-inset-bottom));
+  --floating-glass-backdrop-filter: blur(17px);
+}
+:root[data-effects="reduced"] {
+  --floating-glass-backdrop-filter: none;
+  --underlay-backdrop-filter: none;
+  --floating-glass-background: var(--theme-color-background-content);
+}
+:root {
+  --content-width: 680px;
+  --popover-padding: 6px;
+  --popover-padding-mobile: 8px;
+  --toolbar-iconic-buttons-size: 32px;
+}
+:root {
+  --layout-header-height-large: 102px;
+}
+
+/* Written on <html> by the site's script. */
+@media (max-width: 924px) {
+  :root {
+    --layout-tabbar-height: 50px;
+    --layout-header-height: 102px;
+  }
+}
+@media (min-width: 925px) {
+  :root {
+    --layout-tabbar-height: 0px;
+    --layout-header-height: 60px;
+  }
+}

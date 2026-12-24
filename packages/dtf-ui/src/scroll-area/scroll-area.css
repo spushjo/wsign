@@ -1,0 +1,124 @@
+.dtf-scroll {
+  position: relative;
+}
+.dtf-scroll__plain {
+  height: inherit;
+  max-height: inherit;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.dtf-scroll_custom {
+  display: flex;
+  flex-flow: row;
+  align-items: stretch;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+.dtf-scroll__view {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+  outline: none;
+  scrollbar-width: none;
+}
+.dtf-scroll__view_y {
+  overflow-y: scroll;
+}
+.dtf-scroll__bar {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  contain: size layout style;
+  pointer-events: none;
+  transition: opacity .15s, visibility .15s, top .15s, right .15s, bottom .15s, left .15s;
+}
+.dtf-scroll__bar_shown {
+  opacity: 1;
+  visibility: visible;
+}
+.dtf-scroll__bar_x {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 12px;
+  padding: 2px 12px;
+}
+.dtf-scroll__bar_y {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  padding: 12px 2px;
+}
+.dtf-scroll__track,
+.dtf-scroll__thumb {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dtf-scroll__track {
+  position: relative;
+  container-type: size;
+  transition: opacity .15s, background-color .15s, border-color .15s;
+}
+.dtf-scroll__thumb {
+  position: absolute;
+  border-radius: 12px;
+  background: var(--theme-color-scrollbar);
+  pointer-events: auto;
+  touch-action: none;
+}
+.dtf-scroll__track::before,
+.dtf-scroll__thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.dtf-scroll__bar_x .dtf-scroll__track::before {
+  top: -2px;
+  bottom: -2px;
+}
+.dtf-scroll__bar_y .dtf-scroll__track::before {
+  right: -2px;
+  left: -2px;
+}
+.dtf-scroll__bar_x .dtf-scroll__thumb {
+  bottom: 0;
+  width: calc(var(--share) * 100%);
+  min-width: 33px;
+  height: 50%;
+  transform: translate(calc(var(--at) * 100cqw + var(--at) * -100%));
+  transition: opacity .15s, background-color .15s, border-color .15s, height .15s;
+}
+.dtf-scroll__bar_y .dtf-scroll__thumb {
+  right: 0;
+  width: 50%;
+  height: calc(var(--share) * 100%);
+  min-height: 33px;
+  transform: translateY(calc(var(--at) * 100cqh + var(--at) * -100%));
+  transition: opacity .15s, background-color .15s, border-color .15s, width .15s;
+}
+.dtf-scroll__bar_x .dtf-scroll__thumb::before {
+  top: auto;
+  bottom: -2px;
+}
+.dtf-scroll__bar_y .dtf-scroll__thumb::before {
+  right: -2px;
+  left: auto;
+}
+.dtf-scroll__bar_idle * {
+  pointer-events: none;
+}
+.dtf-scroll__bar_idle .dtf-scroll__thumb {
+  opacity: 0;
+  transition: none;
+}
+@media print {
+  .dtf-scroll__bar {
+    display: none;
+  }
+}

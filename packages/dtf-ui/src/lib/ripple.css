@@ -1,0 +1,15 @@
+.dtf-ripple__circle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--theme-color-ripple);
+  opacity: var(--theme-opacity-ripple);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  animation: dtf-ripple .45s ease-out;
+}
+@keyframes dtf-ripple {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}

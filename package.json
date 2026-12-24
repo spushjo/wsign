@@ -2,7 +2,14 @@
   "name": "dtf-design-system",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
+    "generate": "npm run generate -w dtf-ui --",
+    "typecheck": "npm run typecheck -w dtf-ui",
+    "storybook": "npm run storybook -w dtf-ui",
+    "build-storybook": "npm run build-storybook -w dtf-ui",
     "verify": "node checks/verify.mjs",
     "verify:selftest": "node checks/selftest/run.mjs"
   },

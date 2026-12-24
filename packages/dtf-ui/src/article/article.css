@@ -1,0 +1,29 @@
+.dtf-article__floating {
+  position: sticky;
+  z-index: 1;
+  bottom: calc(var(--safe-tabbar-height) + var(--layout-floating-footer-offset));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 0;
+}
+.dtf-post-embed {
+  position: relative;
+  padding-bottom: var(--layout-content-offset-x);
+  overflow: hidden;
+  border-radius: var(--layout-border-radius-smooth);
+  box-shadow: 0 0 0 1px var(--theme-color-border);
+  corner-shape: superellipse(1.3);
+}
+.dtf-post-embed .dtf-post__body {
+  padding-bottom: 0;
+}
+.dtf-post-embed .dtf-post-title {
+  font-size: 18px;
+  line-height: 24px;
+}
+.dtf-post-embed__link {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}

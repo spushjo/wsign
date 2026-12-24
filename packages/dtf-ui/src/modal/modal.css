@@ -1,0 +1,172 @@
+/* CMP-11 */
+.dtf-modal {
+  position: fixed;
+  z-index: var(--layout-z-modal-overlay);
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, max-content);
+  grid-template-columns: minmax(0, 100%);
+  place-content: end center;
+  padding-top: var(--layout-header-height);
+  overflow: hidden;
+  background: rgba(0, 0, 0, .5);
+  backdrop-filter: var(--underlay-backdrop-filter, blur(15px));
+  animation: dtf-underlay-enter .2s ease;
+  will-change: opacity;
+}
+.dtf-modal__window {
+  --modal-radius-bottom: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: 72px 1fr;
+  min-height: 0;
+  border-radius:
+    var(--modal-radius-top, var(--layout-border-radius-smooth))
+    var(--modal-radius-top, var(--layout-border-radius-smooth))
+    var(--modal-radius-bottom, var(--layout-border-radius-smooth))
+    var(--modal-radius-bottom, var(--layout-border-radius-smooth));
+  background: var(--theme-color-background-content);
+  corner-shape: superellipse(1.3);
+  animation: dtf-modal-slide .15s ease;
+  view-transition-name: modal-window;
+  will-change: transform;
+}
+.dtf-modal__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 var(--layout-content-offset-x);
+  view-transition-name: modal-window-header;
+}
+.dtf-modal__header-main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.dtf-modal__title {
+  min-width: 0;
+  margin-right: 16px;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtf-modal__back {
+  margin-right: 16px;
+}
+.dtf-modal__close {
+  margin-left: auto;
+}
+.dtf-modal__content {
+  margin-top: -4px;
+  padding: 4px var(--layout-content-offset-x) var(--layout-content-offset-x);
+  view-transition-name: modal-window-content;
+}
+.dtf-modal_landing {
+  --modal-radius-top: 0;
+  grid-template-rows: 1fr;
+  padding-top: 0;
+}
+.dtf-modal_landing .dtf-modal__window {
+  overflow: hidden;
+  background-image: var(--plus-gradient-modal);
+}
+.dtf-modal_landing .dtf-modal__content {
+  margin-top: -72px;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  .dtf-modal {
+    grid-template-columns: minmax(0, var(--layout-modal-view-width));
+    align-content: center;
+    padding: 16px;
+  }
+  .dtf-modal__window {
+    --modal-radius-bottom: initial;
+    animation-name: dtf-modal-enter;
+  }
+  .dtf-modal_landing {
+    --modal-radius-top: initial;
+    grid-template-rows: minmax(0, max-content);
+    padding-top: var(--layout-header-height);
+  }
+  .dtf-modal_landing .dtf-modal__window {
+    height: min(786px, calc(100dvh - var(--layout-header-height) - 16px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtf-modal,
+  .dtf-modal__window {
+    animation: none;
+  }
+}
+@keyframes dtf-modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(.9);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dtf-modal-slide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+/* From step to step: the window changes its size and the content slides by 150px. */
+:root[data-modal-transition] {
+  --modal-slide-distance: 150px;
+  --modal-transition-duration: .2s;
+  view-transition-name: none;
+}
+:root[data-modal-transition="back"] {
+  --modal-slide-distance: -150px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-modal-transition],
+  :root[data-modal-transition="back"] {
+    --modal-slide-distance: 0px;
+    --modal-transition-duration: 0ms;
+  }
+}
+::view-transition-group(modal-window),
+::view-transition-group(modal-window-header),
+::view-transition-group(modal-window-content) {
+  animation-duration: var(--modal-transition-duration);
+}
+::view-transition-group(modal-window-content) {
+  overflow: hidden;
+}
+::view-transition-old(modal-window),
+::view-transition-new(modal-window) {
+  height: 100%;
+}
+::view-transition-old(modal-window-content) {
+  animation-name: dtf-modal-content-leave;
+}
+::view-transition-new(modal-window-content) {
+  animation-name: dtf-modal-content-enter;
+}
+@keyframes dtf-modal-content-enter {
+  0% {
+    opacity: 0;
+    transform: translate(var(--modal-slide-distance));
+  }
+}
+@keyframes dtf-modal-content-leave {
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--modal-slide-distance) * -1));
+  }
+}

@@ -1,0 +1,251 @@
+/* CMP-01. Colours come from theme tokens. The few written out here have no token on the site: OBSERVATIONS.md. */
+.dtf-button {
+  --fill: transparent;
+  --fill-hover: transparent;
+  --fill-pressed: transparent;
+  --weight: 500;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--height);
+  margin: 0;
+  padding: 0 var(--side);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--font);
+  font-weight: var(--weight);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Sizes */
+.dtf-button_s {
+  --height: 28px;
+  --side: 10px;
+  --radius: 8px;
+  --font: 13px;
+  --icon: 16px;
+  --icon-before: 8px;
+  --icon-after: 5px;
+  padding-bottom: 1px;
+}
+.dtf-button_m {
+  --height: 34px;
+  --side: 14px;
+  --radius: 9px;
+  --font: 15px;
+  --icon: 20px;
+  --icon-before: 10px;
+  --icon-after: 6px;
+}
+.dtf-button_l {
+  --height: 42px;
+  --side: 16px;
+  --radius: 10px;
+  --font: 17px;
+  --icon: 24px;
+  --icon-before: 12px;
+  --icon-after: 8px;
+}
+.dtf-button_xl {
+  --height: 48px;
+  --side: 20px;
+  --radius: 12px;
+  --font: 17px;
+  --icon: 24px;
+  --icon-before: 16px;
+  --icon-after: 10px;
+}
+
+/* Shape. `rounded` wins over `circle`, as on the site. */
+.dtf-button_circle {
+  --radius: 100%;
+  width: var(--height);
+}
+.dtf-button_rounded {
+  --radius: var(--height);
+}
+
+/* Types */
+.dtf-button_primary {
+  --text: var(--theme-color-on-fill);
+  --fill: var(--theme-color-accent);
+  --fill-hover: var(--theme-color-accent-strong);
+  --fill-pressed: var(--theme-color-accent-strongest);
+}
+.dtf-button_secondary {
+  --text: var(--theme-color-text-primary);
+  --fill: var(--theme-color-button-secondary);
+  --fill-hover: var(--theme-color-button-secondary);
+  --fill-pressed: var(--theme-color-button-secondary);
+  box-shadow: var(--theme-shadow-button-secondary);
+}
+.dtf-button_positive {
+  --text: var(--theme-color-on-fill);
+  --fill: var(--theme-color-positive);
+  --fill-hover: var(--theme-color-positive-strong);
+  --fill-pressed: var(--theme-color-positive-strongest);
+}
+.dtf-button_negative {
+  --text: var(--theme-color-on-negative);
+  --fill: var(--theme-color-negative);
+  --fill-hover: var(--theme-color-negative-strong);
+  --fill-pressed: var(--theme-color-negative-strongest);
+}
+.dtf-button_minimal {
+  --text: var(--theme-color-text-primary);
+  --fill: var(--theme-color-button-minimal);
+  --fill-hover: var(--theme-color-button-minimal-hover);
+  --fill-pressed: var(--theme-color-button-minimal-pressed);
+}
+.dtf-button_transparent {
+  --text: var(--theme-color-text-primary);
+}
+.dtf-button_translucent {
+  --text: var(--theme-color-on-fill);
+  --fill: var(--theme-color-button-translucent);
+}
+.dtf-button_glass {
+  --text: var(--theme-color-on-fill);
+  --fill: var(--theme-color-button-glass);
+  --fill-hover: var(--theme-color-button-glass-hover);
+  --fill-pressed: var(--theme-color-button-glass-pressed);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .15);
+  backdrop-filter: blur(24px);
+}
+.dtf-button_fancy {
+  --text: var(--theme-color-on-fill);
+  --fill: var(--theme-color-accent);
+  background-image: var(--theme-gradient-fancy);
+}
+.dtf-button_subtle {
+  --text: var(--theme-color-accent);
+  --fill: var(--theme-color-button-subtle);
+  --fill-hover: var(--theme-color-button-subtle-hover);
+  --fill-pressed: var(--theme-color-button-subtle-pressed);
+  --weight: 400;
+}
+.dtf-button_outline {
+  --text: var(--theme-color-text-primary);
+  --fill-hover: var(--theme-color-button-subtle-hover);
+  --fill-pressed: var(--theme-color-button-subtle-pressed);
+  border: 1px solid var(--theme-color-border);
+}
+/* The same in every size. */
+.dtf-button_overlay {
+  --text: var(--theme-color-on-fill);
+  --fill-pressed: rgba(255, 255, 255, .35);
+  --weight: 400;
+  height: auto;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Hover and pressed */
+@media (hover: hover) {
+  .dtf-button:hover {
+    background-color: var(--fill-hover);
+  }
+  .dtf-button_secondary:hover {
+    box-shadow: var(--theme-shadow-button-secondary-hover);
+  }
+  /* These two have a pressed colour only under a pointer that can hover. */
+  .dtf-button_transparent:hover {
+    --fill-hover: var(--theme-color-button-transparent-hover);
+    --fill-pressed: var(--theme-color-button-transparent-pressed);
+  }
+  .dtf-button_translucent:hover {
+    --fill-hover: var(--theme-color-button-translucent-hover);
+    --fill-pressed: var(--theme-color-button-translucent-pressed);
+  }
+  .dtf-button_fancy:hover {
+    background-image: var(--theme-gradient-fancy-hover);
+  }
+  .dtf-button_overlay:hover {
+    border-color: rgba(255, 255, 255, .7);
+  }
+}
+.dtf-button:active {
+  background-color: var(--fill-pressed);
+}
+.dtf-button_secondary:active {
+  box-shadow: var(--theme-shadow-button-secondary-pressed);
+}
+.dtf-button_overlay:active {
+  border-color: transparent;
+}
+
+/* Icon */
+.dtf-button svg {
+  width: var(--icon);
+  height: var(--icon);
+  pointer-events: none;
+}
+.dtf-button_icon-left {
+  padding-left: 0;
+}
+.dtf-button_icon-left svg {
+  margin: 0 var(--icon-after) 0 var(--icon-before);
+}
+.dtf-button_icon-pinned {
+  position: relative;
+  padding-right: 0;
+}
+.dtf-button_icon-pinned svg {
+  position: absolute;
+  left: 0;
+}
+.dtf-button_icon-only {
+  --side: 0px;
+  width: var(--height);
+}
+
+/* Long label */
+.dtf-button_truncated {
+  max-width: 100%;
+}
+.dtf-button__label {
+  box-sizing: inherit;
+  overflow: hidden;
+  line-height: normal;
+  text-overflow: ellipsis;
+}
+
+/* Loading and disabled */
+.dtf-button_loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+.dtf-button_loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: calc(var(--icon) * .75);
+  height: calc(var(--icon) * .75);
+  margin: auto;
+  border: 2px solid var(--text);
+  border-top-color: transparent;
+  border-radius: 100%;
+  animation: dtf-button-spin .5s linear infinite;
+}
+@keyframes dtf-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dtf-button:disabled {
+  opacity: .5;
+  pointer-events: none;
+}

@@ -1,0 +1,26 @@
+/* Holds a button and the menu it opens. */
+.dtf-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.dtf-dropdown__label {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  color: var(--theme-color-text-primary);
+  font-size: 15px;
+  line-height: 22px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dtf-dropdown__arrow {
+  margin-left: 4px;
+  color: var(--theme-color-text-secondary);
+  transform: translateY(1px);
+}
+@media (hover: hover) {
+  .dtf-dropdown__label:hover {
+    opacity: .72;
+  }
+}

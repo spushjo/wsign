@@ -1,0 +1,4109 @@
+{
+ "390": {
+  "posts": [
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/humbleknight",
+     "name": "HumbleKnight",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#793e28",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAKAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQYH/8QAIRAAAgEEAgIDAAAAAAAAAAAAAQIDBAURIQAxBkESE3H/xAAVAQEBAAAAAAAAAAAAAAAAAAAGB//EABoRAAIDAQEAAAAAAAAAAAAAAAECAAMEIRH/2gAMAwEAAhEDEQA/AMDuN/8AEbitPSMlQbjSopplWVinzZhsZ6bQAO+zwKS70n2PmVCcnbTsCf3kXbWKeVmVSVlSNSrg4ZTk9H1xOrAaqmLDJLsST72eCb6goXsp+PQzhvQOGf/Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/518d65c90824b604.webp",
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/aeec61d29083dfda.png",
+       "/demo/aeec61d29083dfda.png"
+      ],
+      [
+       "/demo/c2b79194209db997.png",
+       "/demo/c2b79194209db997.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "15:40",
+      "title": "23.12.2026 в 15:40",
+      "date": "2026-12-23T12:40:04.000Z"
+     },
+     "timeHref": "/games/5486400-mina-the-hollower-indie-adventure"
+    },
+    "href": "/games/5486400-mina-the-hollower-indie-adventure",
+    "subscribed": true,
+    "title": "Игра года, 9 место — Mina the",
+    "editorial": "Hollower",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Одна из главных инди-находок 2026-го. "
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "inVideo": true,
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#bfa381",
+       "radius": 10,
+       "rounded": true,
+       "bordered": true,
+       "poster": "/demo/12719f6a73de2401.png",
+       "player": true
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 190
+     },
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 97
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 37
+     },
+     {
+      "key": "emote:6",
+      "image": {
+       "still": [
+        "/demo/1b4f8a8b9663a937.png",
+        "/demo/1b4f8a8b9663a937.png"
+       ],
+       "pending": true
+      },
+      "count": 12
+     },
+     {
+      "key": "emote:9",
+      "image": {
+       "still": [
+        "/demo/29f60f6d8026ddf7.png",
+        "/demo/29f60f6d8026ddf7.png"
+       ],
+       "pending": true
+      },
+      "count": 7
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ],
+       "pending": true
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:24",
+      "image": {
+       "still": [
+        "/demo/83f2a87a6c8b6808.png",
+        "/demo/83f2a87a6c8b6808.png"
+       ],
+       "pending": true
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ],
+       "pending": true
+      },
+      "count": 3
+     },
+     {
+      "key": "emote:3",
+      "image": {
+       "still": [
+        "/demo/2bcd150ec52bf794.png",
+        "/demo/2bcd150ec52bf794.png"
+       ],
+       "pending": true
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:248",
+      "image": {
+       "still": [
+        "/demo/4eb0f3b50cae0d9d.png",
+        "/demo/4eb0f3b50cae0d9d.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/83abe983-5bd0-51d9-a886-120f63a7811b/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/83abe983-5bd0-51d9-a886-120f63a7811b/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:69",
+      "image": {
+       "still": [
+        "/demo/5d74e1f5c05c2001.png",
+        "/demo/5d74e1f5c05c2001.png"
+       ],
+       "moving": [
+        "/demo/0631314559bac7c8.webp",
+        "/demo/0631314559bac7c8.webp"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:40",
+      "image": {
+       "still": [
+        "/demo/6ae4953cfc62f009.png",
+        "/demo/6ae4953cfc62f009.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/024ad1d7-5aa0-5c82-9e61-958b13b91357/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/024ad1d7-5aa0-5c82-9e61-958b13b91357/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:157",
+      "image": {
+       "still": [
+        "/demo/c168d374a42e4125.png",
+        "/demo/c168d374a42e4125.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/bb294ef1-2e2d-5c04-9ed5-6540f1d88834/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/bb294ef1-2e2d-5c04-9ed5-6540f1d88834/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:182",
+      "image": {
+       "still": [
+        "/demo/53699698b65cb355.png",
+        "/demo/53699698b65cb355.png"
+       ],
+       "moving": [
+        "/demo/8bf0ce4bf1e3f4e7.webp",
+        "/demo/8bf0ce4bf1e3f4e7.webp"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "284",
+    "bookmarks": "59",
+    "views": "48K",
+    "reposts": "1",
+    "repostWord": "репост"
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/bewareofgod",
+     "name": "bewareofgod",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#4b2951",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAABQYHCP/EACMQAAICAgECBwAAAAAAAAAAAAEDAgQAEQcSMQUIIjJRU2H/xAAVAQEBAAAAAAAAAAAAAAAAAAAFBv/EABkRAQADAQEAAAAAAAAAAAAAAAIBAxEABP/aAAwDAQACEQMRAD8AnXEt+9bbKVxIIhXkuLGL6o6l3P5rQ3i+6i0tmQ9xHUdEQOu+aI4Ip1H+Xrwyb6qGzId6prEj7j84EZTqCcgKqAAfrGKBt2KNmOovMlbVB3M7/9k=",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/af6df859764596ed.webp",
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/c13826fe4f1776e4.png",
+       "/demo/c13826fe4f1776e4.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "1ч",
+      "title": "23.12.2026 в 18:55",
+      "date": "2026-12-23T15:55:12.000Z"
+     },
+     "timeHref": "/games/5492364-silent-hill-4-russkiy-dublazh-gamesvoice"
+    },
+    "href": "/games/5492364-silent-hill-4-russkiy-dublazh-gamesvoice",
+    "subscribed": true,
+    "title": "Silent Hill 4: The Room получила неофициальный русскоязычный дубляж от студии",
+    "editorial": "GamesVoice",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Озвучку делали по заказу спонсора."
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#7a787b",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAACQcI/8QAIhAAAgIBAwUBAQAAAAAAAAAAAQIDBAUAESEGCBIxQRNR/8QAFwEBAQEBAAAAAAAAAAAAAAAABAMBAv/EACQRAQAABQIGAwAAAAAAAAAAAAEAAhEhMQMSE0FRYXGxQoHR/9oADAMBAAIRAxEAPwDd+C7zsTHIqWXwbLLv5QwRZIOAG2KiZxMikqQIwVJLsPisA6TVmm2k2lhalUeVM26Vs87thTJp6LQm1KKt8hatyn6ZzyudfuO6Fs14LDTIjWIYpigrXHCGVFcqHSkVcKW28lJVtt14I1biyHx1DttGnau6/mO+DKWJxDCb6J1O0ET0zVrPaiD14GH61eGhjYczJvwVPv7/AH7oTbHU9kEM/T6YTTC4zGjD4kDH0QBjKAAFSAAAVYgAAI9gAPQ1sWMHgj//2Q==",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/f773a48b16dd16ba.webp",
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/1184x/"
+       ]
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 69
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 22
+     },
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 10
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ]
+      },
+      "count": 8
+     },
+     {
+      "key": "emote:6",
+      "image": {
+       "still": [
+        "/demo/1b4f8a8b9663a937.png",
+        "/demo/1b4f8a8b9663a937.png"
+       ]
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:14",
+      "image": {
+       "still": [
+        "/demo/233a04ad153ec84f.png",
+        "/demo/233a04ad153ec84f.png"
+       ],
+       "pending": true
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:201",
+      "image": {
+       "still": [
+        "/demo/0ac7f12dfd74e1d4.png",
+        "/demo/0ac7f12dfd74e1d4.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/01008095-5274-57b0-a4fa-35e56fa4355d/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/01008095-5274-57b0-a4fa-35e56fa4355d/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:39",
+      "image": {
+       "still": [
+        "/demo/62aa862bae0bbce3.png",
+        "/demo/62aa862bae0bbce3.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/3ba9b4d2-2fa1-5a26-be63-9d8ff6f8e6a8/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/3ba9b4d2-2fa1-5a26-be63-9d8ff6f8e6a8/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "112",
+    "bookmarks": "21",
+    "views": "9.2K"
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/daniel",
+     "name": "Даниил",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#c6c6c6",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAALCAAKAAoBAREA/8QAFQABAQAAAAAAAAAAAAAAAAAACQr/xAAmEAACAwABAwQBBQAAAAAAAAABAgMEBQcGCBIACRETFBUWFyEz/9oACAEBAAA/AEX7TveM5Q6xv555Hy10+t9LoiP8bHy7NL9ramjV1lxI9KnLVniwDWtTJNPWuUp0/UbgmzonktqIFRMe5h1oQDBxj1begIBhu0c3LelciP8AnaqM9lXarYT4mrs6qxidCwBJHqZjuuq1sXv+7gczGrwZObn7Fqvn5+ZDHQo0a/8AJXIkn0U6lVYq9aH7AH+qGNE8x5ePl/fqxHiIl+J+MHcl3fjzopndz5MzN03mFmZj8lmYkkkkkkkk/Pr/2Q==",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/28676d4bb6a298d2.webp",
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/631bf2b939d7a1dd.png",
+       "/demo/631bf2b939d7a1dd.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "15:05",
+      "title": "23.12.2026 в 15:05",
+      "date": "2026-12-23T12:05:28.000Z"
+     },
+     "timeHref": "/games/5491873-ken-levin-o-testirovanii-igry-judas-s-ispolzovaniem-ii"
+    },
+    "href": "/games/5491873-ken-levin-o-testirovanii-igry-judas-s-ispolzovaniem-ii",
+    "subscribed": true,
+    "title": "«Он понятия не имеет, что такое веселье»: Кен Левин об использовании ИИ для тестирования Judas и потенциальной бете",
+    "editorial": "игры",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Разработчик считает технологию полезной для некоторых задач, но генеративная часть ему неинтересна. "
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#111132",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASEAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgUGB//EACIQAAEEAgEEAwAAAAAAAAAAAAECAwURAARBEiIxMlKR0f/EABUBAQEAAAAAAAAAAAAAAAAAAAUG/8QAHhEAAgIBBQEAAAAAAAAAAAAAAQIAAyEEBRExMnH/2gAMAwEAAhEDEQA/AMZlpTVk4RjSffZDoZB63BVHnIJcF3qqV0fPzP5lZuN6MEXnoQ+iohmIGDA2lKEashRuxziULXXur7wrU+oi2APk/9k=",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/8ebf73959c520ed6.webp",
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/1184x/"
+       ]
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 126
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 68
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 13
+     },
+     {
+      "key": "emote:24",
+      "image": {
+       "still": [
+        "/demo/83f2a87a6c8b6808.png",
+        "/demo/83f2a87a6c8b6808.png"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:117",
+      "image": {
+       "still": [
+        "/demo/fa1a208669f3bcdd.png",
+        "/demo/fa1a208669f3bcdd.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/a3157ca6-8135-51b6-9f0f-fd2094cb7e2a/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/a3157ca6-8135-51b6-9f0f-fd2094cb7e2a/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:9",
+      "image": {
+       "still": [
+        "/demo/29f60f6d8026ddf7.png",
+        "/demo/29f60f6d8026ddf7.png"
+       ],
+       "pending": true
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:229",
+      "image": {
+       "still": [
+        "/demo/df2348d92c2bdd6b.png",
+        "/demo/df2348d92c2bdd6b.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/6ebbd70e-fa6a-5422-8922-229e748233ff/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/6ebbd70e-fa6a-5422-8922-229e748233ff/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:60",
+      "image": {
+       "still": [
+        "/demo/e4533bc872e8219a.png",
+        "/demo/e4533bc872e8219a.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/824a6b08-fc90-58ca-a146-4092cbb21aa1/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/824a6b08-fc90-58ca-a146-4092cbb21aa1/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:368",
+      "image": {
+       "still": [
+        "/demo/66139ef7abc998ea.png",
+        "/demo/66139ef7abc998ea.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/f36e191d-24dd-587c-a87a-88ec88b160a7/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/f36e191d-24dd-587c-a87a-88ec88b160a7/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "257",
+    "bookmarks": "24",
+    "views": "35K",
+    "reposts": "1",
+    "repostWord": "репост",
+    "comment": {
+     "avatar": {
+      "ratio": 1.77778,
+      "width": 28,
+      "height": 28,
+      "color": "#e7e6e7",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQICAQEBAQMCAgICAwMEBAMDAwMEBAYFBAQFBAMDBQcFBQYGBgYGBAUHBwcGBwYGBgb/2wBDAQEBAQEBAQMCAgMGBAMEBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgb/wAARCAAKAAoDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGCv/EACIQAAIBAwIHAAAAAAAAAAAAAAECEQADIhIhBCMxUmGhsf/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAXEQEBAQEAAAAAAAAAAAAAAAABABEh/9oADAMBAAIRAxEAPwDaLqdrLMbbDGTrMD7U8zJqbk2GyOQGx9U5sgFeIkAwm0jyKAiQMV6dtFdnL//Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/59111504b7be598b.webp",
+       "/demo/59111504b7be598b.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/992dda23-0ea5-53a4-bd0a-b6e5a2031e2f/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/992dda23-0ea5-53a4-bd0a-b6e5a2031e2f/-/scale_crop/72x72/"
+      ]
+     },
+     "text": "Судя по Биошок Инфинит Кен Левин сам не знает что такое веселье"
+    }
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/id3067939",
+     "name": "x m",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#32213c",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAICAgICAQICAgIDAgIDAwYEAwMDAwcFBQQGCAcJCAgHCAgJCg0LCQoMCggICw8LDA0ODg8OCQsQERAOEQ0ODg7/2wBDAQIDAwMDAwcEBAcOCQgJDg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg7/wAARCAAKAAoDAREAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAABgcICf/EACUQAAEDAwQABwAAAAAAAAAAAAECAwQGESEABRITBxQiMTJCUf/EABYBAQEBAAAAAAAAAAAAAAAAAAYHBP/EACQRAAIBAwMFAAMAAAAAAAAAAAECAwAhQQQFEQYSIjFhFVFx/9oADAMBAAIRAxEAPwDO2ro9XbD4kzNsYVJSzCTyZZgPd7TLIPu4EE5t8r5/dL9V1JqYdxeBGMaoeFHoEY/vIzmqBuvTG47eivCQVI58cD6MX90FIqVpTKFTKalecKQX+uGEo5/aw44F72Gt35EG7weWbZzigbaaMse5L0/qUAn0Jts2cBNmKS5yff8AW4bXtdRzjTnatNp5tuhkkQMwFiQCRx6uf1VFinmaK7E8/TUl7i88uoJy1urWtUhZUpSiSTyOTqOzyymdyWPs5+0bZm7jev/Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/4ffe98034f03c6a4.webp",
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "16:45",
+      "title": "23.12.2026 в 16:45",
+      "date": "2026-12-23T13:45:27.000Z"
+     },
+     "timeHref": "/games/5491997-obzor-path-of-exile-2-odnoobraznyj-gejmplej"
+    },
+    "href": "/games/5491997-obzor-path-of-exile-2-odnoobraznyj-gejmplej",
+    "summary": true,
+    "subscribed": true,
+    "title": "Впервые влетел в дьяблоид спустя 9 лет и вышел спустя 2 часа - Path Of Exile 2",
+    "blocks": [
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#370804",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASEAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgEI/8QAIxAAAgIBBAAHAAAAAAAAAAAAAQIDBBEABRIhBhRBUVJhkf/EABYBAQEBAAAAAAAAAAAAAAAAAAYEBf/EABwRAAICAwEBAAAAAAAAAAAAAAECAAMRIUEEkf/aAAwDAQACEQMRAD8AzOsPkvHFWlZhVoElHNSnZXPec+uNIbexbCtuZVtwcRIwHZ9z9aPX3WKVNfRHPlVM2C0DTYHwQfft2239Z2tTmUEYcyHl+6rzzF2Jmkzn5HV4RQFwOTOWxiz77P/Z",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/9ae69e0e1bd3d3f6.webp",
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/1184x/"
+       ]
+      }
+     },
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Оглавление"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         {
+          "tag": "a",
+          "href": "#VODA",
+          "children": [
+           "Предисловие"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 37
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ]
+      },
+      "count": 13
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 9
+     },
+     {
+      "key": "emote:25",
+      "image": {
+       "still": [
+        "/demo/6f4b86457378ef74.png",
+        "/demo/6f4b86457378ef74.png"
+       ],
+       "moving": [
+        "/demo/288bc0e4b62b078e.webp",
+        "/demo/288bc0e4b62b078e.webp"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "100",
+    "bookmarks": "6",
+    "views": "12K",
+    "comment": {
+     "avatar": {
+      "ratio": 0.992248,
+      "width": 28,
+      "height": 28,
+      "color": "#dbb8ae",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQHCP/EACYQAAEEAgEDAwUAAAAAAAAAAAECAwQFBhEABwgSEyExFCIzQYH/xAAYAQACAwAAAAAAAAAAAAAAAAAFBgMHCP/EACURAAEEAgEBCQAAAAAAAAAAAAEAAgMRBAUxUQYSIUFikdHw8f/aAAwDAQACEQMRAD8ANh+J9Oskaz/FckyKgS+MivLJc1+vdFlEAkFf5w4NebboKPIa2n4VwWZHCYuA5r7SZnQSQRiuWfvKfxTqL1dosWp6SDb2smNX18eKy+oaLqG20pSs/d+wAf7wkQ8GiE1Y3Z/XZcDMh+XReAT4eZF9Fj3t+nzpncAqDLmvvxrG3e+sZccKkSdeZHqJPsvRAI3v3A5C8XRPKVtke7lTgdSro1a2jTaG27KUhCEhKUpeUAAPgAb5ZRxoSbLB7BZ1j3GxYwNbkPAHrd8r/9k=",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/6e51a5fa81d70357.webp",
+       "/demo/6e51a5fa81d70357.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/8c09ff29-f101-5351-8966-9cc0e5fdb0cf/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/8c09ff29-f101-5351-8966-9cc0e5fdb0cf/-/scale_crop/72x72/"
+      ]
+     },
+     "text": "На самом деле пост называется «Я зашёл в диаблойд и мне не понравилось, что это диаблойд»"
+    }
+   }
+  ],
+  "sidebar": [
+   {
+    "items": [
+     {
+      "label": "Популярное",
+      "href": "/popular",
+      "icon": "feed",
+      "ripple": true
+     },
+     {
+      "label": "Свежее",
+      "href": "/new",
+      "icon": "clock",
+      "dot": true,
+      "ripple": true
+     },
+     {
+      "label": "Моя лента",
+      "href": "/my",
+      "icon": "my_feed",
+      "ripple": true
+     },
+     {
+      "label": "Видео",
+      "href": "/clips",
+      "drawing": "clips",
+      "ripple": true
+     },
+     {
+      "label": "Сообщения",
+      "href": "/m",
+      "icon": "messenger",
+      "ripple": true
+     },
+     {
+      "label": "Рейтинг",
+      "href": "/discovery",
+      "icon": "discovery",
+      "ripple": true
+     }
+    ]
+   },
+   {
+    "title": "Сервисы",
+    "items": [
+     {
+      "label": "Курс ИИ",
+      "external": true,
+      "href": "https://edu.vc.ru/chatgpt",
+      "icon": "chatgpt",
+      "ripple": true
+     },
+     {
+      "label": "Обучение",
+      "external": true,
+      "href": "https://edu.vc.ru",
+      "icon": "courses",
+      "ripple": true
+     },
+     {
+      "label": "Маркет",
+      "note": "Цифровые товары",
+      "noteShines": true,
+      "href": "/store",
+      "icon": "marketplace",
+      "ripple": true
+     }
+    ]
+   },
+   {
+    "title": "Игры",
+    "items": [
+     {
+      "label": "Викторина",
+      "href": "/quiz",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/e3f9bc044d3ecb4f.webp",
+        "/demo/e3f9bc044d3ecb4f.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/78a94f3c-7851-55e4-b52b-cec0a0007dd1/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/78a94f3c-7851-55e4-b52b-cec0a0007dd1/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Терминал",
+      "href": "/terminal",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/7df52c2769365ab3.webp",
+        "/demo/7df52c2769365ab3.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/a2e9601b-1bf5-5b2b-af73-4f033f7e6639/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/a2e9601b-1bf5-5b2b-af73-4f033f7e6639/-/scale_crop/72x72/"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Темы",
+    "items": [
+     {
+      "label": "Гайды",
+      "href": "/howto",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#faeba3",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/91cd8342bb48f4b8.webp",
+        "/demo/91cd8342bb48f4b8.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/47a6c16b-ed6a-1847-a573-f27ab8c3dc07/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/47a6c16b-ed6a-1847-a573-f27ab8c3dc07/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Игры",
+      "href": "/games",
+      "active": true,
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/e97a12d6d64680d1.webp",
+        "/demo/e97a12d6d64680d1.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Офтоп",
+      "href": "/flood",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/616fe3a01ee0a4ba.webp",
+        "/demo/616fe3a01ee0a4ba.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/097c16c9-4459-5f8d-9da6-ce8e76831f3e/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/097c16c9-4459-5f8d-9da6-ce8e76831f3e/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Инди",
+      "href": "/indie",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/76d82ab74f4cfd9d.webp",
+        "/demo/76d82ab74f4cfd9d.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/044c3d8c-3200-4bdc-c4e3-40e99fec6777/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/044c3d8c-3200-4bdc-c4e3-40e99fec6777/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Кино и сериалы",
+      "href": "/cinema",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fbe4cc",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/ebe244ec26975eae.webp",
+        "/demo/ebe244ec26975eae.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/5d198df0-3ba4-6837-b9c3-ac8c04fb9181/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/5d198df0-3ba4-6837-b9c3-ac8c04fb9181/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Ночной музпостинг",
+      "href": "/muzposting",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#bc362a",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgMI/8QAJRAAAgEDAwIHAAAAAAAAAAAAAQIDAAURBBIhBlEHExQxQUJh/8QAGAEAAgMAAAAAAAAAAAAAAAAABQYCAwf/xAAjEQABAgUEAwEAAAAAAAAAAAABAAIDBAURITFBkfATIlFh/9oADAMBAAIRAxEAPwDKJv8A4j6W8zzPBDJGzyj0sinKqAdrDC+3AHDfI/aUBLST4QA/MrdjU67Bm3PIBF3ep+ZsdNMbFLtLdOrn0sLyaKJmaNSx24ycdi3FDHwJUOIDu8JogztVdDaXMF7Duqt1AAt+tG0Ab5XVsfYeW3B7ioSxPhf3dX1IATsC25IPBSQAAACh6YBgL//Z",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/2691738c4d23d6a0.webp",
+        "/demo/2691738c4d23d6a0.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/fc1c9f9c-ab62-5bb1-b0bb-5674eb3502b2/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/fc1c9f9c-ab62-5bb1-b0bb-5674eb3502b2/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Творчество",
+      "href": "/craft",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#d8d2ab",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/3c80a0f331be1025.webp",
+        "/demo/3c80a0f331be1025.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/34be5067-2cdf-2eb3-d9af-415abb861967/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/34be5067-2cdf-2eb3-d9af-415abb861967/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Софт",
+      "href": "/software",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#3ca3c3",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAACAAH/8QAIRAAAgIBBAIDAAAAAAAAAAAAAQMCBAcABQYREiEUMUH/xAAYAQADAQEAAAAAAAAAAAAAAAAFBgcAAf/EACURAAIBBAEDBAMAAAAAAAAAAAECBAADBREhEjFBUWGBsSJCcf/aAAwDAQACEQMRAD8A3TGWH8Ztw9LdLm40K1hCm/EqV2wUK60wIinw7H5DsAAACQ+9PkmZfjylj2E0g0O3Hx9VIYWLiTYDzJd3dw9R788eDzsnz80a7+JMV3r1i7cx/wAcsWLDZta1m2plNk5EmUpEx7JJJJOiTY+I5LNbXZ9hQJMzkbahEvMAOB+R7VYku3L+LOKXb1t1iw/ZabGuawzmyZTEmUpH2ST7JOu49meJbZjs9I+q2ZtpbyN5EGgGbgf2gnkjJGRKeROU1KnPeRIQjery1KXuj4wXCL5gRiBLoAAAADSFMmSVk3ALja6j5PrVfxuNhPCss1lSSq/qPQe1f//Z",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/af40f436d779369b.webp",
+        "/demo/af40f436d779369b.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/807bd763-72b9-5158-90d5-ca0fe4b3eeaf/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/807bd763-72b9-5158-90d5-ca0fe4b3eeaf/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "НейроИскусство",
+      "href": "/neuralart",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#d5d3cd",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABwQG/8QAIhAAAgIBBAEFAAAAAAAAAAAAAQMCEQQABSFRBhIxMkFC/8QAFQEBAQAAAAAAAAAAAAAAAAAABAX/xAAbEQADAAIDAAAAAAAAAAAAAAABAgMAEQQhMf/aAAwDAQACEQMRAD8AY9zazfWvyGRS1SxWOqVgqmBdk/k+3NXq3H8oy1IWuYUZxiIkmVkkDv70dOZOOG4icgWTHro/Lmue9aealmciYRJvrSJJtmB8BydybFJzZOiw2c//2Q==",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/d406d9b65867108b.webp",
+        "/demo/d406d9b65867108b.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/88c3546d-db16-5d45-a8ee-5949e45d4028/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/88c3546d-db16-5d45-a8ee-5949e45d4028/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Видео",
+      "href": "/avi",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dcebfb",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/d3af84a97549b96a.webp",
+        "/demo/d3af84a97549b96a.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/fac10315-1c6f-4dd0-1f7c-8fdd394acdad/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/fac10315-1c6f-4dd0-1f7c-8fdd394acdad/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Показать все",
+      "icon": "chevron_down"
+     }
+    ]
+   },
+   {
+    "title": "DTF",
+    "items": [
+     {
+      "label": "Granger",
+      "note": "1990 - 2025",
+      "href": "/team/4124171-skonchalsya-avtor-dtf-sergei-granger-mihailenko",
+      "avatar": {
+       "ratio": 1,
+       "width": 26,
+       "height": 26,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/a4441d05c917bafe.webp",
+        "/demo/a4441d05c917bafe.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/5f48fe81-d171-552f-8973-21660049f0f8/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/5f48fe81-d171-552f-8973-21660049f0f8/-/scale_crop/72x72/"
+       ]
+      },
+      "grey": true
+     },
+     {
+      "label": "О проекте",
+      "href": "/about",
+      "icon": "info"
+     },
+     {
+      "label": "Правила",
+      "href": "/rules",
+      "icon": "rules"
+     },
+     {
+      "label": "Реклама",
+      "href": "/ads",
+      "icon": "star"
+     },
+     {
+      "label": "Оформление",
+      "href": "/settings/appearance",
+      "icon": "palette"
+     }
+    ]
+   }
+  ],
+  "subsite": {
+   "cover": {
+    "ratio": 3.2,
+    "color": "#343853",
+    "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQIAcQBxAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABgf/xAAhEAACAQMEAwEAAAAAAAAAAAABAgMEBREAEiExBgdRkf/EABcBAAMBAAAAAAAAAAAAAAAAAAIFBgf/xAAoEQACAAQEBAcAAAAAAAAAAAABAgAEBREDEyFBBjFRkRIUImFxsdH/2gAMAwEAAhEDEQA/AFlJNYvC/Fko7XtjeJFSOtnljD9gKu2NVD56yfventQn5OeVsNELeHrddPm36YGkUCcoz+YOKVUbCzE9Pb7iRVPsO8y1MssnuS5Uzu7M0MdBFsjJPKrls4HQzzxqOekuWJTDW22p5dop145llAVy99/SvPvAu4VdW1HIzVUpO5TkuewwIP7rRZwDJMLwTe8GIwHjV3AZmUEk8knS9QLCJfFY5ja7mP/Z",
+    "cropped": true,
+    "webp": [
+     "/demo/46a1945d2e487008.webp",
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/1300x/-/format/webp/"
+    ],
+    "src": [
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/700x/",
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/1300x/"
+    ]
+   },
+   "coverY": "0%",
+   "avatar": {
+    "ratio": 1,
+    "width": 90,
+    "height": 90,
+    "color": "#fff",
+    "zoom": true,
+    "rounded": true,
+    "bordered": true,
+    "webp": [
+     "/demo/70afee9b63b50c3a.webp",
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/200x200/-/format/webp/"
+    ],
+    "src": [
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/144x144/",
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/200x200/"
+    ]
+   },
+   "name": "Игры",
+   "nickname": "@games",
+   "badges": [],
+   "description": [
+    {
+     "tag": "p",
+     "children": [
+      "Сообщество, где мы публикуем новости и статьи о видеоиграх."
+     ]
+    }
+   ],
+   "followers": [
+    {
+     "count": "506 310",
+     "word": "подписчиков"
+    }
+   ],
+   "controls": [
+    "Подписаться",
+    "dots"
+   ]
+  }
+ },
+ "768": {
+  "posts": [
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/humbleknight",
+     "name": "HumbleKnight",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#793e28",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAKAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQYH/8QAIRAAAgEEAgIDAAAAAAAAAAAAAQIDBAURIQAxBkESE3H/xAAVAQEBAAAAAAAAAAAAAAAAAAAGB//EABoRAAIDAQEAAAAAAAAAAAAAAAECAAMEIRH/2gAMAwEAAhEDEQA/AMDuN/8AEbitPSMlQbjSopplWVinzZhsZ6bQAO+zwKS70n2PmVCcnbTsCf3kXbWKeVmVSVlSNSrg4ZTk9H1xOrAaqmLDJLsST72eCb6goXsp+PQzhvQOGf/Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/518d65c90824b604.webp",
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/aeec61d29083dfda.png",
+       "/demo/aeec61d29083dfda.png"
+      ],
+      [
+       "/demo/c2b79194209db997.png",
+       "/demo/c2b79194209db997.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "15:40",
+      "title": "23.12.2026 в 15:40",
+      "date": "2026-12-23T12:40:04.000Z"
+     },
+     "timeHref": "/games/5486400-mina-the-hollower-indie-adventure"
+    },
+    "href": "/games/5486400-mina-the-hollower-indie-adventure",
+    "subscribed": true,
+    "title": "Игра года, 9 место — Mina the",
+    "editorial": "Hollower",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Одна из главных инди-находок 2026-го. "
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "inVideo": true,
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#bfa381",
+       "radius": 10,
+       "rounded": true,
+       "bordered": true,
+       "poster": "/demo/f6207f41bbcb11ee.png",
+       "player": true
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 190
+     },
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 95
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 37
+     },
+     {
+      "key": "emote:6",
+      "image": {
+       "still": [
+        "/demo/1b4f8a8b9663a937.png",
+        "/demo/1b4f8a8b9663a937.png"
+       ]
+      },
+      "count": 12
+     },
+     {
+      "key": "emote:9",
+      "image": {
+       "still": [
+        "/demo/29f60f6d8026ddf7.png",
+        "/demo/29f60f6d8026ddf7.png"
+       ]
+      },
+      "count": 7
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ]
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:24",
+      "image": {
+       "still": [
+        "/demo/83f2a87a6c8b6808.png",
+        "/demo/83f2a87a6c8b6808.png"
+       ]
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 3
+     },
+     {
+      "key": "emote:3",
+      "image": {
+       "still": [
+        "/demo/2bcd150ec52bf794.png",
+        "/demo/2bcd150ec52bf794.png"
+       ],
+       "pending": true
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:248",
+      "image": {
+       "still": [
+        "/demo/4eb0f3b50cae0d9d.png",
+        "/demo/4eb0f3b50cae0d9d.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/83abe983-5bd0-51d9-a886-120f63a7811b/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/83abe983-5bd0-51d9-a886-120f63a7811b/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:69",
+      "image": {
+       "still": [
+        "/demo/5d74e1f5c05c2001.png",
+        "/demo/5d74e1f5c05c2001.png"
+       ],
+       "moving": [
+        "/demo/0631314559bac7c8.webp",
+        "/demo/0631314559bac7c8.webp"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:40",
+      "image": {
+       "still": [
+        "/demo/6ae4953cfc62f009.png",
+        "/demo/6ae4953cfc62f009.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/024ad1d7-5aa0-5c82-9e61-958b13b91357/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/024ad1d7-5aa0-5c82-9e61-958b13b91357/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:157",
+      "image": {
+       "still": [
+        "/demo/c168d374a42e4125.png",
+        "/demo/c168d374a42e4125.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/bb294ef1-2e2d-5c04-9ed5-6540f1d88834/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/bb294ef1-2e2d-5c04-9ed5-6540f1d88834/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:182",
+      "image": {
+       "still": [
+        "/demo/53699698b65cb355.png",
+        "/demo/53699698b65cb355.png"
+       ],
+       "moving": [
+        "/demo/8bf0ce4bf1e3f4e7.webp",
+        "/demo/8bf0ce4bf1e3f4e7.webp"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "283",
+    "bookmarks": "58",
+    "views": "47K",
+    "reposts": "1",
+    "repostWord": "репост"
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/bewareofgod",
+     "name": "bewareofgod",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#4b2951",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAABQYHCP/EACMQAAICAgECBwAAAAAAAAAAAAEDAgQAEQcSMQUIIjJRU2H/xAAVAQEBAAAAAAAAAAAAAAAAAAAFBv/EABkRAQADAQEAAAAAAAAAAAAAAAIBAxEABP/aAAwDAQACEQMRAD8AnXEt+9bbKVxIIhXkuLGL6o6l3P5rQ3i+6i0tmQ9xHUdEQOu+aI4Ip1H+Xrwyb6qGzId6prEj7j84EZTqCcgKqAAfrGKBt2KNmOovMlbVB3M7/9k=",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/af6df859764596ed.webp",
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/c13826fe4f1776e4.png",
+       "/demo/c13826fe4f1776e4.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "1ч",
+      "title": "23.12.2026 в 18:55",
+      "date": "2026-12-23T15:55:12.000Z"
+     },
+     "timeHref": "/games/5492364-silent-hill-4-russkiy-dublazh-gamesvoice"
+    },
+    "href": "/games/5492364-silent-hill-4-russkiy-dublazh-gamesvoice",
+    "subscribed": true,
+    "title": "Silent Hill 4: The Room получила неофициальный русскоязычный дубляж от студии",
+    "editorial": "GamesVoice",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Озвучку делали по заказу спонсора."
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#7a787b",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAACQcI/8QAIhAAAgIBAwUBAQAAAAAAAAAAAQIDBAUAESEGCBIxQRNR/8QAFwEBAQEBAAAAAAAAAAAAAAAABAMBAv/EACQRAQAABQIGAwAAAAAAAAAAAAEAAhEhMQMSE0FRYXGxQoHR/9oADAMBAAIRAxEAPwDd+C7zsTHIqWXwbLLv5QwRZIOAG2KiZxMikqQIwVJLsPisA6TVmm2k2lhalUeVM26Vs87thTJp6LQm1KKt8hatyn6ZzyudfuO6Fs14LDTIjWIYpigrXHCGVFcqHSkVcKW28lJVtt14I1biyHx1DttGnau6/mO+DKWJxDCb6J1O0ET0zVrPaiD14GH61eGhjYczJvwVPv7/AH7oTbHU9kEM/T6YTTC4zGjD4kDH0QBjKAAFSAAAVYgAAI9gAPQ1sWMHgj//2Q==",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/f773a48b16dd16ba.webp",
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/1184x/"
+       ]
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 69
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 22
+     },
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 10
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ]
+      },
+      "count": 8
+     },
+     {
+      "key": "emote:6",
+      "image": {
+       "still": [
+        "/demo/1b4f8a8b9663a937.png",
+        "/demo/1b4f8a8b9663a937.png"
+       ]
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:14",
+      "image": {
+       "still": [
+        "/demo/233a04ad153ec84f.png",
+        "/demo/233a04ad153ec84f.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:201",
+      "image": {
+       "still": [
+        "/demo/0ac7f12dfd74e1d4.png",
+        "/demo/0ac7f12dfd74e1d4.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/01008095-5274-57b0-a4fa-35e56fa4355d/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/01008095-5274-57b0-a4fa-35e56fa4355d/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:39",
+      "image": {
+       "still": [
+        "/demo/62aa862bae0bbce3.png",
+        "/demo/62aa862bae0bbce3.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/3ba9b4d2-2fa1-5a26-be63-9d8ff6f8e6a8/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/3ba9b4d2-2fa1-5a26-be63-9d8ff6f8e6a8/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "112",
+    "bookmarks": "20",
+    "views": "9.1K"
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/daniel",
+     "name": "Даниил",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#c6c6c6",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAALCAAKAAoBAREA/8QAFQABAQAAAAAAAAAAAAAAAAAACQr/xAAmEAACAwABAwQBBQAAAAAAAAABAgMEBQcGCBIACRETFBUWFyEz/9oACAEBAAA/AEX7TveM5Q6xv555Hy10+t9LoiP8bHy7NL9ramjV1lxI9KnLVniwDWtTJNPWuUp0/UbgmzonktqIFRMe5h1oQDBxj1begIBhu0c3LelciP8AnaqM9lXarYT4mrs6qxidCwBJHqZjuuq1sXv+7gczGrwZObn7Fqvn5+ZDHQo0a/8AJXIkn0U6lVYq9aH7AH+qGNE8x5ePl/fqxHiIl+J+MHcl3fjzopndz5MzN03mFmZj8lmYkkkkkkkk/Pr/2Q==",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/28676d4bb6a298d2.webp",
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/631bf2b939d7a1dd.png",
+       "/demo/631bf2b939d7a1dd.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "15:05",
+      "title": "23.12.2026 в 15:05",
+      "date": "2026-12-23T12:05:28.000Z"
+     },
+     "timeHref": "/games/5491873-ken-levin-o-testirovanii-igry-judas-s-ispolzovaniem-ii"
+    },
+    "href": "/games/5491873-ken-levin-o-testirovanii-igry-judas-s-ispolzovaniem-ii",
+    "subscribed": true,
+    "title": "«Он понятия не имеет, что такое веселье»: Кен Левин об использовании ИИ для тестирования Judas и потенциальной бете",
+    "editorial": "игры",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Разработчик считает технологию полезной для некоторых задач, но генеративная часть ему неинтересна. "
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#111132",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASEAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgUGB//EACIQAAEEAgEEAwAAAAAAAAAAAAECAwURAARBEiIxMlKR0f/EABUBAQEAAAAAAAAAAAAAAAAAAAUG/8QAHhEAAgIBBQEAAAAAAAAAAAAAAQIAAyEEBRExMnH/2gAMAwEAAhEDEQA/AMZlpTVk4RjSffZDoZB63BVHnIJcF3qqV0fPzP5lZuN6MEXnoQ+iohmIGDA2lKEashRuxziULXXur7wrU+oi2APk/9k=",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/8ebf73959c520ed6.webp",
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/1184x/"
+       ]
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 124
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 67
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 13
+     },
+     {
+      "key": "emote:24",
+      "image": {
+       "still": [
+        "/demo/83f2a87a6c8b6808.png",
+        "/demo/83f2a87a6c8b6808.png"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:117",
+      "image": {
+       "still": [
+        "/demo/fa1a208669f3bcdd.png",
+        "/demo/fa1a208669f3bcdd.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/a3157ca6-8135-51b6-9f0f-fd2094cb7e2a/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/a3157ca6-8135-51b6-9f0f-fd2094cb7e2a/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:9",
+      "image": {
+       "still": [
+        "/demo/29f60f6d8026ddf7.png",
+        "/demo/29f60f6d8026ddf7.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:229",
+      "image": {
+       "still": [
+        "/demo/df2348d92c2bdd6b.png",
+        "/demo/df2348d92c2bdd6b.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/6ebbd70e-fa6a-5422-8922-229e748233ff/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/6ebbd70e-fa6a-5422-8922-229e748233ff/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:60",
+      "image": {
+       "still": [
+        "/demo/e4533bc872e8219a.png",
+        "/demo/e4533bc872e8219a.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/824a6b08-fc90-58ca-a146-4092cbb21aa1/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/824a6b08-fc90-58ca-a146-4092cbb21aa1/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:368",
+      "image": {
+       "still": [
+        "/demo/66139ef7abc998ea.png",
+        "/demo/66139ef7abc998ea.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/f36e191d-24dd-587c-a87a-88ec88b160a7/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/f36e191d-24dd-587c-a87a-88ec88b160a7/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "257",
+    "bookmarks": "24",
+    "views": "35K",
+    "reposts": "1",
+    "repostWord": "репост",
+    "comment": {
+     "avatar": {
+      "ratio": 1.77778,
+      "width": 28,
+      "height": 28,
+      "color": "#e7e6e7",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQICAQEBAQMCAgICAwMEBAMDAwMEBAYFBAQFBAMDBQcFBQYGBgYGBAUHBwcGBwYGBgb/2wBDAQEBAQEBAQMCAgMGBAMEBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgb/wAARCAAKAAoDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGCv/EACIQAAIBAwIHAAAAAAAAAAAAAAECEQADIhIhBCMxUmGhsf/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAXEQEBAQEAAAAAAAAAAAAAAAABABEh/9oADAMBAAIRAxEAPwDaLqdrLMbbDGTrMD7U8zJqbk2GyOQGx9U5sgFeIkAwm0jyKAiQMV6dtFdnL//Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/59111504b7be598b.webp",
+       "/demo/59111504b7be598b.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/992dda23-0ea5-53a4-bd0a-b6e5a2031e2f/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/992dda23-0ea5-53a4-bd0a-b6e5a2031e2f/-/scale_crop/72x72/"
+      ]
+     },
+     "text": "Судя по Биошок Инфинит Кен Левин сам не знает что такое веселье"
+    }
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/id3067939",
+     "name": "x m",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#32213c",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAICAgICAQICAgIDAgIDAwYEAwMDAwcFBQQGCAcJCAgHCAgJCg0LCQoMCggICw8LDA0ODg8OCQsQERAOEQ0ODg7/2wBDAQIDAwMDAwcEBAcOCQgJDg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg7/wAARCAAKAAoDAREAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAABgcICf/EACUQAAEDAwQABwAAAAAAAAAAAAECAwQGESEABRITBxQiMTJCUf/EABYBAQEBAAAAAAAAAAAAAAAAAAYHBP/EACQRAAIBAwMFAAMAAAAAAAAAAAECAwAhQQQFEQYSIjFhFVFx/9oADAMBAAIRAxEAPwDO2ro9XbD4kzNsYVJSzCTyZZgPd7TLIPu4EE5t8r5/dL9V1JqYdxeBGMaoeFHoEY/vIzmqBuvTG47eivCQVI58cD6MX90FIqVpTKFTKalecKQX+uGEo5/aw44F72Gt35EG7weWbZzigbaaMse5L0/qUAn0Jts2cBNmKS5yff8AW4bXtdRzjTnatNp5tuhkkQMwFiQCRx6uf1VFinmaK7E8/TUl7i88uoJy1urWtUhZUpSiSTyOTqOzyymdyWPs5+0bZm7jev/Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/4ffe98034f03c6a4.webp",
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "16:45",
+      "title": "23.12.2026 в 16:45",
+      "date": "2026-12-23T13:45:27.000Z"
+     },
+     "timeHref": "/games/5491997-obzor-path-of-exile-2-odnoobraznyj-gejmplej"
+    },
+    "href": "/games/5491997-obzor-path-of-exile-2-odnoobraznyj-gejmplej",
+    "summary": true,
+    "subscribed": true,
+    "title": "Впервые влетел в дьяблоид спустя 9 лет и вышел спустя 2 часа - Path Of Exile 2",
+    "blocks": [
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#370804",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASEAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgEI/8QAIxAAAgIBBAAHAAAAAAAAAAAAAQIDBBEABRIhBhRBUVJhkf/EABYBAQEBAAAAAAAAAAAAAAAAAAYEBf/EABwRAAICAwEBAAAAAAAAAAAAAAECAAMRIUEEkf/aAAwDAQACEQMRAD8AzOsPkvHFWlZhVoElHNSnZXPec+uNIbexbCtuZVtwcRIwHZ9z9aPX3WKVNfRHPlVM2C0DTYHwQfft2239Z2tTmUEYcyHl+6rzzF2Jmkzn5HV4RQFwOTOWxiz77P/Z",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/9ae69e0e1bd3d3f6.webp",
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/1184x/"
+       ]
+      }
+     },
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Оглавление"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         {
+          "tag": "a",
+          "href": "#VODA",
+          "children": [
+           "Предисловие"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 36
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ]
+      },
+      "count": 12
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 9
+     },
+     {
+      "key": "emote:25",
+      "image": {
+       "still": [
+        "/demo/6f4b86457378ef74.png",
+        "/demo/6f4b86457378ef74.png"
+       ],
+       "moving": [
+        "/demo/288bc0e4b62b078e.webp",
+        "/demo/288bc0e4b62b078e.webp"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "98",
+    "bookmarks": "6",
+    "views": "11K",
+    "comment": {
+     "avatar": {
+      "ratio": 0.992248,
+      "width": 28,
+      "height": 28,
+      "color": "#dbb8ae",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQHCP/EACYQAAEEAgEDAwUAAAAAAAAAAAECAwQFBhEABwgSEyExFCIzQYH/xAAYAQACAwAAAAAAAAAAAAAAAAAFBgMHCP/EACURAAEEAgEBCQAAAAAAAAAAAAEAAgMRBAUxUQYSIUFikdHw8f/aAAwDAQACEQMRAD8ANh+J9Oskaz/FckyKgS+MivLJc1+vdFlEAkFf5w4NebboKPIa2n4VwWZHCYuA5r7SZnQSQRiuWfvKfxTqL1dosWp6SDb2smNX18eKy+oaLqG20pSs/d+wAf7wkQ8GiE1Y3Z/XZcDMh+XReAT4eZF9Fj3t+nzpncAqDLmvvxrG3e+sZccKkSdeZHqJPsvRAI3v3A5C8XRPKVtke7lTgdSro1a2jTaG27KUhCEhKUpeUAAPgAb5ZRxoSbLB7BZ1j3GxYwNbkPAHrd8r/9k=",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/6e51a5fa81d70357.webp",
+       "/demo/6e51a5fa81d70357.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/8c09ff29-f101-5351-8966-9cc0e5fdb0cf/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/8c09ff29-f101-5351-8966-9cc0e5fdb0cf/-/scale_crop/72x72/"
+      ]
+     },
+     "text": "На самом деле пост называется «Я зашёл в диаблойд и мне не понравилось, что это диаблойд»"
+    }
+   }
+  ],
+  "sidebar": [
+   {
+    "items": [
+     {
+      "label": "Популярное",
+      "href": "/popular",
+      "icon": "feed",
+      "ripple": true
+     },
+     {
+      "label": "Свежее",
+      "href": "/new",
+      "icon": "clock",
+      "ripple": true
+     },
+     {
+      "label": "Моя лента",
+      "href": "/my",
+      "icon": "my_feed",
+      "ripple": true
+     },
+     {
+      "label": "Видео",
+      "href": "/clips",
+      "drawing": "clips",
+      "ripple": true
+     },
+     {
+      "label": "Сообщения",
+      "href": "/m",
+      "icon": "messenger",
+      "ripple": true
+     },
+     {
+      "label": "Рейтинг",
+      "href": "/discovery",
+      "icon": "discovery",
+      "ripple": true
+     }
+    ]
+   },
+   {
+    "title": "Сервисы",
+    "items": [
+     {
+      "label": "Курс ИИ",
+      "external": true,
+      "href": "https://edu.vc.ru/chatgpt",
+      "icon": "chatgpt",
+      "ripple": true
+     },
+     {
+      "label": "Обучение",
+      "external": true,
+      "href": "https://edu.vc.ru",
+      "icon": "courses",
+      "ripple": true
+     },
+     {
+      "label": "Маркет",
+      "note": "Цифровые товары",
+      "noteShines": true,
+      "href": "/store",
+      "icon": "marketplace",
+      "ripple": true
+     }
+    ]
+   },
+   {
+    "title": "Игры",
+    "items": [
+     {
+      "label": "Викторина",
+      "href": "/quiz",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/e3f9bc044d3ecb4f.webp",
+        "/demo/e3f9bc044d3ecb4f.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/78a94f3c-7851-55e4-b52b-cec0a0007dd1/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/78a94f3c-7851-55e4-b52b-cec0a0007dd1/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Терминал",
+      "href": "/terminal",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/7df52c2769365ab3.webp",
+        "/demo/7df52c2769365ab3.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/a2e9601b-1bf5-5b2b-af73-4f033f7e6639/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/a2e9601b-1bf5-5b2b-af73-4f033f7e6639/-/scale_crop/72x72/"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Темы",
+    "items": [
+     {
+      "label": "Гайды",
+      "href": "/howto",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#faeba3",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/91cd8342bb48f4b8.webp",
+        "/demo/91cd8342bb48f4b8.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/47a6c16b-ed6a-1847-a573-f27ab8c3dc07/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/47a6c16b-ed6a-1847-a573-f27ab8c3dc07/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Игры",
+      "href": "/games",
+      "active": true,
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/e97a12d6d64680d1.webp",
+        "/demo/e97a12d6d64680d1.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Офтоп",
+      "href": "/flood",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/616fe3a01ee0a4ba.webp",
+        "/demo/616fe3a01ee0a4ba.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/097c16c9-4459-5f8d-9da6-ce8e76831f3e/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/097c16c9-4459-5f8d-9da6-ce8e76831f3e/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Инди",
+      "href": "/indie",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/76d82ab74f4cfd9d.webp",
+        "/demo/76d82ab74f4cfd9d.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/044c3d8c-3200-4bdc-c4e3-40e99fec6777/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/044c3d8c-3200-4bdc-c4e3-40e99fec6777/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Кино и сериалы",
+      "href": "/cinema",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fbe4cc",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/ebe244ec26975eae.webp",
+        "/demo/ebe244ec26975eae.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/5d198df0-3ba4-6837-b9c3-ac8c04fb9181/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/5d198df0-3ba4-6837-b9c3-ac8c04fb9181/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Ночной музпостинг",
+      "href": "/muzposting",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#bc362a",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgMI/8QAJRAAAgEDAwIHAAAAAAAAAAAAAQIDAAURBBIhBlEHExQxQUJh/8QAGAEAAgMAAAAAAAAAAAAAAAAABQYCAwf/xAAjEQABAgUEAwEAAAAAAAAAAAABAAIDBAURITFBkfATIlFh/9oADAMBAAIRAxEAPwDKJv8A4j6W8zzPBDJGzyj0sinKqAdrDC+3AHDfI/aUBLST4QA/MrdjU67Bm3PIBF3ep+ZsdNMbFLtLdOrn0sLyaKJmaNSx24ycdi3FDHwJUOIDu8JogztVdDaXMF7Duqt1AAt+tG0Ab5XVsfYeW3B7ioSxPhf3dX1IATsC25IPBSQAAACh6YBgL//Z",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/2691738c4d23d6a0.webp",
+        "/demo/2691738c4d23d6a0.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/fc1c9f9c-ab62-5bb1-b0bb-5674eb3502b2/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/fc1c9f9c-ab62-5bb1-b0bb-5674eb3502b2/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Творчество",
+      "href": "/craft",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#d8d2ab",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/3c80a0f331be1025.webp",
+        "/demo/3c80a0f331be1025.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/34be5067-2cdf-2eb3-d9af-415abb861967/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/34be5067-2cdf-2eb3-d9af-415abb861967/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Софт",
+      "href": "/software",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#3ca3c3",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAACAAH/8QAIRAAAgIBBAIDAAAAAAAAAAAAAQMCBAcABQYREiEUMUH/xAAYAQADAQEAAAAAAAAAAAAAAAAFBgcAAf/EACURAAIBBAEDBAMAAAAAAAAAAAECBAADBREhEjFBUWGBsSJCcf/aAAwDAQACEQMRAD8A3TGWH8Ztw9LdLm40K1hCm/EqV2wUK60wIinw7H5DsAAACQ+9PkmZfjylj2E0g0O3Hx9VIYWLiTYDzJd3dw9R788eDzsnz80a7+JMV3r1i7cx/wAcsWLDZta1m2plNk5EmUpEx7JJJJOiTY+I5LNbXZ9hQJMzkbahEvMAOB+R7VYku3L+LOKXb1t1iw/ZabGuawzmyZTEmUpH2ST7JOu49meJbZjs9I+q2ZtpbyN5EGgGbgf2gnkjJGRKeROU1KnPeRIQjery1KXuj4wXCL5gRiBLoAAAADSFMmSVk3ALja6j5PrVfxuNhPCss1lSSq/qPQe1f//Z",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/af40f436d779369b.webp",
+        "/demo/af40f436d779369b.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/807bd763-72b9-5158-90d5-ca0fe4b3eeaf/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/807bd763-72b9-5158-90d5-ca0fe4b3eeaf/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "НейроИскусство",
+      "href": "/neuralart",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#d5d3cd",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABwQG/8QAIhAAAgIBBAEFAAAAAAAAAAAAAQMCEQQABSFRBhIxMkFC/8QAFQEBAQAAAAAAAAAAAAAAAAAABAX/xAAbEQADAAIDAAAAAAAAAAAAAAABAgMAEQQhMf/aAAwDAQACEQMRAD8AY9zazfWvyGRS1SxWOqVgqmBdk/k+3NXq3H8oy1IWuYUZxiIkmVkkDv70dOZOOG4icgWTHro/Lmue9aealmciYRJvrSJJtmB8BydybFJzZOiw2c//2Q==",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/d406d9b65867108b.webp",
+        "/demo/d406d9b65867108b.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/88c3546d-db16-5d45-a8ee-5949e45d4028/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/88c3546d-db16-5d45-a8ee-5949e45d4028/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Видео",
+      "href": "/avi",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dcebfb",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/d3af84a97549b96a.webp",
+        "/demo/d3af84a97549b96a.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/fac10315-1c6f-4dd0-1f7c-8fdd394acdad/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/fac10315-1c6f-4dd0-1f7c-8fdd394acdad/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Показать все",
+      "icon": "chevron_down"
+     }
+    ]
+   },
+   {
+    "title": "DTF",
+    "items": [
+     {
+      "label": "Granger",
+      "note": "1990 - 2025",
+      "href": "/team/4124171-skonchalsya-avtor-dtf-sergei-granger-mihailenko",
+      "avatar": {
+       "ratio": 1,
+       "width": 26,
+       "height": 26,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/a4441d05c917bafe.webp",
+        "/demo/a4441d05c917bafe.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/5f48fe81-d171-552f-8973-21660049f0f8/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/5f48fe81-d171-552f-8973-21660049f0f8/-/scale_crop/72x72/"
+       ]
+      },
+      "grey": true
+     },
+     {
+      "label": "О проекте",
+      "href": "/about",
+      "icon": "info"
+     },
+     {
+      "label": "Правила",
+      "href": "/rules",
+      "icon": "rules"
+     },
+     {
+      "label": "Реклама",
+      "href": "/ads",
+      "icon": "star"
+     },
+     {
+      "label": "Оформление",
+      "href": "/settings/appearance",
+      "icon": "palette"
+     }
+    ]
+   }
+  ],
+  "subsite": {
+   "cover": {
+    "ratio": 3.2,
+    "color": "#343853",
+    "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQIAcQBxAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABgf/xAAhEAACAQMEAwEAAAAAAAAAAAABAgMEBREAEiExBgdRkf/EABcBAAMBAAAAAAAAAAAAAAAAAAIFBgf/xAAoEQACAAQEBAcAAAAAAAAAAAABAgAEBREDEyFBBjFRkRIUImFxsdH/2gAMAwEAAhEDEQA/AFlJNYvC/Fko7XtjeJFSOtnljD9gKu2NVD56yfventQn5OeVsNELeHrddPm36YGkUCcoz+YOKVUbCzE9Pb7iRVPsO8y1MssnuS5Uzu7M0MdBFsjJPKrls4HQzzxqOekuWJTDW22p5dop145llAVy99/SvPvAu4VdW1HIzVUpO5TkuewwIP7rRZwDJMLwTe8GIwHjV3AZmUEk8knS9QLCJfFY5ja7mP/Z",
+    "cropped": true,
+    "webp": [
+     "/demo/46a1945d2e487008.webp",
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/1300x/-/format/webp/"
+    ],
+    "src": [
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/700x/",
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/1300x/"
+    ]
+   },
+   "coverY": "0%",
+   "avatar": {
+    "ratio": 1,
+    "width": 90,
+    "height": 90,
+    "color": "#fff",
+    "zoom": true,
+    "rounded": true,
+    "bordered": true,
+    "webp": [
+     "/demo/70afee9b63b50c3a.webp",
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/200x200/-/format/webp/"
+    ],
+    "src": [
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/144x144/",
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/200x200/"
+    ]
+   },
+   "name": "Игры",
+   "nickname": "@games",
+   "badges": [],
+   "description": [
+    {
+     "tag": "p",
+     "children": [
+      "Сообщество, где мы публикуем новости и статьи о видеоиграх."
+     ]
+    }
+   ],
+   "followers": [
+    {
+     "count": "506 310",
+     "word": "подписчиков"
+    }
+   ],
+   "controls": [
+    "Подписаться",
+    "dots"
+   ]
+  }
+ },
+ "1440": {
+  "posts": [
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/humbleknight",
+     "name": "HumbleKnight",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#793e28",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAKAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQYH/8QAIRAAAgEEAgIDAAAAAAAAAAAAAQIDBAURIQAxBkESE3H/xAAVAQEBAAAAAAAAAAAAAAAAAAAGB//EABoRAAIDAQEAAAAAAAAAAAAAAAECAAMEIRH/2gAMAwEAAhEDEQA/AMDuN/8AEbitPSMlQbjSopplWVinzZhsZ6bQAO+zwKS70n2PmVCcnbTsCf3kXbWKeVmVSVlSNSrg4ZTk9H1xOrAaqmLDJLsST72eCb6goXsp+PQzhvQOGf/Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/518d65c90824b604.webp",
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/0c567f5e-fb9f-5997-9cf4-950c1365266e/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/aeec61d29083dfda.png",
+       "/demo/aeec61d29083dfda.png"
+      ],
+      [
+       "/demo/c2b79194209db997.png",
+       "/demo/c2b79194209db997.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "15:40",
+      "title": "23.12.2026 в 15:40",
+      "date": "2026-12-23T12:40:04.000Z"
+     },
+     "timeHref": "/games/5486400-mina-the-hollower-indie-adventure"
+    },
+    "href": "/games/5486400-mina-the-hollower-indie-adventure",
+    "subscribed": true,
+    "title": "Игра года, 9 место — Mina the",
+    "editorial": "Hollower",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Одна из главных инди-находок 2026-го. "
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "inVideo": true,
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#bfa381",
+       "radius": 10,
+       "rounded": true,
+       "bordered": true,
+       "poster": "/demo/5b2aaa3fb3fabaff.png",
+       "player": true
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 190
+     },
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 95
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 37
+     },
+     {
+      "key": "emote:6",
+      "image": {
+       "still": [
+        "/demo/1b4f8a8b9663a937.png",
+        "/demo/1b4f8a8b9663a937.png"
+       ]
+      },
+      "count": 12
+     },
+     {
+      "key": "emote:9",
+      "image": {
+       "still": [
+        "/demo/29f60f6d8026ddf7.png",
+        "/demo/29f60f6d8026ddf7.png"
+       ]
+      },
+      "count": 7
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ]
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:24",
+      "image": {
+       "still": [
+        "/demo/83f2a87a6c8b6808.png",
+        "/demo/83f2a87a6c8b6808.png"
+       ]
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 3
+     },
+     {
+      "key": "emote:3",
+      "image": {
+       "still": [
+        "/demo/2bcd150ec52bf794.png",
+        "/demo/2bcd150ec52bf794.png"
+       ],
+       "pending": true
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:248",
+      "image": {
+       "still": [
+        "/demo/4eb0f3b50cae0d9d.png",
+        "/demo/4eb0f3b50cae0d9d.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/83abe983-5bd0-51d9-a886-120f63a7811b/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/83abe983-5bd0-51d9-a886-120f63a7811b/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:69",
+      "image": {
+       "still": [
+        "/demo/5d74e1f5c05c2001.png",
+        "/demo/5d74e1f5c05c2001.png"
+       ],
+       "moving": [
+        "/demo/0631314559bac7c8.webp",
+        "/demo/0631314559bac7c8.webp"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:40",
+      "image": {
+       "still": [
+        "/demo/6ae4953cfc62f009.png",
+        "/demo/6ae4953cfc62f009.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/024ad1d7-5aa0-5c82-9e61-958b13b91357/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/024ad1d7-5aa0-5c82-9e61-958b13b91357/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:157",
+      "image": {
+       "still": [
+        "/demo/c168d374a42e4125.png",
+        "/demo/c168d374a42e4125.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/bb294ef1-2e2d-5c04-9ed5-6540f1d88834/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/bb294ef1-2e2d-5c04-9ed5-6540f1d88834/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:182",
+      "image": {
+       "still": [
+        "/demo/53699698b65cb355.png",
+        "/demo/53699698b65cb355.png"
+       ],
+       "moving": [
+        "/demo/8bf0ce4bf1e3f4e7.webp",
+        "/demo/8bf0ce4bf1e3f4e7.webp"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "283",
+    "bookmarks": "58",
+    "views": "47K",
+    "reposts": "1",
+    "repostWord": "репост"
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/bewareofgod",
+     "name": "bewareofgod",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#4b2951",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAABQYHCP/EACMQAAICAgECBwAAAAAAAAAAAAEDAgQAEQcSMQUIIjJRU2H/xAAVAQEBAAAAAAAAAAAAAAAAAAAFBv/EABkRAQADAQEAAAAAAAAAAAAAAAIBAxEABP/aAAwDAQACEQMRAD8AnXEt+9bbKVxIIhXkuLGL6o6l3P5rQ3i+6i0tmQ9xHUdEQOu+aI4Ip1H+Xrwyb6qGzId6prEj7j84EZTqCcgKqAAfrGKBt2KNmOovMlbVB3M7/9k=",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/af6df859764596ed.webp",
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/c13826fe4f1776e4.png",
+       "/demo/c13826fe4f1776e4.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "1ч",
+      "title": "23.12.2026 в 18:55",
+      "date": "2026-12-23T15:55:12.000Z"
+     },
+     "timeHref": "/games/5492364-silent-hill-4-russkiy-dublazh-gamesvoice"
+    },
+    "href": "/games/5492364-silent-hill-4-russkiy-dublazh-gamesvoice",
+    "subscribed": true,
+    "title": "Silent Hill 4: The Room получила неофициальный русскоязычный дубляж от студии",
+    "editorial": "GamesVoice",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Озвучку делали по заказу спонсора."
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#7a787b",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAACQcI/8QAIhAAAgIBAwUBAQAAAAAAAAAAAQIDBAUAESEGCBIxQRNR/8QAFwEBAQEBAAAAAAAAAAAAAAAABAMBAv/EACQRAQAABQIGAwAAAAAAAAAAAAEAAhEhMQMSE0FRYXGxQoHR/9oADAMBAAIRAxEAPwDd+C7zsTHIqWXwbLLv5QwRZIOAG2KiZxMikqQIwVJLsPisA6TVmm2k2lhalUeVM26Vs87thTJp6LQm1KKt8hatyn6ZzyudfuO6Fs14LDTIjWIYpigrXHCGVFcqHSkVcKW28lJVtt14I1biyHx1DttGnau6/mO+DKWJxDCb6J1O0ET0zVrPaiD14GH61eGhjYczJvwVPv7/AH7oTbHU9kEM/T6YTTC4zGjD4kDH0QBjKAAFSAAAVYgAAI9gAPQ1sWMHgj//2Q==",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/f773a48b16dd16ba.webp",
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/48c7289a-06bc-54e9-9a93-789c8ba04f56/-/scale_crop/1184x/"
+       ]
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 69
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 22
+     },
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 10
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ]
+      },
+      "count": 8
+     },
+     {
+      "key": "emote:6",
+      "image": {
+       "still": [
+        "/demo/1b4f8a8b9663a937.png",
+        "/demo/1b4f8a8b9663a937.png"
+       ]
+      },
+      "count": 4
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:14",
+      "image": {
+       "still": [
+        "/demo/233a04ad153ec84f.png",
+        "/demo/233a04ad153ec84f.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:201",
+      "image": {
+       "still": [
+        "/demo/0ac7f12dfd74e1d4.png",
+        "/demo/0ac7f12dfd74e1d4.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/01008095-5274-57b0-a4fa-35e56fa4355d/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/01008095-5274-57b0-a4fa-35e56fa4355d/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:39",
+      "image": {
+       "still": [
+        "/demo/62aa862bae0bbce3.png",
+        "/demo/62aa862bae0bbce3.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/3ba9b4d2-2fa1-5a26-be63-9d8ff6f8e6a8/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/3ba9b4d2-2fa1-5a26-be63-9d8ff6f8e6a8/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "112",
+    "bookmarks": "20",
+    "views": "9.1K"
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/daniel",
+     "name": "Даниил",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#c6c6c6",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAALCAAKAAoBAREA/8QAFQABAQAAAAAAAAAAAAAAAAAACQr/xAAmEAACAwABAwQBBQAAAAAAAAABAgMEBQcGCBIACRETFBUWFyEz/9oACAEBAAA/AEX7TveM5Q6xv555Hy10+t9LoiP8bHy7NL9ramjV1lxI9KnLVniwDWtTJNPWuUp0/UbgmzonktqIFRMe5h1oQDBxj1begIBhu0c3LelciP8AnaqM9lXarYT4mrs6qxidCwBJHqZjuuq1sXv+7gczGrwZObn7Fqvn5+ZDHQo0a/8AJXIkn0U6lVYq9aH7AH+qGNE8x5ePl/fqxHiIl+J+MHcl3fjzopndz5MzN03mFmZj8lmYkkkkkkkk/Pr/2Q==",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/28676d4bb6a298d2.webp",
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [
+      [
+       "/demo/631bf2b939d7a1dd.png",
+       "/demo/631bf2b939d7a1dd.png"
+      ]
+     ],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "15:05",
+      "title": "23.12.2026 в 15:05",
+      "date": "2026-12-23T12:05:28.000Z"
+     },
+     "timeHref": "/games/5491873-ken-levin-o-testirovanii-igry-judas-s-ispolzovaniem-ii"
+    },
+    "href": "/games/5491873-ken-levin-o-testirovanii-igry-judas-s-ispolzovaniem-ii",
+    "subscribed": true,
+    "title": "«Он понятия не имеет, что такое веселье»: Кен Левин об использовании ИИ для тестирования Judas и потенциальной бете",
+    "editorial": "игры",
+    "lowIndent": true,
+    "blocks": [
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Разработчик считает технологию полезной для некоторых задач, но генеративная часть ему неинтересна. "
+        ]
+       }
+      ]
+     },
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#111132",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASEAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgUGB//EACIQAAEEAgEEAwAAAAAAAAAAAAECAwURAARBEiIxMlKR0f/EABUBAQEAAAAAAAAAAAAAAAAAAAUG/8QAHhEAAgIBBQEAAAAAAAAAAAAAAQIAAyEEBRExMnH/2gAMAwEAAhEDEQA/AMZlpTVk4RjSffZDoZB63BVHnIJcF3qqV0fPzP5lZuN6MEXnoQ+iohmIGDA2lKEashRuxziULXXur7wrU+oi2APk/9k=",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/8ebf73959c520ed6.webp",
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/e864da10-e3e1-537a-a1b4-97b67ce92b0c/-/scale_crop/1184x/"
+       ]
+      }
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 124
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 67
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 13
+     },
+     {
+      "key": "emote:24",
+      "image": {
+       "still": [
+        "/demo/83f2a87a6c8b6808.png",
+        "/demo/83f2a87a6c8b6808.png"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:117",
+      "image": {
+       "still": [
+        "/demo/fa1a208669f3bcdd.png",
+        "/demo/fa1a208669f3bcdd.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/a3157ca6-8135-51b6-9f0f-fd2094cb7e2a/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/a3157ca6-8135-51b6-9f0f-fd2094cb7e2a/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:9",
+      "image": {
+       "still": [
+        "/demo/29f60f6d8026ddf7.png",
+        "/demo/29f60f6d8026ddf7.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:229",
+      "image": {
+       "still": [
+        "/demo/df2348d92c2bdd6b.png",
+        "/demo/df2348d92c2bdd6b.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/6ebbd70e-fa6a-5422-8922-229e748233ff/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/6ebbd70e-fa6a-5422-8922-229e748233ff/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:60",
+      "image": {
+       "still": [
+        "/demo/e4533bc872e8219a.png",
+        "/demo/e4533bc872e8219a.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/824a6b08-fc90-58ca-a146-4092cbb21aa1/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/824a6b08-fc90-58ca-a146-4092cbb21aa1/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:368",
+      "image": {
+       "still": [
+        "/demo/66139ef7abc998ea.png",
+        "/demo/66139ef7abc998ea.png"
+       ],
+       "moving": [
+        "https://leonardo.osnova.io/f36e191d-24dd-587c-a87a-88ec88b160a7/-/scale_crop/72x72/-/format/raw/",
+        "https://leonardo.osnova.io/f36e191d-24dd-587c-a87a-88ec88b160a7/-/scale_crop/72x72/-/format/raw/"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "257",
+    "bookmarks": "24",
+    "views": "35K",
+    "reposts": "1",
+    "repostWord": "репост",
+    "comment": {
+     "avatar": {
+      "ratio": 1.77778,
+      "width": 28,
+      "height": 28,
+      "color": "#e7e6e7",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQICAQEBAQMCAgICAwMEBAMDAwMEBAYFBAQFBAMDBQcFBQYGBgYGBAUHBwcGBwYGBgb/2wBDAQEBAQEBAQMCAgMGBAMEBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgb/wAARCAAKAAoDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGCv/EACIQAAIBAwIHAAAAAAAAAAAAAAECEQADIhIhBCMxUmGhsf/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAXEQEBAQEAAAAAAAAAAAAAAAABABEh/9oADAMBAAIRAxEAPwDaLqdrLMbbDGTrMD7U8zJqbk2GyOQGx9U5sgFeIkAwm0jyKAiQMV6dtFdnL//Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/59111504b7be598b.webp",
+       "/demo/59111504b7be598b.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/992dda23-0ea5-53a4-bd0a-b6e5a2031e2f/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/992dda23-0ea5-53a4-bd0a-b6e5a2031e2f/-/scale_crop/72x72/"
+      ]
+     },
+     "text": "Судя по Биошок Инфинит Кен Левин сам не знает что такое веселье"
+    }
+   },
+   {
+    "author": {
+     "kind": "post",
+     "size": 40,
+     "href": "/id3067939",
+     "name": "x m",
+     "avatar": {
+      "ratio": 1,
+      "width": 40,
+      "height": 40,
+      "color": "#32213c",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAICAgICAQICAgIDAgIDAwYEAwMDAwcFBQQGCAcJCAgHCAgJCg0LCQoMCggICw8LDA0ODg8OCQsQERAOEQ0ODg7/2wBDAQIDAwMDAwcEBAcOCQgJDg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg7/wAARCAAKAAoDAREAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAABgcICf/EACUQAAEDAwQABwAAAAAAAAAAAAECAwQGESEABRITBxQiMTJCUf/EABYBAQEBAAAAAAAAAAAAAAAAAAYHBP/EACQRAAIBAwMFAAMAAAAAAAAAAAECAwAhQQQFEQYSIjFhFVFx/9oADAMBAAIRAxEAPwDO2ro9XbD4kzNsYVJSzCTyZZgPd7TLIPu4EE5t8r5/dL9V1JqYdxeBGMaoeFHoEY/vIzmqBuvTG47eivCQVI58cD6MX90FIqVpTKFTKalecKQX+uGEo5/aw44F72Gt35EG7weWbZzigbaaMse5L0/qUAn0Jts2cBNmKS5yff8AW4bXtdRzjTnatNp5tuhkkQMwFiQCRx6uf1VFinmaK7E8/TUl7i88uoJy1urWtUhZUpSiSTyOTqOzyymdyWPs5+0bZm7jev/Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/4ffe98034f03c6a4.webp",
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/144x144/-/format/webp/"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/d3d27d44-0144-59ec-ad1d-35e7d5adb0fb/-/scale_crop/144x144/"
+      ]
+     },
+     "sticker": {
+      "ratio": 1,
+      "width": 20,
+      "height": 20,
+      "color": "#fff",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/e97a12d6d64680d1.webp",
+       "/demo/e97a12d6d64680d1.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+      ]
+     },
+     "badges": [],
+     "topic": {
+      "text": "Игры",
+      "href": "/games"
+     },
+     "time": {
+      "text": "16:45",
+      "title": "23.12.2026 в 16:45",
+      "date": "2026-12-23T13:45:27.000Z"
+     },
+     "timeHref": "/games/5491997-obzor-path-of-exile-2-odnoobraznyj-gejmplej"
+    },
+    "href": "/games/5491997-obzor-path-of-exile-2-odnoobraznyj-gejmplej",
+    "summary": true,
+    "subscribed": true,
+    "title": "Впервые влетел в дьяблоид спустя 9 лет и вышел спустя 2 часа - Path Of Exile 2",
+    "blocks": [
+     {
+      "type": "media",
+      "media": {
+       "ratio": 1.77778,
+       "width": 592,
+       "fluid": true,
+       "color": "#370804",
+       "radius": 10,
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAKAAoDASEAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgEI/8QAIxAAAgIBBAAHAAAAAAAAAAAAAQIDBBEABRIhBhRBUVJhkf/EABYBAQEBAAAAAAAAAAAAAAAAAAYEBf/EABwRAAICAwEBAAAAAAAAAAAAAAECAAMRIUEEkf/aAAwDAQACEQMRAD8AzOsPkvHFWlZhVoElHNSnZXPec+uNIbexbCtuZVtwcRIwHZ9z9aPX3WKVNfRHPlVM2C0DTYHwQfft2239Z2tTmUEYcyHl+6rzzF2Jmkzn5HV4RQFwOTOWxiz77P/Z",
+       "zoom": true,
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/9ae69e0e1bd3d3f6.webp",
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/1184x/-/format/webp/"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/592x/",
+        "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/1184x/"
+       ]
+      }
+     },
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         "Оглавление"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "body": [
+       {
+        "tag": "p",
+        "children": [
+         {
+          "tag": "a",
+          "href": "#VODA",
+          "children": [
+           "Предисловие"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "readMore": true,
+    "reactions": [
+     {
+      "key": "emote:23",
+      "image": {
+       "still": [
+        "/demo/aa74e6c7fba47565.png",
+        "/demo/aa74e6c7fba47565.png"
+       ]
+      },
+      "count": 36
+     },
+     {
+      "key": "emote:2",
+      "image": {
+       "still": [
+        "/demo/258a67d51ccae78e.png",
+        "/demo/258a67d51ccae78e.png"
+       ]
+      },
+      "count": 12
+     },
+     {
+      "key": "emote:4",
+      "image": {
+       "still": [
+        "/demo/ff8f5fd52d4cf2f3.png",
+        "/demo/ff8f5fd52d4cf2f3.png"
+       ]
+      },
+      "count": 9
+     },
+     {
+      "key": "emote:25",
+      "image": {
+       "still": [
+        "/demo/6f4b86457378ef74.png",
+        "/demo/6f4b86457378ef74.png"
+       ],
+       "moving": [
+        "/demo/288bc0e4b62b078e.webp",
+        "/demo/288bc0e4b62b078e.webp"
+       ]
+      },
+      "count": 2
+     },
+     {
+      "key": "emote:1",
+      "image": {
+       "still": [
+        "/demo/7571e4c18f64c363.png",
+        "/demo/7571e4c18f64c363.png"
+       ]
+      },
+      "count": 1
+     },
+     {
+      "key": "emote:22",
+      "image": {
+       "still": [
+        "/demo/7d3c76528df16c2e.png",
+        "/demo/7d3c76528df16c2e.png"
+       ]
+      },
+      "count": 1
+     }
+    ],
+    "comments": "98",
+    "bookmarks": "6",
+    "views": "11K",
+    "comment": {
+     "avatar": {
+      "ratio": 0.992248,
+      "width": 28,
+      "height": 28,
+      "color": "#dbb8ae",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQHCP/EACYQAAEEAgEDAwUAAAAAAAAAAAECAwQFBhEABwgSEyExFCIzQYH/xAAYAQACAwAAAAAAAAAAAAAAAAAFBgMHCP/EACURAAEEAgEBCQAAAAAAAAAAAAEAAgMRBAUxUQYSIUFikdHw8f/aAAwDAQACEQMRAD8ANh+J9Oskaz/FckyKgS+MivLJc1+vdFlEAkFf5w4NebboKPIa2n4VwWZHCYuA5r7SZnQSQRiuWfvKfxTqL1dosWp6SDb2smNX18eKy+oaLqG20pSs/d+wAf7wkQ8GiE1Y3Z/XZcDMh+XReAT4eZF9Fj3t+nzpncAqDLmvvxrG3e+sZccKkSdeZHqJPsvRAI3v3A5C8XRPKVtke7lTgdSro1a2jTaG27KUhCEhKUpeUAAPgAb5ZRxoSbLB7BZ1j3GxYwNbkPAHrd8r/9k=",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/6e51a5fa81d70357.webp",
+       "/demo/6e51a5fa81d70357.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/8c09ff29-f101-5351-8966-9cc0e5fdb0cf/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/8c09ff29-f101-5351-8966-9cc0e5fdb0cf/-/scale_crop/72x72/"
+      ]
+     },
+     "text": "На самом деле пост называется «Я зашёл в диаблойд и мне не понравилось, что это диаблойд»"
+    }
+   }
+  ],
+  "sidebar": [
+   {
+    "items": [
+     {
+      "label": "Популярное",
+      "href": "/popular",
+      "icon": "feed",
+      "ripple": true
+     },
+     {
+      "label": "Свежее",
+      "href": "/new",
+      "icon": "clock",
+      "dot": true,
+      "ripple": true
+     },
+     {
+      "label": "Моя лента",
+      "href": "/my",
+      "icon": "my_feed",
+      "ripple": true
+     },
+     {
+      "label": "Видео",
+      "href": "/clips",
+      "drawing": "clips",
+      "ripple": true
+     },
+     {
+      "label": "Сообщения",
+      "href": "/m",
+      "icon": "messenger",
+      "ripple": true
+     },
+     {
+      "label": "Рейтинг",
+      "href": "/discovery",
+      "icon": "discovery",
+      "ripple": true
+     }
+    ]
+   },
+   {
+    "title": "Сервисы",
+    "items": [
+     {
+      "label": "Курс ИИ",
+      "external": true,
+      "href": "https://edu.vc.ru/chatgpt",
+      "icon": "chatgpt",
+      "ripple": true
+     },
+     {
+      "label": "Обучение",
+      "external": true,
+      "href": "https://edu.vc.ru",
+      "icon": "courses",
+      "ripple": true
+     },
+     {
+      "label": "Маркет",
+      "note": "Игровые валюты",
+      "noteShines": true,
+      "href": "/store",
+      "icon": "marketplace",
+      "ripple": true
+     }
+    ]
+   },
+   {
+    "title": "Игры",
+    "items": [
+     {
+      "label": "Викторина",
+      "href": "/quiz",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/e3f9bc044d3ecb4f.webp",
+        "/demo/e3f9bc044d3ecb4f.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/78a94f3c-7851-55e4-b52b-cec0a0007dd1/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/78a94f3c-7851-55e4-b52b-cec0a0007dd1/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Терминал",
+      "href": "/terminal",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/7df52c2769365ab3.webp",
+        "/demo/7df52c2769365ab3.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/a2e9601b-1bf5-5b2b-af73-4f033f7e6639/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/a2e9601b-1bf5-5b2b-af73-4f033f7e6639/-/scale_crop/72x72/"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Темы",
+    "items": [
+     {
+      "label": "Гайды",
+      "href": "/howto",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#faeba3",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/91cd8342bb48f4b8.webp",
+        "/demo/91cd8342bb48f4b8.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/47a6c16b-ed6a-1847-a573-f27ab8c3dc07/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/47a6c16b-ed6a-1847-a573-f27ab8c3dc07/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Игры",
+      "href": "/games",
+      "active": true,
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/e97a12d6d64680d1.webp",
+        "/demo/e97a12d6d64680d1.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Офтоп",
+      "href": "/flood",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/616fe3a01ee0a4ba.webp",
+        "/demo/616fe3a01ee0a4ba.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/097c16c9-4459-5f8d-9da6-ce8e76831f3e/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/097c16c9-4459-5f8d-9da6-ce8e76831f3e/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Инди",
+      "href": "/indie",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fff",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/76d82ab74f4cfd9d.webp",
+        "/demo/76d82ab74f4cfd9d.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/044c3d8c-3200-4bdc-c4e3-40e99fec6777/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/044c3d8c-3200-4bdc-c4e3-40e99fec6777/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Кино и сериалы",
+      "href": "/cinema",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#fbe4cc",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/ebe244ec26975eae.webp",
+        "/demo/ebe244ec26975eae.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/5d198df0-3ba4-6837-b9c3-ac8c04fb9181/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/5d198df0-3ba4-6837-b9c3-ac8c04fb9181/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Ночной музпостинг",
+      "href": "/muzposting",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#bc362a",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgMI/8QAJRAAAgEDAwIHAAAAAAAAAAAAAQIDAAURBBIhBlEHExQxQUJh/8QAGAEAAgMAAAAAAAAAAAAAAAAABQYCAwf/xAAjEQABAgUEAwEAAAAAAAAAAAABAAIDBAURITFBkfATIlFh/9oADAMBAAIRAxEAPwDKJv8A4j6W8zzPBDJGzyj0sinKqAdrDC+3AHDfI/aUBLST4QA/MrdjU67Bm3PIBF3ep+ZsdNMbFLtLdOrn0sLyaKJmaNSx24ycdi3FDHwJUOIDu8JogztVdDaXMF7Duqt1AAt+tG0Ab5XVsfYeW3B7ioSxPhf3dX1IATsC25IPBSQAAACh6YBgL//Z",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/2691738c4d23d6a0.webp",
+        "/demo/2691738c4d23d6a0.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/fc1c9f9c-ab62-5bb1-b0bb-5674eb3502b2/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/fc1c9f9c-ab62-5bb1-b0bb-5674eb3502b2/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Творчество",
+      "href": "/craft",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#d8d2ab",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/3c80a0f331be1025.webp",
+        "/demo/3c80a0f331be1025.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/34be5067-2cdf-2eb3-d9af-415abb861967/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/34be5067-2cdf-2eb3-d9af-415abb861967/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Софт",
+      "href": "/software",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#3ca3c3",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAACAAH/8QAIRAAAgIBBAIDAAAAAAAAAAAAAQMCBAcABQYREiEUMUH/xAAYAQADAQEAAAAAAAAAAAAAAAAFBgcAAf/EACURAAIBBAEDBAMAAAAAAAAAAAECBAADBREhEjFBUWGBsSJCcf/aAAwDAQACEQMRAD8A3TGWH8Ztw9LdLm40K1hCm/EqV2wUK60wIinw7H5DsAAACQ+9PkmZfjylj2E0g0O3Hx9VIYWLiTYDzJd3dw9R788eDzsnz80a7+JMV3r1i7cx/wAcsWLDZta1m2plNk5EmUpEx7JJJJOiTY+I5LNbXZ9hQJMzkbahEvMAOB+R7VYku3L+LOKXb1t1iw/ZabGuawzmyZTEmUpH2ST7JOu49meJbZjs9I+q2ZtpbyN5EGgGbgf2gnkjJGRKeROU1KnPeRIQjery1KXuj4wXCL5gRiBLoAAAADSFMmSVk3ALja6j5PrVfxuNhPCss1lSSq/qPQe1f//Z",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/af40f436d779369b.webp",
+        "/demo/af40f436d779369b.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/807bd763-72b9-5158-90d5-ca0fe4b3eeaf/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/807bd763-72b9-5158-90d5-ca0fe4b3eeaf/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "НейроИскусство",
+      "href": "/neuralart",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#d5d3cd",
+       "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABwQG/8QAIhAAAgIBBAEFAAAAAAAAAAAAAQMCEQQABSFRBhIxMkFC/8QAFQEBAQAAAAAAAAAAAAAAAAAABAX/xAAbEQADAAIDAAAAAAAAAAAAAAABAgMAEQQhMf/aAAwDAQACEQMRAD8AY9zazfWvyGRS1SxWOqVgqmBdk/k+3NXq3H8oy1IWuYUZxiIkmVkkDv70dOZOOG4icgWTHro/Lmue9aealmciYRJvrSJJtmB8BydybFJzZOiw2c//2Q==",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/d406d9b65867108b.webp",
+        "/demo/d406d9b65867108b.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/88c3546d-db16-5d45-a8ee-5949e45d4028/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/88c3546d-db16-5d45-a8ee-5949e45d4028/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Видео",
+      "href": "/avi",
+      "avatar": {
+       "ratio": 1,
+       "width": 28,
+       "height": 28,
+       "color": "#dcebfb",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/d3af84a97549b96a.webp",
+        "/demo/d3af84a97549b96a.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/fac10315-1c6f-4dd0-1f7c-8fdd394acdad/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/fac10315-1c6f-4dd0-1f7c-8fdd394acdad/-/scale_crop/72x72/"
+       ]
+      }
+     },
+     {
+      "label": "Показать все",
+      "icon": "chevron_down"
+     }
+    ]
+   },
+   {
+    "title": "DTF",
+    "items": [
+     {
+      "label": "Granger",
+      "note": "1990 - 2025",
+      "href": "/team/4124171-skonchalsya-avtor-dtf-sergei-granger-mihailenko",
+      "avatar": {
+       "ratio": 1,
+       "width": 26,
+       "height": 26,
+       "color": "#dddddd",
+       "rounded": true,
+       "bordered": true,
+       "webp": [
+        "/demo/a4441d05c917bafe.webp",
+        "/demo/a4441d05c917bafe.webp"
+       ],
+       "src": [
+        "https://leonardo.osnova.io/5f48fe81-d171-552f-8973-21660049f0f8/-/scale_crop/72x72/",
+        "https://leonardo.osnova.io/5f48fe81-d171-552f-8973-21660049f0f8/-/scale_crop/72x72/"
+       ]
+      },
+      "grey": true
+     },
+     {
+      "label": "О проекте",
+      "href": "/about",
+      "icon": "info"
+     },
+     {
+      "label": "Правила",
+      "href": "/rules",
+      "icon": "rules"
+     },
+     {
+      "label": "Реклама",
+      "href": "/ads",
+      "icon": "star"
+     },
+     {
+      "label": "Оформление",
+      "href": "/settings/appearance",
+      "icon": "palette"
+     }
+    ]
+   }
+  ],
+  "subsite": {
+   "cover": {
+    "ratio": 3.2,
+    "color": "#343853",
+    "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQIAcQBxAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABgf/xAAhEAACAQMEAwEAAAAAAAAAAAABAgMEBREAEiExBgdRkf/EABcBAAMBAAAAAAAAAAAAAAAAAAIFBgf/xAAoEQACAAQEBAcAAAAAAAAAAAABAgAEBREDEyFBBjFRkRIUImFxsdH/2gAMAwEAAhEDEQA/AFlJNYvC/Fko7XtjeJFSOtnljD9gKu2NVD56yfventQn5OeVsNELeHrddPm36YGkUCcoz+YOKVUbCzE9Pb7iRVPsO8y1MssnuS5Uzu7M0MdBFsjJPKrls4HQzzxqOekuWJTDW22p5dop145llAVy99/SvPvAu4VdW1HIzVUpO5TkuewwIP7rRZwDJMLwTe8GIwHjV3AZmUEk8knS9QLCJfFY5ja7mP/Z",
+    "cropped": true,
+    "webp": [
+     "/demo/46a1945d2e487008.webp",
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/1300x/-/format/webp/"
+    ],
+    "src": [
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/700x/",
+     "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/1300x/"
+    ]
+   },
+   "coverY": "0%",
+   "avatar": {
+    "ratio": 1,
+    "width": 90,
+    "height": 90,
+    "color": "#fff",
+    "zoom": true,
+    "rounded": true,
+    "bordered": true,
+    "webp": [
+     "/demo/70afee9b63b50c3a.webp",
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/200x200/-/format/webp/"
+    ],
+    "src": [
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/144x144/",
+     "https://leonardo.osnova.io/e5348320-b11a-9419-fb85-f7b63e2de194/-/scale_crop/200x200/"
+    ]
+   },
+   "name": "Игры",
+   "nickname": "@games",
+   "badges": [],
+   "description": [
+    {
+     "tag": "p",
+     "children": [
+      "Сообщество, где мы публикуем новости и статьи о видеоиграх."
+     ]
+    }
+   ],
+   "followers": [
+    {
+     "count": "506 310",
+     "word": "подписчиков"
+    }
+   ],
+   "controls": [
+    "Подписаться",
+    "dots"
+   ]
+  },
+  "popular": [
+   {
+    "author": {
+     "kind": "compact",
+     "size": 36,
+     "href": "/akulya",
+     "name": "Не любовница Габедана",
+     "avatar": {
+      "ratio": 1,
+      "width": 36,
+      "height": 36,
+      "color": "#4f4f5c",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABgj/xAAlEAACAgECBQUBAAAAAAAAAAABAgMFBAARBwgSIYEGFSIxQWL/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQIDBf/EABgRAQEBAQEAAAAAAAAAAAAAAAARAQMx/9oADAMBAAIRAxEAPwBlzS8fvX2abCtp872mnqLh63FnwMwpNYBYIpJWY7gqEkJTt2JX92109yJptR84LLSV62uPFLmjFiGS5mUFpegdZ8tvqsgqf+ZZmHE22wwxEAdHEW/wDFQSdvrckk+TpdPST4Jpj3Mrkn+jrMP/2Q==",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/537fc9fbb89fee88.webp",
+       "/demo/537fc9fbb89fee88.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/875b00dd-dcab-569b-8ea6-27b2ac4adf48/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/875b00dd-dcab-569b-8ea6-27b2ac4adf48/-/scale_crop/72x72/"
+      ]
+     },
+     "inPost": "в посте",
+     "post": {
+      "text": "ребят кто еще не понял или не в курсе, то читайте ниже смотрите",
+      "href": "/5491249-rebyat-kto-eshe-ne-ponyal-ili-ne-v-kurse-to-chitaite-nizhe-smotrite"
+     }
+    },
+    "text": [
+     {
+      "tag": "p",
+      "children": [
+       "Это говорит о том что ушла легенда"
+      ]
+     }
+    ],
+    "reactions": [
+     {
+      "still": [
+       "/demo/7571e4c18f64c363.png",
+       "/demo/7571e4c18f64c363.png"
+      ]
+     },
+     {
+      "still": [
+       "/demo/ff8f5fd52d4cf2f3.png",
+       "/demo/ff8f5fd52d4cf2f3.png"
+      ]
+     },
+     {
+      "still": [
+       "/demo/1b4f8a8b9663a937.png",
+       "/demo/1b4f8a8b9663a937.png"
+      ]
+     }
+    ],
+    "count": "15 реакций"
+   },
+   {
+    "author": {
+     "kind": "compact",
+     "size": 36,
+     "href": "/id223684",
+     "name": "Zizzy Balloobba",
+     "avatar": {
+      "ratio": 1,
+      "width": 36,
+      "height": 36,
+      "color": "#343e16",
+      "preview": "data:image/png;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABgf/xAAkEAACAgEDAwUBAAAAAAAAAAABAgMEEQAGEwUSIQcUFzFBYv/EABUBAQEAAAAAAAAAAAAAAAAAAAMH/8QAHxEAAQMEAwEAAAAAAAAAAAAAAQIDEQAFITEScaGx/9oADAMBAAIRAxEAPwCE7Y3Juqpvqdl6tZXcFaeWCener8iowDKY3XIZSWCjvbwMfeqtZ3k0liV5uWOZnJdAqsFbJyM+c+f3OjHrHWi+Rdj3uJPe3aFKS1Z7RyTsTgs7fbEjxk50W6nGo6jbAUAcr/n9HU+XZmHnjzjAGhBzOyNx1SJuLyFGPc/Zr//Z",
+      "rounded": true,
+      "bordered": true,
+      "webp": [
+       "/demo/d2f280ce88bea8fc.webp",
+       "/demo/d2f280ce88bea8fc.webp"
+      ],
+      "src": [
+       "https://leonardo.osnova.io/39d49b32-d963-59b6-a445-652d57aa4e06/-/scale_crop/72x72/",
+       "https://leonardo.osnova.io/39d49b32-d963-59b6-a445-652d57aa4e06/-/scale_crop/72x72/"
+      ]
+     },
+     "inPost": "в посте",
+     "post": {
+      "text": "Чёт я соскучился по этой ламповой программе",
+      "href": "/5491053-chet-ya-soskuchilsya-po-etoi-lampovoi-programme"
+     }
+    },
+    "text": [
+     {
+      "tag": "p",
+      "children": [
+       "Как же нам, селюкам, не хватает чтобы приехал дорогой, любимый американец, обратил на нас внимание! Эхх, где же эта благодать теперь? Чтобы сесть, включить любимый телевизор, любимый первый канал и посмотреть на шутки-прибаутки с Крисом Хемсвортом..."
+      ]
+     }
+    ],
+    "reactions": [
+     {
+      "still": [
+       "/demo/7571e4c18f64c363.png",
+       "/demo/7571e4c18f64c363.png"
+      ]
+     },
+     {
+      "still": [
+       "/demo/aa74e6c7fba47565.png",
+       "/demo/aa74e6c7fba47565.png"
+      ]
+     },
+     {
+      "still": [
+       "/demo/ff8f5fd52d4cf2f3.png",
+       "/demo/ff8f5fd52d4cf2f3.png"
+      ]
+     }
+    ],
+    "count": "95 реакций"
+   }
+  ]
+ }
+}

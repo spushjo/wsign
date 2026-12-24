@@ -1,0 +1,65 @@
+{
+ "newsTitleHover": {
+  "hovered": true,
+  "opacity": "0.72",
+  "color": "rgb(0, 0, 0)",
+  "transition-property": "all",
+  "transition-duration": "0s"
+ },
+ "newsRetake": 3,
+ "textOnlyWithSubsite": {
+  "found": true,
+  "last": false
+ },
+ "reactionPress": {
+  "overlay": [
+   67,
+   30
+  ],
+  "ripple": [
+   134,
+   134,
+   34,
+   15
+  ],
+  "html": "<span class=\"ripple-effect\" style=\"left: 33.5px; top: 15px; width: 134px; height: 134px;\"></span>"
+ },
+ "skeleton": {
+  "error": "page.waitForSelector: Timeout 6000ms exceeded."
+ },
+ "repost": 2,
+ "expanded": {
+  "error": "locator.click: Timeout 6000ms exceeded."
+ },
+ "modalScrollbar": {
+  "rest": {
+   "opacity": "0",
+   "visibility": "hidden"
+  },
+  "over": {
+   "opacity": "1",
+   "visibility": "visible"
+  },
+  "afterLeaving": {
+   "opacity": "0",
+   "visibility": "hidden"
+  }
+ },
+ "tabPress": [
+  [
+   0,
+   "none",
+   "none"
+  ],
+  [
+   14,
+   "tabbar-bounce",
+   "tabbar-icon-bounce"
+  ],
+  [
+   314,
+   "none",
+   "none"
+  ]
+ ]
+}

@@ -1,0 +1,72 @@
+/* CMP-02 */
+.dtf-icon-button {
+  padding: 4px;
+  border-radius: 100%;
+  color: var(--theme-color-text-secondary);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.dtf-icon-button svg {
+  pointer-events: none;
+}
+.dtf-icon-button_fixed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.dtf-icon-button_filled {
+  background-color: var(--theme-color-button-minimal);
+  color: var(--theme-color-text-primary);
+}
+.dtf-icon-button_glass {
+  background-color: var(--theme-color-button-glass);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .15);
+  backdrop-filter: blur(24px);
+  color: var(--theme-color-on-fill);
+}
+.dtf-icon-button_active {
+  color: var(--theme-color-accent);
+}
+.dtf-icon-button_negative {
+  color: var(--theme-color-negative);
+}
+@media (hover: hover) {
+  .dtf-icon-button:hover {
+    background-color: var(--theme-color-button-minimal);
+  }
+  .dtf-icon-button_filled:hover {
+    background-color: var(--theme-color-button-minimal-hover);
+  }
+  .dtf-icon-button_glass:hover {
+    background-color: var(--theme-color-button-glass-hover);
+  }
+  .dtf-icon-button_negative:hover {
+    background-color: var(--theme-color-negative-subtle);
+  }
+}
+.dtf-icon-button_filled:active {
+  background-color: var(--theme-color-button-minimal-pressed);
+}
+/* The site points at a token that doesn't exist here, so the background disappears: OBSERVATIONS.md. */
+.dtf-icon-button_glass:active {
+  background-color: transparent;
+}
+.dtf-icon-button_attention {
+  position: relative;
+}
+.dtf-icon-button_attention::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--theme-color-accent);
+}
+.dtf-icon-button:disabled {
+  opacity: .5;
+  pointer-events: none;
+}

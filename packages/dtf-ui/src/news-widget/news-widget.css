@@ -1,0 +1,45 @@
+/* CMP-18 */
+.dtf-news {
+  max-width: 100%;
+  padding: 20px var(--layout-content-offset-x);
+  background-color: var(--theme-color-background-content);
+}
+.dtf-news__item {
+  margin-bottom: 12px;
+  font-size: 17px;
+  line-height: 26px;
+}
+.dtf-news__title {
+  margin-right: 8px;
+}
+.dtf-news__comments {
+  display: inline-flex;
+  color: var(--theme-color-text-secondary);
+  vertical-align: bottom;
+  transform: translate(-3px, -1px);
+}
+.dtf-news__more {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+  color: var(--theme-color-text-primary);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 26px;
+  cursor: pointer;
+}
+.dtf-news__more svg {
+  margin-left: 4px;
+  transform: translateY(1px);
+}
+@media (max-width: 924px) {
+  .dtf-news_under-tabs {
+    --island-radius-top: 0px;
+  }
+}
+@media (hover: hover) {
+  .dtf-news__title:hover,
+  .dtf-news__more:hover {
+    opacity: .72;
+  }
+}

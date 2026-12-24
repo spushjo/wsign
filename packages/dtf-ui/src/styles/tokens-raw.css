@@ -1,0 +1,52 @@
+/* Generated from baseline/ by scripts/generate.mjs. Do not edit. Raw values. */
+:root {
+  --color-black: #000;
+  --color-white: #fff;
+}
+:root {
+  --gray-100: #FFFFFF;
+  --gray-99: #FAFAFA;
+  --gray-97: #F5F5F5;
+  --gray-96: #F2F2F2;
+  --gray-95: #EDEDED;
+  --gray-92: #E5E5E5;
+  --gray-90: #DFDFDF;
+  --gray-89: #DBDBDB;
+  --gray-84: #C9CCCF;
+  --gray-82: #C3C3C3;
+  --gray-78: #B8B8B8;
+  --gray-73: #A6A6A6;
+  --gray-69: #969C9D;
+  --gray-65: #8F8F8F;
+  --gray-60: #808080;
+  --gray-48: #5D5D5D;
+  --gray-46: #595959;
+  --gray-40: #474747;
+  --gray-38: #424243;
+  --gray-36: #3E3E3E;
+  --gray-34: #39393A;
+  --gray-33: #363636;
+  --gray-32: #333333;
+  --gray-31: #313131;
+  --gray-30: #2E2E2E;
+  --gray-29: #2C2C2D;
+  --gray-28: #282828;
+  --gray-27: #262626;
+  --gray-26: #232324;
+  --gray-25: #212121;
+  --gray-24: #1F1F1F;
+  --gray-23: #1C1C1C;
+  --gray-21: #191919;
+  --gray-20: #161617;
+  --gray-18: #121212;
+  --gray-0: #000000;
+}
+:root {
+  --color-active: #4684D9;
+  --color-icon-hover: #000;
+  --color-bg-input: #F5F5F5;
+  --color-text-second: rgba(0,0,0,.65);
+  --color-line-gray: rgba(0, 0, 0, .1);
+  --color-bg-hover: rgba(0,0,0, .05);
+  --color-bg-active: #E3EEFD;
+}

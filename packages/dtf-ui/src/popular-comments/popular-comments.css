@@ -1,0 +1,50 @@
+.dtf-popular {
+  width: 300px;
+  padding: 16px;
+  background-color: var(--theme-color-background-content);
+}
+.dtf-popular__title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.dtf-popular__item {
+  padding-top: 14px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.dtf-popular__item > .dtf-author {
+  margin-bottom: 8px;
+}
+.dtf-popular__text {
+  display: -webkit-box;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  padding-right: calc(var(--layout-content-offset-x) + var(--layout-content-right-indent));
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.dtf-popular__reactions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  height: 26px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border-radius: 100px;
+  color: var(--theme-color-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+.dtf-popular__reactions > span {
+  margin-left: 2px;
+}
+.dtf-popular__item:last-child .dtf-popular__reactions {
+  margin-bottom: 0;
+}

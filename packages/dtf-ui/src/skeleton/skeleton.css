@@ -1,0 +1,41 @@
+/* CMP-13 */
+.dtf-skeleton-bar {
+  max-width: 100%;
+  height: 10px;
+  border-radius: var(--skeleton-radius, 100px);
+  background-color: var(--theme-color-border);
+}
+.dtf-skeleton-bar:not(:last-child) {
+  margin-bottom: 12px;
+}
+.dtf-skeleton-circle {
+  border-radius: 50%;
+  background-color: var(--theme-color-border);
+}
+.dtf-skeleton-content {
+  padding: 18px var(--layout-content-offset-x);
+  background-color: var(--theme-color-background-content);
+}
+.dtf-skeleton-content__pulse {
+  will-change: opacity;
+  animation: dtf-skeleton 1s linear infinite alternate;
+}
+.dtf-skeleton-content__header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 22px;
+}
+.dtf-skeleton-content__author {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-left: 10px;
+}
+.dtf-skeleton-content__block {
+  padding-right: calc(var(--layout-content-offset-x) + var(--layout-content-right-indent));
+}
+.dtf-skeleton-content__block:not(:last-child) {
+  margin-bottom: 20px;
+}

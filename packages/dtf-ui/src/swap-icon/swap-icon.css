@@ -1,0 +1,28 @@
+.dtf-swap-icon {
+  position: relative;
+  display: inline-grid;
+}
+.dtf-swap-icon__layer {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+  transition-duration: .25s;
+  transition-property: opacity, filter, transform;
+  transition-timing-function: ease-in-out;
+  will-change: opacity, filter, transform;
+}
+.dtf-swap-icon__layer_out {
+  opacity: 0;
+  filter: blur(2px);
+  transform: scale(.25);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtf-swap-icon__layer {
+    transition: none;
+  }
+}

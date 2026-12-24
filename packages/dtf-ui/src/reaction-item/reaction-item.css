@@ -1,0 +1,112 @@
+/* CMP-15 */
+.dtf-reaction {
+  --height: 30px;
+  --reaction-background: var(--reaction-light, var(--theme-color-button-minimal));
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 36px;
+  height: var(--height);
+  padding: 0 8px;
+  border-radius: var(--height);
+  background-color: var(--reaction-background, var(--theme-color-button-minimal));
+  color: var(--theme-color-text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  cursor: pointer;
+  user-select: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-mode="light"]) .dtf-reaction {
+    --reaction-background: var(--reaction-dark);
+  }
+}
+:root[data-color-mode="dark"] .dtf-reaction {
+  --reaction-background: var(--reaction-dark);
+}
+.dtf-reaction_active {
+  background-color: var(--theme-color-accent);
+  color: var(--theme-color-on-fill);
+}
+@media (hover: hover) {
+  .dtf-reaction:hover {
+    --reaction-background-hover: color-mix(in srgb, var(--reaction-background) 30%, var(--theme-color-button-minimal-hover));
+    background-color: var(--reaction-background-hover, var(--theme-color-button-minimal-hover));
+  }
+  .dtf-reaction_active:hover {
+    background-color: var(--theme-color-accent-strongest);
+  }
+}
+.dtf-reaction_icon-only {
+  width: var(--height);
+  min-width: 0;
+  padding: 0;
+}
+.dtf-reaction__icon {
+  display: flex;
+  transition: transform .2s;
+  will-change: transform;
+}
+.dtf-reaction_expanded .dtf-reaction__icon {
+  transform: rotate(45deg);
+}
+.dtf-reaction__image {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.dtf-reaction__image img {
+  width: 100%;
+  height: 100%;
+}
+.dtf-reaction__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--height);
+}
+.dtf-reactions {
+  display: flex;
+  gap: 8px;
+}
+.dtf-reactions__line {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow: clip visible;
+}
+.dtf-reactions__end {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+.dtf-reactions_expanded {
+  flex-wrap: wrap;
+}
+.dtf-reactions_expanded .dtf-reactions__line,
+.dtf-reactions_expanded .dtf-reactions__end {
+  display: contents;
+}
+.dtf-counter {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+.dtf-counter__digit {
+  display: inline-grid;
+}
+.dtf-counter__room {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.dtf-counter__value {
+  grid-area: 1 / 1;
+  will-change: transform, opacity;
+}

@@ -1,0 +1,172 @@
+/* CMP-04, CMP-05 and the frame of CMP-06 */
+.dtf-field {
+  --height: 42px;
+  --left: 17px;
+  --left-with-icon: 11px;
+  --right: 11px;
+  --icon-gap: 6px;
+  position: relative;
+  outline: none;
+}
+.dtf-field_tiny {
+  --height: 26px;
+  --left: 11px;
+  --left-with-icon: 7px;
+  --right: 7px;
+  --icon-gap: 4px;
+}
+.dtf-field_small {
+  --height: 34px;
+  --icon-gap: 4px;
+}
+.dtf-field_large {
+  --height: 48px;
+  --left: 21px;
+  --left-with-icon: 15px;
+  --right: 15px;
+}
+.dtf-field_search {
+  --field-background: var(--theme-color-search-field-background);
+  --field-background-hover: var(--theme-color-search-field-background);
+  /* In light mode the token is `none`, which makes the border declaration invalid: no border at all. */
+  --field-border: var(--theme-color-search-field-border);
+  --field-border-hover: var(--theme-color-search-field-border);
+  --field-border-focus: var(--theme-color-search-field-border);
+  --field-shadow: var(--theme-shadow-search-field);
+}
+.dtf-field_with-icon {
+  --left: var(--left-with-icon);
+}
+.dtf-field__frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0 var(--right) 0 var(--left);
+  border: 1px solid var(--field-border, var(--theme-color-field-border));
+  border-radius: calc(var(--height) / 2);
+  background-color: var(--field-background, var(--theme-color-field-background));
+  font-size: 17px;
+  line-height: 26px;
+  transition: background-color .1s linear, border-color .1s linear, box-shadow .1s linear;
+}
+.dtf-field_tiny > .dtf-field__frame {
+  font-size: 13px;
+  line-height: 18px;
+}
+.dtf-field_small > .dtf-field__frame {
+  font-size: 15px;
+  line-height: 22px;
+}
+@media (hover: hover) {
+  .dtf-field__frame:hover {
+    border-color: var(--field-border-hover, var(--theme-color-field-border-hover));
+    background-color: var(--field-background-hover, var(--theme-color-field-background-hover));
+    box-shadow: var(--field-shadow, var(--theme-shadow-field));
+  }
+}
+.dtf-field_focused > .dtf-field__frame {
+  border-color: var(--field-border-focus, var(--theme-color-field-border-focus));
+  background-color: var(--field-background-hover, var(--theme-color-field-background-hover));
+  box-shadow: var(--field-shadow, var(--theme-shadow-field));
+}
+.dtf-field_invalid > .dtf-field__frame {
+  border-color: var(--theme-color-negative);
+  background-color: var(--field-background-hover, var(--theme-color-field-background-hover));
+}
+.dtf-field_disabled > .dtf-field__frame {
+  border-color: var(--field-border, var(--theme-color-field-border));
+  background-color: var(--theme-color-field-background-disabled);
+  box-shadow: none;
+  color: var(--theme-color-field-icon-disabled);
+  cursor: default;
+}
+.dtf-field__body {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: var(--height);
+}
+.dtf-field_auto-height .dtf-field__body {
+  height: auto;
+  min-height: var(--height);
+}
+.dtf-field__icon {
+  flex-shrink: 0;
+  color: var(--theme-color-text-tertiary);
+}
+.dtf-field_disabled .dtf-field__icon {
+  color: inherit;
+}
+.dtf-field__icon_left {
+  margin-right: var(--icon-gap);
+}
+.dtf-field__icon_clickable {
+  cursor: pointer;
+  user-select: none;
+}
+@media (hover: hover) {
+  .dtf-field__icon_clickable:hover {
+    color: var(--theme-color-text-primary);
+  }
+}
+.dtf-field__input::placeholder {
+  color: var(--theme-color-text-tertiary);
+}
+.dtf-field__message {
+  max-height: 4.14em;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--theme-color-text-secondary);
+  font-size: 13px;
+  line-height: 1.38em;
+}
+.dtf-field__message:empty {
+  display: none;
+}
+.dtf-field__message_reserved {
+  min-height: 1.38em;
+}
+.dtf-field__message_error {
+  color: var(--theme-color-negative);
+}
+.dtf-field__message_success {
+  color: var(--theme-color-positive);
+}
+/* A link inside the message */
+.dtf-field__link {
+  color: var(--theme-color-accent);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .dtf-field__link:hover {
+    color: var(--theme-color-accent-strong);
+  }
+}
+
+.dtf-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-size: 17px;
+  line-height: 26px;
+  resize: none;
+}
+.dtf-textarea::placeholder {
+  color: var(--theme-color-text-secondary);
+}
+.dtf-textarea[disabled]::placeholder {
+  color: var(--theme-color-field-icon-disabled);
+}
+.dtf-textarea__counter {
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding-bottom: 8px;
+  color: var(--theme-color-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}

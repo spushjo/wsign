@@ -1,0 +1,59 @@
+.dtf-footer-button {
+  --size: 28px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--theme-color-text-primary);
+  font-size: 15px;
+  line-height: 22px;
+  cursor: pointer;
+}
+.dtf-footer-button_small {
+  --size: 22px;
+  z-index: auto;
+  font-size: 13px;
+  line-height: 18px;
+}
+.dtf-footer-button_active {
+  color: var(--theme-color-accent);
+}
+.dtf-footer-button__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 100%;
+}
+.dtf-footer-button__icon svg:nth-child(2) {
+  position: absolute;
+  animation-name: dtf-splash;
+  animation-duration: .4s;
+}
+@keyframes dtf-splash {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.dtf-footer-button__label {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .dtf-footer-button:hover {
+    color: var(--theme-color-accent);
+  }
+  .dtf-footer-button:hover .dtf-footer-button__icon {
+    background-color: var(--theme-color-accent-tint);
+  }
+}

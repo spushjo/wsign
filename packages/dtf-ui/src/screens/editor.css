@@ -1,0 +1,139 @@
+.dtf-editor-layer {
+  position: fixed;
+  z-index: var(--layout-z-modal-overlay);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .5);
+  backdrop-filter: var(--underlay-backdrop-filter, blur(15px));
+  animation: dtf-underlay-enter .2s ease;
+  will-change: opacity;
+}
+.dtf-editor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--theme-color-background-content);
+  box-shadow: rgba(0, 0, 0, .1) 0 2px 4px, rgba(0, 0, 0, .12) 0 12px 28px;
+  animation: dtf-modal-slide .15s ease;
+  will-change: transform;
+}
+.dtf-editor__controls {
+  position: absolute;
+  z-index: 7;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  grid-auto-flow: column;
+  gap: 12px;
+}
+.dtf-editor__topic {
+  max-width: 100%;
+  user-select: none;
+}
+.dtf-editor__topic-name {
+  display: inline-flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: var(--theme-color-text-primary);
+  cursor: pointer;
+}
+.dtf-editor__topic-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtf-editor__body {
+  flex: 1 1 0;
+}
+.dtf-editor__text {
+  width: var(--layout-max-content-width);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 6px var(--layout-content-offset-x);
+}
+.dtf-editor__title {
+  outline: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+.dtf-editor__title:empty::before {
+  color: var(--theme-color-text-secondary);
+  content: attr(data-placeholder);
+}
+.dtf-editor__bar {
+  display: flex;
+  order: -1;
+  align-items: center;
+  width: var(--layout-max-content-width);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 4px var(--layout-content-offset-x) 12px 0;
+}
+.dtf-editor__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 48px;
+  margin-left: 4px;
+  cursor: pointer;
+}
+.dtf-editor__publish {
+  /* The second column is for the state of the draft, which is empty until it is saved. */
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+@media (min-width: 640px) {
+  .dtf-editor {
+    animation-name: dtf-modal-enter;
+  }
+  .dtf-editor__back {
+    margin-left: 10px;
+  }
+}
+@media (min-width: 925px) {
+  .dtf-editor-layer {
+    padding: 20px;
+  }
+  .dtf-editor {
+    width: 800px;
+    max-width: 100%;
+    height: 700px;
+    max-height: 100%;
+    border-radius: var(--layout-border-radius-smooth);
+    corner-shape: superellipse(1.3);
+  }
+  .dtf-editor__topic {
+    width: var(--layout-max-content-width);
+    margin: 0 auto;
+    padding: 32px var(--layout-content-offset-x) 8px;
+  }
+  .dtf-editor__bar {
+    order: 0;
+    padding: 16px var(--layout-content-offset-x) 28px;
+  }
+  .dtf-editor__publish {
+    grid-template-columns: auto auto auto;
+    gap: 12px;
+    margin-left: 0;
+  }
+}
+@media (hover: hover) {
+  .dtf-editor__topic-name:hover {
+    opacity: .72;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtf-editor-layer,
+  .dtf-editor {
+    animation: none;
+  }
+}

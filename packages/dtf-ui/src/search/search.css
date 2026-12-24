@@ -1,0 +1,73 @@
+/* CMP-23 */
+.dtf-search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: inherit;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .dtf-search-button:hover {
+    opacity: .72;
+  }
+}
+.dtf-search {
+  width: 100%;
+}
+.dtf-search__underlay {
+  position: fixed;
+  z-index: var(--layout-z-modal-overlay);
+  inset: -100vh;
+  background: rgba(0, 0, 0, .5);
+  animation: dtf-underlay-enter .2s ease;
+  will-change: opacity;
+}
+.dtf-search__container {
+  position: relative;
+  z-index: var(--layout-z-modal-overlay);
+  color: var(--theme-color-text-primary);
+}
+.dtf-search__sections {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 24px;
+  padding: 16px 12px;
+}
+.dtf-search__heading {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+}
+.dtf-search__title {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtf-search__list {
+  display: grid;
+  gap: 4px;
+}
+.dtf-spinner {
+  margin: auto;
+  border-style: solid;
+  border-color: transparent var(--theme-color-accent) var(--theme-color-accent);
+  border-radius: 50%;
+  animation: dtf-spin .5s linear infinite;
+}
+@keyframes dtf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtf-search__underlay {
+    animation: none;
+  }
+}

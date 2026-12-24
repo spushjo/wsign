@@ -1,0 +1,86 @@
+/* Page-level styles and element defaults, with the values of the site's main stylesheet (baseline/css/index-DQoYc7NG.css). */
+:root {
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-mode="light"]) {
+    color-scheme: dark;
+  }
+}
+:root[data-color-mode="dark"] {
+  color-scheme: dark;
+}
+html {
+  box-sizing: border-box;
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  box-sizing: inherit;
+  font-family: Roboto, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  font-size: 17px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+  color: var(--theme-color-text-primary);
+  background: var(--theme-color-background);
+}
+div, span, h1, h2, h3, h4, h5, h6, p, blockquote, a, b, strong, i, em, img, ul, ol, li, label, form,
+article, aside, figure, figcaption, footer, header, nav, section, time, audio, video {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  vertical-align: baseline;
+}
+b, strong {
+  font-weight: bolder;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  appearance: button;
+  padding: 0;
+  border: none;
+  background: none;
+  text-transform: none;
+}
+button, input, textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+  overflow: visible;
+}
+textarea {
+  overflow: auto;
+}
+input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  appearance: none;
+}
+input[type="checkbox"], input[type="radio"] {
+  box-sizing: border-box;
+}
+input[disabled]::placeholder {
+  color: inherit;
+}
+svg {
+  display: block;
+  fill: currentColor;
+}
+html, body, a, button, [role="button"], [tabindex], input, textarea {
+  -webkit-tap-highlight-color: transparent;
+}

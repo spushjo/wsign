@@ -1,0 +1,32 @@
+/* The rounded surface that posts, widgets and menus sit on. A neighbour can flatten one side. */
+.dtf-island {
+  border-radius:
+    var(--island-radius-top, var(--layout-island-border-radius-smooth))
+    var(--island-radius-top, var(--layout-island-border-radius-smooth))
+    var(--island-radius-bottom, var(--layout-island-border-radius-smooth))
+    var(--island-radius-bottom, var(--layout-island-border-radius-smooth));
+  corner-shape: superellipse(1.3);
+}
+/* A circle spreads from the pointer inside elements with this class: lib/ripple.ts. */
+.dtf-ripple {
+  position: relative;
+  overflow: hidden;
+}
+/* Things that are loading pulse. */
+@keyframes dtf-skeleton {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: .5;
+  }
+}
+/* The dark layer under the search and modals. */
+@keyframes dtf-underlay-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

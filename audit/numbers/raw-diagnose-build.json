@@ -1,0 +1,41 @@
+{
+ "newsTitleHover": {
+  "hovered": true,
+  "opacity": "0.72",
+  "color": "rgb(0, 0, 0)",
+  "transition-property": "all",
+  "transition-duration": "0s"
+ },
+ "reactionPress": {
+  "overlay": [
+   1440,
+   30
+  ],
+  "ripple": [
+   1440,
+   1440,
+   720,
+   15
+  ]
+ },
+ "tabPress": [
+  [
+   0,
+   "none",
+   "none"
+  ]
+ ],
+ "modalScrollbar": {
+  "rest": {
+   "opacity": "1",
+   "visibility": "visible"
+  }
+ },
+ "tabPressOnScreen": [
+  [
+   0,
+   "none",
+   "none"
+  ]
+ ]
+}

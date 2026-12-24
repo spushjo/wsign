@@ -6,3 +6,11 @@ auth.json
 capture/.auth/
 reports/
 storybook-static/
+# /design-sync: scratch and build output. The rest of .design-sync/ is committed.
+.design-sync/sb-reference/
+.design-sync/learnings/
+.design-sync/.cache/
+.design-sync/node_modules
+.ds-sync/
+ds-bundle/
+packages/dtf-ui/dist/

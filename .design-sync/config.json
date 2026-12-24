@@ -1,0 +1,466 @@
+{
+  "pkg": "dtf-ui",
+  "globalName": "DTF",
+  "shape": "storybook",
+  "storybookConfigDir": "packages/dtf-ui/.storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "buildCmd": "node .design-sync/build-lib.mjs",
+  "entry": "packages/dtf-ui/dist/index.js",
+  "cssEntry": "index.css",
+  "docsDir": "docs",
+  "titleMap": {
+    "alert": "Alert",
+    "author": "Author",
+    "button": "Button",
+    "checkbox": "Checkbox",
+    "comment": "Comment",
+    "field": "Field",
+    "header": "Header",
+    "icon-button": "IconButton",
+    "link-button": "LinkButton",
+    "modal": "Modal",
+    "news-widget": "NewsWidget",
+    "popover-menu": "PopoverMenu",
+    "post-card": "PostCard",
+    "radio": "Radio",
+    "reaction-item": "ReactionRow",
+    "search": "Search",
+    "select": "Select",
+    "sidebar-navigation": "SidebarNavigation",
+    "skeleton": "SkeletonContent",
+    "subsite-card": "SubsiteCard",
+    "tab-bar": "TabBar",
+    "textarea": "Textarea",
+    "foundations": null,
+    "screens": null
+  },
+  "libOverrides": {
+    "story-imports.mjs": "Embeds the pictures of the demo content, which only Storybook serves, and drops the ones on the site's image host",
+    "dts.mjs": "Names the types that the converter leaves out of components/index.d.ts (IconName, PostData, MediaData and others), and declares the exports that go with a component"
+  },
+  "storyImports": {
+    "shim": [
+      "/dtf-ui/src/ad-slot/",
+      "/dtf-ui/src/alert/",
+      "/dtf-ui/src/article/",
+      "/dtf-ui/src/author/",
+      "/dtf-ui/src/button/",
+      "/dtf-ui/src/choice/",
+      "/dtf-ui/src/comment/",
+      "/dtf-ui/src/drawing/",
+      "/dtf-ui/src/dropdown/",
+      "/dtf-ui/src/field/",
+      "/dtf-ui/src/header/",
+      "/dtf-ui/src/icon-button/",
+      "/dtf-ui/src/lib/",
+      "/dtf-ui/src/link-button/",
+      "/dtf-ui/src/media/",
+      "/dtf-ui/src/modal/",
+      "/dtf-ui/src/navbar/",
+      "/dtf-ui/src/news-widget/",
+      "/dtf-ui/src/popover/",
+      "/dtf-ui/src/popover-menu/",
+      "/dtf-ui/src/popular-comments/",
+      "/dtf-ui/src/post-card/",
+      "/dtf-ui/src/reaction-item/",
+      "/dtf-ui/src/rich/",
+      "/dtf-ui/src/round-button/",
+      "/dtf-ui/src/scroll-area/",
+      "/dtf-ui/src/search/",
+      "/dtf-ui/src/select/",
+      "/dtf-ui/src/sidebar-navigation/",
+      "/dtf-ui/src/skeleton/",
+      "/dtf-ui/src/subsite-card/",
+      "/dtf-ui/src/swap-icon/",
+      "/dtf-ui/src/tab-bar/",
+      "/dtf-ui/src/tabs/",
+      "/dtf-ui/src/Icon.tsx"
+    ]
+  },
+  "overrides": {
+    "Alert": {
+      "skip": [
+        "alert--success-close-hover"
+      ]
+    },
+    "Author": {
+      "skip": [
+        "author--post-40-with-subsite-name-hover",
+        "author--post-40-without-subsite-name-hover",
+        "author--comment-36-name-hover",
+        "author--compact-comment-36-name-hover"
+      ]
+    },
+    "Button": {
+      "skip": [
+        "button--size-s-type-primary-hover",
+        "button--size-s-type-primary-pressed",
+        "button--size-s-type-primary-focus",
+        "button--size-s-type-secondary-hover",
+        "button--size-s-type-secondary-pressed",
+        "button--size-s-type-secondary-focus",
+        "button--size-s-type-positive-hover",
+        "button--size-s-type-positive-pressed",
+        "button--size-s-type-positive-focus",
+        "button--size-s-type-negative-hover",
+        "button--size-s-type-negative-pressed",
+        "button--size-s-type-negative-focus",
+        "button--size-s-type-minimal-hover",
+        "button--size-s-type-minimal-pressed",
+        "button--size-s-type-minimal-focus",
+        "button--size-s-type-transparent-hover",
+        "button--size-s-type-transparent-pressed",
+        "button--size-s-type-transparent-focus",
+        "button--size-s-type-translucent-hover",
+        "button--size-s-type-translucent-pressed",
+        "button--size-s-type-translucent-focus",
+        "button--size-s-type-glass-hover",
+        "button--size-s-type-glass-pressed",
+        "button--size-s-type-glass-focus",
+        "button--size-s-type-fancy-hover",
+        "button--size-s-type-fancy-pressed",
+        "button--size-s-type-fancy-focus",
+        "button--size-s-type-subtle-hover",
+        "button--size-s-type-subtle-pressed",
+        "button--size-s-type-subtle-focus",
+        "button--size-s-type-outline-hover",
+        "button--size-s-type-outline-pressed",
+        "button--size-s-type-outline-focus",
+        "button--size-s-type-overlay-hover",
+        "button--size-s-type-overlay-pressed",
+        "button--size-s-type-overlay-focus",
+        "button--size-m-type-primary-hover",
+        "button--size-m-type-primary-pressed",
+        "button--size-m-type-primary-focus",
+        "button--size-m-type-secondary-hover",
+        "button--size-m-type-secondary-pressed",
+        "button--size-m-type-secondary-focus",
+        "button--size-m-type-positive-hover",
+        "button--size-m-type-positive-pressed",
+        "button--size-m-type-positive-focus",
+        "button--size-m-type-negative-hover",
+        "button--size-m-type-negative-pressed",
+        "button--size-m-type-negative-focus",
+        "button--size-m-type-minimal-hover",
+        "button--size-m-type-minimal-pressed",
+        "button--size-m-type-minimal-focus",
+        "button--size-m-type-transparent-hover",
+        "button--size-m-type-transparent-pressed",
+        "button--size-m-type-transparent-focus",
+        "button--size-m-type-translucent-hover",
+        "button--size-m-type-translucent-pressed",
+        "button--size-m-type-translucent-focus",
+        "button--size-m-type-glass-hover",
+        "button--size-m-type-glass-pressed",
+        "button--size-m-type-glass-focus",
+        "button--size-m-type-fancy-hover",
+        "button--size-m-type-fancy-pressed",
+        "button--size-m-type-fancy-focus",
+        "button--size-m-type-subtle-hover",
+        "button--size-m-type-subtle-pressed",
+        "button--size-m-type-subtle-focus",
+        "button--size-m-type-outline-hover",
+        "button--size-m-type-outline-pressed",
+        "button--size-m-type-outline-focus",
+        "button--size-m-type-overlay-hover",
+        "button--size-m-type-overlay-pressed",
+        "button--size-m-type-overlay-focus",
+        "button--size-l-type-primary-hover",
+        "button--size-l-type-primary-pressed",
+        "button--size-l-type-primary-focus",
+        "button--size-l-type-secondary-hover",
+        "button--size-l-type-secondary-pressed",
+        "button--size-l-type-secondary-focus",
+        "button--size-l-type-positive-hover",
+        "button--size-l-type-positive-pressed",
+        "button--size-l-type-positive-focus",
+        "button--size-l-type-negative-hover",
+        "button--size-l-type-negative-pressed",
+        "button--size-l-type-negative-focus",
+        "button--size-l-type-minimal-hover",
+        "button--size-l-type-minimal-pressed",
+        "button--size-l-type-minimal-focus",
+        "button--size-l-type-transparent-hover",
+        "button--size-l-type-transparent-pressed",
+        "button--size-l-type-transparent-focus",
+        "button--size-l-type-translucent-hover",
+        "button--size-l-type-translucent-pressed",
+        "button--size-l-type-translucent-focus",
+        "button--size-l-type-glass-hover",
+        "button--size-l-type-glass-pressed",
+        "button--size-l-type-glass-focus",
+        "button--size-l-type-fancy-hover",
+        "button--size-l-type-fancy-pressed",
+        "button--size-l-type-fancy-focus",
+        "button--size-l-type-subtle-hover",
+        "button--size-l-type-subtle-pressed",
+        "button--size-l-type-subtle-focus",
+        "button--size-l-type-outline-hover",
+        "button--size-l-type-outline-pressed",
+        "button--size-l-type-outline-focus",
+        "button--size-l-type-overlay-hover",
+        "button--size-l-type-overlay-pressed",
+        "button--size-l-type-overlay-focus",
+        "button--size-xl-type-primary-hover",
+        "button--size-xl-type-primary-pressed",
+        "button--size-xl-type-primary-focus",
+        "button--size-xl-type-secondary-hover",
+        "button--size-xl-type-secondary-pressed",
+        "button--size-xl-type-secondary-focus",
+        "button--size-xl-type-positive-hover",
+        "button--size-xl-type-positive-pressed",
+        "button--size-xl-type-positive-focus",
+        "button--size-xl-type-negative-hover",
+        "button--size-xl-type-negative-pressed",
+        "button--size-xl-type-negative-focus",
+        "button--size-xl-type-minimal-hover",
+        "button--size-xl-type-minimal-pressed",
+        "button--size-xl-type-minimal-focus",
+        "button--size-xl-type-transparent-hover",
+        "button--size-xl-type-transparent-pressed",
+        "button--size-xl-type-transparent-focus",
+        "button--size-xl-type-translucent-hover",
+        "button--size-xl-type-translucent-pressed",
+        "button--size-xl-type-translucent-focus",
+        "button--size-xl-type-glass-hover",
+        "button--size-xl-type-glass-pressed",
+        "button--size-xl-type-glass-focus",
+        "button--size-xl-type-fancy-hover",
+        "button--size-xl-type-fancy-pressed",
+        "button--size-xl-type-fancy-focus",
+        "button--size-xl-type-subtle-hover",
+        "button--size-xl-type-subtle-pressed",
+        "button--size-xl-type-subtle-focus",
+        "button--size-xl-type-outline-hover",
+        "button--size-xl-type-outline-pressed",
+        "button--size-xl-type-outline-focus",
+        "button--size-xl-type-overlay-hover",
+        "button--size-xl-type-overlay-pressed",
+        "button--size-xl-type-overlay-focus",
+        "button--size-l-type-glass-circle-hover",
+        "button--size-l-type-glass-circle-pressed",
+        "button--size-xl-type-secondary-circle-hover",
+        "button--size-xl-type-secondary-circle-pressed"
+      ]
+    },
+    "Checkbox": {
+      "skip": [
+        "checkbox--off-hover",
+        "checkbox--on-hover"
+      ]
+    },
+    "Radio": {
+      "skip": [
+        "radio--off-hover",
+        "radio--off-focus",
+        "radio--on-hover",
+        "radio--on-focus"
+      ]
+    },
+    "Comment": {
+      "skip": [
+        "comment--nested-branch-hover",
+        "comment--top-level-replies-collapsed-expand-hover"
+      ]
+    },
+    "Field": {
+      "skip": [
+        "field--default-focus",
+        "field--default-hover",
+        "field--tiny-focus",
+        "field--tiny-hover",
+        "field--small-focus",
+        "field--small-hover",
+        "field--large-focus",
+        "field--large-hover",
+        "field--on-site-quick-search-focus",
+        "field--on-site-store-hover"
+      ]
+    },
+    "Textarea": {
+      "skip": [
+        "textarea--default-hover",
+        "textarea--default-focus"
+      ]
+    },
+    "Header": {
+      "skip": [
+        "header--signed-out-login-hover",
+        "header--signed-out-search-hover",
+        "header--signed-out-write-hover",
+        "header--signed-out-scrolled-down-default",
+        "header--signed-out-scrolled-up-default",
+        "header--signed-in-account-hover",
+        "header--signed-in-bell-hover",
+        "header--signed-in-search-hover",
+        "header--signed-in-write-hover",
+        "header--signed-in-account-menu-item-hover"
+      ],
+      "cardMode": "column",
+      "viewport": "1280x700"
+    },
+    "IconButton": {
+      "skip": [
+        "icon-button--default-hover",
+        "icon-button--default-pressed",
+        "icon-button--default-focus",
+        "icon-button--active-hover",
+        "icon-button--active-pressed",
+        "icon-button--active-focus",
+        "icon-button--attention-hover",
+        "icon-button--attention-pressed",
+        "icon-button--attention-focus",
+        "icon-button--filled-hover",
+        "icon-button--filled-pressed",
+        "icon-button--filled-focus",
+        "icon-button--glass-hover",
+        "icon-button--glass-pressed",
+        "icon-button--glass-focus",
+        "icon-button--negative-hover",
+        "icon-button--negative-pressed",
+        "icon-button--negative-focus",
+        "icon-button--fixed-40-hover",
+        "icon-button--fixed-40-pressed",
+        "icon-button--fixed-40-focus",
+        "icon-button--icon-16-hover",
+        "icon-button--icon-16-pressed",
+        "icon-button--icon-16-focus",
+        "icon-button--on-site-feed-sorting-hover",
+        "icon-button--on-site-feed-sorting-pressed"
+      ]
+    },
+    "LinkButton": {
+      "skip": [
+        "link-button--default-hover",
+        "link-button--default-pressed",
+        "link-button--default-focus",
+        "link-button--default-link-hover",
+        "link-button--default-link-pressed",
+        "link-button--default-link-focus",
+        "link-button--default-fancy-hover",
+        "link-button--default-fancy-pressed",
+        "link-button--default-fancy-focus",
+        "link-button--default-fancy-link-hover",
+        "link-button--default-fancy-link-pressed",
+        "link-button--default-fancy-link-focus",
+        "link-button--small-hover",
+        "link-button--small-pressed",
+        "link-button--small-focus",
+        "link-button--small-link-hover",
+        "link-button--small-link-pressed",
+        "link-button--small-link-focus",
+        "link-button--small-fancy-hover",
+        "link-button--small-fancy-pressed",
+        "link-button--small-fancy-focus",
+        "link-button--small-fancy-link-hover",
+        "link-button--small-fancy-link-pressed",
+        "link-button--small-fancy-link-focus",
+        "link-button--tiny-hover",
+        "link-button--tiny-pressed",
+        "link-button--tiny-focus",
+        "link-button--tiny-link-hover",
+        "link-button--tiny-link-pressed",
+        "link-button--tiny-link-focus",
+        "link-button--tiny-fancy-hover",
+        "link-button--tiny-fancy-pressed",
+        "link-button--tiny-fancy-focus",
+        "link-button--tiny-fancy-link-hover",
+        "link-button--tiny-fancy-link-pressed",
+        "link-button--tiny-fancy-link-focus",
+        "link-button--on-site-read-more-hover",
+        "link-button--on-site-read-more-pressed"
+      ]
+    },
+    "Modal": {
+      "skip": [
+        "modal--default-close-hover",
+        "modal--steps-second-back-hover"
+      ],
+      "cardMode": "single",
+      "primaryStory": "DefaultOpen",
+      "viewport": "1100x760"
+    },
+    "NewsWidget": {
+      "skip": [
+        "news-widget--default-title-hover",
+        "news-widget--default-show-more-hover"
+      ]
+    },
+    "PopoverMenu": {
+      "skip": [
+        "popover-menu--with-icons-item-hover",
+        "popover-menu--with-selected-item-item-hover",
+        "popover-menu--with-selected-item-selected-item-hover"
+      ]
+    },
+    "PostCard": {
+      "skip": [
+        "post-card--image-read-more-hover",
+        "post-card--image-footer-button-hover"
+      ],
+      "cardMode": "column",
+      "viewport": "714x900"
+    },
+    "ReactionRow": {
+      "skip": [
+        "reaction-item--add-hover",
+        "reaction-item--add-pressed",
+        "reaction-item--with-count-hover",
+        "reaction-item--with-count-pressed",
+        "reaction-item--with-count-selected-hover",
+        "reaction-item--with-count-selected-pressed"
+      ]
+    },
+    "Search": {
+      "skip": [
+        "search--button-hover",
+        "search--button-pressed",
+        "search--open-recent-clear-recent-hover",
+        "search--open-recent-option-hover",
+        "search--open-results-clear-hover",
+        "search--open-results-option-hover"
+      ],
+      "cardMode": "single",
+      "primaryStory": "OpenResultsDefault",
+      "viewport": "1100x640"
+    },
+    "Select": {
+      "skip": [
+        "select--default-hover",
+        "select--default-open",
+        "select--default-open-selected"
+      ]
+    },
+    "SidebarNavigation": {
+      "skip": [
+        "sidebar-navigation--item-hover",
+        "sidebar-navigation--item-pressed",
+        "sidebar-navigation--item-active-hover",
+        "sidebar-navigation--item-active-pressed",
+        "sidebar-navigation--section-header-hover",
+        "sidebar-navigation--section-header-pressed"
+      ],
+      "viewport": "1440x900",
+      "cardMode": "column"
+    },
+    "SubsiteCard": {
+      "skip": [
+        "subsite-card--not-subscribed-subscribe-hover",
+        "subsite-card--preview-with-link-link-hover"
+      ]
+    },
+    "TabBar": {
+      "skip": [
+        "tab-bar--active-item-item-pressed"
+      ],
+      "cardMode": "single",
+      "primaryStory": "ActiveItemDefault",
+      "viewport": "390x200"
+    }
+  },
+  "guidelinesGlob": [
+    "icons.md",
+    "page-layout.md"
+  ],
+  "readmeHeader": ".design-sync/conventions.md"
+}

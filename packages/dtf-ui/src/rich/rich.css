@@ -1,0 +1,10 @@
+/* Links inside any text that a person wrote: posts, comments, captions, descriptions of topics. */
+.dtf-rich-link {
+  color: var(--theme-color-accent);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .dtf-rich-link:hover {
+    color: var(--theme-color-accent-strong);
+  }
+}

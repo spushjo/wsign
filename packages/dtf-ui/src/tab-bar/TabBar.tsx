@@ -15,19 +15,18 @@ export interface TabItem {
   avatar?: MediaData;
 }
 
-/** The bar at the bottom of a phone. The icon that is pressed bounces. */
+/** The bar at the bottom of a phone. The bar and the icon that is pressed bounce as soon as it is touched. */
 export function TabBar({ items, active, onSelect }: { items: TabItem[]; active?: string; onSelect?: (href: string) => void }) {
   const [bouncing, setBouncing] = useState<string>();
   return (
-    <div className="dtf-tab-bar" data-component="tab-bar">
+    <div className={cx('dtf-tab-bar', bouncing && 'dtf-tab-bar_bouncing')} onAnimationEnd={(e) => { if (e.target === e.currentTarget) setBouncing(undefined); }} data-component="tab-bar">
       {items.map((t) => (
         <a
           key={t.href}
           href={t.href}
           className={cx('dtf-tab-bar__item', 'dtf-ripple', t.href === active && 'dtf-tab-bar__item_active', t.href === bouncing && 'dtf-tab-bar__item_bouncing')}
-          onPointerDown={ripple('center')}
-          onClick={(e) => { setBouncing(t.href); if (onSelect) { e.preventDefault(); onSelect(t.href); } }}
-          onAnimationEnd={(e) => { if (e.animationName === 'dtf-tab-icon-bounce') setBouncing(undefined); }}
+          onPointerDown={(e) => { ripple('center')(e); setBouncing(t.href); }}
+          onClick={(e) => { if (onSelect) { e.preventDefault(); onSelect(t.href); } }}
         >
           {t.avatar ? <Media {...t.avatar} className="dtf-tab-bar__icon dtf-tab-bar__avatar" /> : <Icon name={t.icon!} size={t.iconSize ?? 28} className="dtf-tab-bar__icon" />}
         </a>

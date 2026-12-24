@@ -88,11 +88,6 @@ article.dtf-post__blocks {
   position: relative;
   display: block;
 }
-.dtf-post__blocks p a,
-.dtf-post__blocks ul a {
-  color: var(--theme-color-accent);
-  cursor: pointer;
-}
 .dtf-post__blocks b {
   font-weight: 700;
 }
@@ -265,10 +260,6 @@ h2.dtf-block-header {
 @media (hover: hover) {
   .dtf-post__repost a:hover {
     opacity: .72;
-  }
-  .dtf-post__blocks p a:hover,
-  .dtf-post__blocks ul a:hover {
-    color: var(--theme-color-accent-strong);
   }
 }
 .dtf-post-footer__unread {

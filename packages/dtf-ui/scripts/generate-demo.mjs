@@ -111,13 +111,14 @@ function inPage() {
     });
   };
   const news = (e) => e && qa(e, '.news-widget__item').map((i) => ({ title: text(q(i, '.news-widget__title')), href: q(i, '.news-widget__title').getAttribute('href'), comments: label(i) }));
-  const sidebar = (e) => e && qa(e, '.hb8GwPwf').map((s) => clean({
+  /** `waiting`: marks the pictures the site hadn't loaded yet. */
+  const sidebar = (e, waiting) => e && qa(e, '.hb8GwPwf').map((s) => clean({
     title: text(q(s, '.MaoZbL6q > span')) || undefined,
     items: qa(s, '._1jPJHnAB').map((i) => {
       const l = q(i, '.cMWXWUTs'); const out = q(l, '.AgauHX5u'); const note = q(l, '.HxI9YlyL'); const m = q(i, '.andropov-media');
       return clean({
         label: text(out ?? l), external: Boolean(out), note: note ? text(note) : undefined, noteShines: has(note, 'boC1UoOg'), href: i.getAttribute('href') ?? undefined, active: has(i, 'e2dEwfuq'),
-        icon: q(i, ':scope > svg') ? icon(i) : undefined, drawing: q(i, '.E9yr2c6a') ? 'clips' : undefined, avatar: media(m), grey: has(m, '_74lcFaTV'), dot: Boolean(q(i, '.dot')),
+        icon: q(i, ':scope > svg') ? icon(i) : undefined, drawing: q(i, '.E9yr2c6a') ? 'clips' : undefined, avatar: m && clean({ ...media(m), pending: waiting && m.dataset.loaded === 'false' }), grey: has(m, '_74lcFaTV'), dot: Boolean(q(i, '.dot')),
         ripple: i.hasAttribute('data-ripple'), picture: q(i, ':scope > img')?.getAttribute('src').replace(/^.*#/, '/pictures.svg#'), action: text(q(i, '.button')) || undefined, actionIsButton: q(i, '.button')?.tagName === 'BUTTON',
       });
     }),
@@ -170,10 +171,11 @@ for (const v of ['avatar_content-comment_28', 'avatar_subsite-page_90', 'avatar_
 for (const v of ['image', 'image_bookmarked', 'image_signed-in', 'repost', 'text-only', 'video-still']) await add(`post-card/${v}`, `post-card/${v}/default`, first('post'));
 for (const v of ['branch-expander', 'highlighted', 'nested', 'removed', 'top-level_replies-collapsed', 'top-level_replies-expanded', 'with-media']) await add(`comment/${v}`, `comment/${v}/${v === 'nested' ? 'default' : 'default'}`, first('comment'));
 await add('reactions/row', 'reaction-item/row/default', first('reactions'));
+await add('reactions/row_own-is-last', 'reaction-item/row_own-is-last/default', first('reactions'));
 for (const v of ['with-count', 'with-count_selected']) await add(`reactions/${v}`, `reaction-item/${v}/default`, new Function('d', 'X', "const w = d.createElement('div'); w.innerHTML = '<div class=reactions-row__variable></div>'; w.firstChild.append(d.body.firstElementChild); return X.reactions(w)[0]"));
 await add('news-widget', 'news-widget/default/default', first('news'));
-for (const v of ['not-subscribed', 'preview_not-subscribed', 'subscribed', 'subscribed_notifications-on']) await add(`subsite-card/${v}`, `subsite-card/${v}/default`, first('subsite'));
-for (const v of ['signed-in', 'signed-out', 'signed-out_sections-expanded']) await add(`sidebar-navigation/${v}`, `sidebar-navigation/${v}/default`, first('sidebar'));
+for (const v of ['not-subscribed', 'preview_not-subscribed', 'preview_with-link', 'subscribed', 'subscribed_notifications-on']) await add(`subsite-card/${v}`, `subsite-card/${v}/default`, first('subsite'));
+for (const v of ['signed-in', 'signed-out', 'signed-out_sections-expanded']) await add(`sidebar-navigation/${v}`, `sidebar-navigation/${v}/default`, (d, X) => X.sidebar(d.body.firstElementChild, true));
 for (const v of ['open_results', 'open_recent', 'open_no-results']) await add(`search/${v}`, `search/${v}/default`, first('search'));
 await add('tab-bar/avatar', 'tab-bar/signed-in_active-item/default', first('media', '.andropov-media'));
 await add('header/avatar', 'header/signed-in/default', first('media', '.account-button .andropov-media'));

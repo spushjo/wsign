@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react';
 import { Icon } from '../Icon';
 import type { IconName } from '../icons';
+import { ripple as startRipple } from '../lib/ripple';
 import './button.css';
 
 export const buttonSizes = ['s', 'm', 'l', 'xl'] as const;
@@ -24,11 +25,13 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   loading?: boolean;
   /** Cuts a long label with an ellipsis instead of overflowing the parent. */
   truncated?: boolean;
+  /** A circle spreads from the centre while it is pressed. */
+  ripple?: boolean;
 }
 
 const iconSize: Record<ButtonSize, number> = { s: 16, m: 20, l: 24, xl: 24 };
 
-export function Button({ size, type, htmlType = 'button', icon, iconPinned, rounded = true, circle, loading, truncated, className, children, ...rest }: ButtonProps) {
+export function Button({ size, type, htmlType = 'button', icon, iconPinned, rounded = true, circle, loading, truncated, ripple, className, children, onPointerDown, ...rest }: ButtonProps) {
   const labelled = children !== undefined && children !== null;
   const classes = [
     'dtf-button',
@@ -41,10 +44,11 @@ export function Button({ size, type, htmlType = 'button', icon, iconPinned, roun
     rounded && 'dtf-button_rounded',
     loading && 'dtf-button_loading',
     truncated && 'dtf-button_truncated',
+    ripple && 'dtf-ripple',
     className,
   ];
   return (
-    <button {...rest} type={htmlType} className={classes.filter(Boolean).join(' ')} data-component="button">
+    <button {...rest} type={htmlType} onPointerDown={(e) => { if (ripple) startRipple('center')(e); onPointerDown?.(e); }} className={classes.filter(Boolean).join(' ')} data-component="button">
       {icon && <Icon name={icon} size={iconSize[size]} />}
       {truncated && labelled ? <span className="dtf-button__label">{children}</span> : children}
     </button>

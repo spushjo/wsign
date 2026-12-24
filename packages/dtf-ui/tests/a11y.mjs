@@ -32,6 +32,8 @@ await Promise.all([1, 2, 3].map(async () => {
       await page.setViewportSize({ width: job.title === 'tab-bar' ? 390 : 1440, height: 900 });
       await page.goto(`http://127.0.0.1:${server.address().port}/iframe.html?id=${job.id}&viewMode=story&globals=mode:${job.mode}`);
       await page.waitForSelector('#storybook-root > *');
+      // A window that is still fading in would be measured with paler colours.
+      await page.evaluate(() => { for (const a of document.getAnimations()) if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish(); });
       await page.evaluate(axe);
       // Rules about whole pages say nothing about a component on its own.
       const violations = await page.evaluate(() => window.axe.run('#storybook-root', { resultTypes: ['violations'], rules: Object.fromEntries(['region', 'landmark-one-main', 'page-has-heading-one', 'bypass', 'document-title', 'html-has-lang'].map((r) => [r, { enabled: false }])) }).then((r) => r.violations.map((v) => ({ id: v.id, help: v.help, impact: v.impact, nodes: v.nodes.map((n) => ({ target: String(n.target.at(-1)), ratio: n.any[0]?.data?.contrastRatio })) }))));

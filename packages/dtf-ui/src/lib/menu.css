@@ -1,0 +1,44 @@
+/* How every menu opens and closes: lib/useMenu.ts. */
+.dtf-floating {
+  position: absolute;
+  z-index: calc(var(--layout-z-index-navbar) - 1);
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.dtf-surface_entering {
+  animation: dtf-toggle-enter .18s cubic-bezier(.22, 1, .36, 1);
+}
+.dtf-surface_leaving {
+  overflow: hidden;
+  animation: dtf-toggle-leave .15s cubic-bezier(.22, 1, .36, 1) forwards;
+  pointer-events: none;
+}
+@keyframes dtf-toggle-enter {
+  0% {
+    opacity: 0;
+    transform: scale(.96);
+    pointer-events: none;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+}
+@keyframes dtf-toggle-leave {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtf-surface_entering,
+  .dtf-surface_leaving {
+    animation: none;
+  }
+}

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { cx } from '../lib/cx';
-import { useWide } from '../lib/useMediaQuery';
 import { RoundButton } from '../round-button/RoundButton';
 import { ScrollArea } from '../scroll-area/ScrollArea';
 import './modal.css';
@@ -17,15 +16,8 @@ export interface ModalProps {
   children: ReactNode;
 }
 
-/** A window over the darkened page. */
+/** A window over the darkened page. Esc leaves it open, as on the site. */
 export function Modal({ title, onClose, onBack, landing, children }: ModalProps) {
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose?.(); };
-    document.addEventListener('keydown', key);
-    return () => document.removeEventListener('keydown', key);
-  }, [onClose]);
-  // On a phone the bars appear only while the content scrolls.
-  const wide = useWide();
   return (
     <div className={cx('dtf-modal', landing && 'dtf-modal_landing')} onClick={(e) => { if (e.target === e.currentTarget) onClose?.(); }} data-component="modal">
       <div className="dtf-modal__window">
@@ -36,7 +28,7 @@ export function Modal({ title, onClose, onBack, landing, children }: ModalProps)
           </div>
           <RoundButton icon="cross" className="dtf-modal__close" onClick={onClose} />
         </div>
-        <ScrollArea className="dtf-modal__content" barsShown={wide}>{children}</ScrollArea>
+        <ScrollArea className="dtf-modal__content">{children}</ScrollArea>
       </div>
     </div>
   );

@@ -39,12 +39,12 @@ const css = ({ conditions, selector, props }) => {
   return [...conditions.map((c, i) => `${'  '.repeat(i)}${c} {`), body, ...conditions.map((_, i) => `${'  '.repeat(conditions.length - 1 - i)}}`)].join('\n');
 };
 
-// The site's script writes two heights on <html>. GAPS.md, G-2: the width where they change was not recorded.
+// The site's script writes two heights on <html>, and changes them at one width.
 const inline = (width) => recorded.inlineOnHtml[width].split(';').map((x) => x.trim()).filter(Boolean).map((x) => x.split(/:\s*/));
 if (recorded.inlineOnHtml[390] !== recorded.inlineOnHtml[768]) throw new Error('inlineOnHtml differs between 390 and 768: the rules for it need another look');
 const scripted = [
-  { conditions: ['@media (max-width: 924px)'], selector: ':root', props: inline(768) },
-  { conditions: ['@media (min-width: 925px)'], selector: ':root', props: inline(1440) },
+  { conditions: [`@media (max-width: ${recorded.inlineChangesAt - 1}px)`], selector: ':root', props: inline(768) },
+  { conditions: [`@media (min-width: ${recorded.inlineChangesAt}px)`], selector: ':root', props: inline(1440) },
 ];
 
 out.set('src/styles/tokens-raw.css', `/* ${NOTE} Raw values. */\n${rules.raw.map(css).join('\n')}\n`);
@@ -76,8 +76,9 @@ export const cssVar = (name: ThemeToken | LayoutToken) => \`var(--\${name})\`;
 `);
 
 // ---------------------------------------------------------------- fonts
-const faces = JSON.parse(read('fonts/index.json')).filter((f) => f.file);
-out.set('src/styles/fonts.css', `/* ${NOTE} Only the subsets whose files are in the baseline: GAPS.md, G-1. */\n${faces.map((f) => `/* ${f.subset} */
+const faces = JSON.parse(read('fonts/index.json'));
+if (faces.some((f) => !f.file)) throw new Error('baseline/fonts/index.json has a face without a file');
+out.set('src/styles/fonts.css', `/* ${NOTE} */\n${faces.map((f) => `/* ${f.subset} */
 @font-face {
   font-family: ${f.family};
   font-style: ${f.style};

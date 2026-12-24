@@ -30,6 +30,8 @@ export interface MediaData {
   poster?: string;
   /** The video has a layer for controls. */
   player?: boolean;
+  /** Stays a placeholder: the site had not loaded it yet when it was recorded. */
+  pending?: boolean;
 }
 export interface MediaProps extends MediaData {
   className?: string;
@@ -38,9 +40,10 @@ export interface MediaProps extends MediaData {
 
 export const srcSet = ([one, two]: string[]) => (two ? `${one}, ${two} 2x` : one);
 
-export function Media({ ratio, width, height, fluid, color, preview, radius, rounded, bordered, cropped, zoom, webp, src, poster, player, className, onClick }: MediaProps) {
+export function Media({ ratio, width, height, fluid, color, preview, radius, rounded, bordered, cropped, zoom, webp, src, poster, player, pending, className, onClick }: MediaProps) {
   const img = useRef<HTMLImageElement>(null);
-  const [loaded, setLoaded] = useState(Boolean(poster));
+  const [ready, setLoaded] = useState(Boolean(poster));
+  const loaded = ready && !pending;
   useLayoutEffect(() => { if (img.current?.complete) setLoaded(true); }, []);
   // With min() a picture doesn't stretch a grid or flex parent that is narrower than it.
   const style = { aspectRatio: String(ratio), width: fluid && width ? `min(${width}px, 100%)` : width, height, maxWidth: fluid ? '100%' : 'none', '--media-color': color, '--media-radius': radius === undefined ? undefined : `${radius}px` } as CSSProperties;

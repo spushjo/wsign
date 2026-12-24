@@ -220,6 +220,44 @@
 .dtf-nav-header:focus-visible .dtf-nav-header__arrow {
   opacity: 1;
 }
+.dtf-nav-list_entering {
+  overflow: hidden;
+  animation: dtf-nav-unfold .18s cubic-bezier(.22, 1, .36, 1);
+}
+.dtf-nav-list_leaving {
+  overflow: hidden;
+  animation: dtf-nav-fold .18s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtf-nav-list_entering,
+  .dtf-nav-list_leaving {
+    animation: none;
+  }
+}
+@keyframes dtf-nav-fold {
+  0% {
+    max-height: 1000px;
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes dtf-nav-unfold {
+  0% {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    max-height: 1000px;
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes dtf-shine {
   0% {
     background-position: var(--effect-shine-start-x);
@@ -229,14 +267,6 @@
   }
   100% {
     background-position: var(--effect-shine-end-x);
-  }
-}
-@keyframes dtf-dot-enter {
-  0% {
-    transform: scale(0);
-  }
-  70% {
-    transform: scale(1.4);
   }
 }
 /* The sidebar is hidden on narrow screens, so they need no picture. */

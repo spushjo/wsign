@@ -55,24 +55,28 @@ export const AddReaction = ({ expanded, onClick }: { expanded?: boolean; onClick
 export interface ReactionRowProps {
   /** Shows all of them, on as many lines as they need. */
   expanded?: boolean;
+  /** False leaves out the «Ещё» button, which is otherwise there but hidden while everything fits. */
+  more?: boolean;
   reactions: ReactionData[];
   className?: string;
   onToggle?: (reaction: ReactionData) => void;
 }
 
-/** Shows the reactions that fit in one line and counts the rest. */
-export function ReactionRow({ reactions, className, expanded: expandedAtFirst = false, onToggle }: ReactionRowProps) {
+/** Shows the reactions that fit in one line and counts the rest. A reader has one: choosing another takes the first back. */
+export function ReactionRow({ reactions, className, expanded: expandedAtFirst = false, more: canHide = true, onToggle }: ReactionRowProps) {
   const row = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLDivElement>(null);
   const [fits, setFits] = useState(reactions.length);
   const [expanded, setExpanded] = useState(expandedAtFirst);
   const widths = useRef<number[]>([]);
-  // What the reader changed, by place in the row.
-  const [mine, setMine] = useState<Record<number, boolean>>({});
-  const shownReactions = reactions.map((x, i) => {
-    const active = mine[i] ?? Boolean(x.active);
-    return { ...x, active, count: x.count + Number(active) - Number(Boolean(x.active)) };
-  });
+  // The place of the reader's reaction in the row, null for none, undefined until the reader changes it.
+  const [mine, setMine] = useState<number | null>();
+  const shownReactions = reactions
+    .map((x, i) => {
+      const active = mine === undefined ? Boolean(x.active) : mine === i;
+      return { ...x, place: i, active, count: x.count + Number(active) - Number(Boolean(x.active)) };
+    })
+    .filter((x) => x.count > 0);
 
   useLayoutEffect(() => {
     const r = row.current; const l = line.current;
@@ -82,7 +86,8 @@ export function ReactionRow({ reactions, className, expanded: expandedAtFirst = 
       const items = [...l.children] as HTMLElement[];
       // A hidden item has no width, so each is measured while it shows.
       items.forEach((e, i) => { const shown = e.style.display; e.style.display = ''; widths.current[i] = e.offsetWidth; e.style.display = shown; });
-      const [more, add] = [...r.lastElementChild!.children] as HTMLElement[];
+      const [add, more] = [...r.lastElementChild!.children].reverse() as HTMLElement[];
+      if (!more) { setFits(items.length); return; }
       const shown = more.style.display; more.style.display = ''; const moreWidth = more.offsetWidth; more.style.display = shown;
       // The items can hold a parent wider than it wants to be, so the room is measured without them.
       l.style.display = 'none'; const room = r.clientWidth; l.style.display = '';
@@ -99,16 +104,16 @@ export function ReactionRow({ reactions, className, expanded: expandedAtFirst = 
     seen.observe(r);
     window.addEventListener('resize', again);
     return () => { seen.disconnect(); window.removeEventListener('resize', again); };
-  }, [reactions, mine]);
+  }, [reactions, mine, expanded, canHide]);
 
-  const rest = expanded ? 0 : reactions.length - fits;
+  const rest = expanded ? 0 : Math.max(0, shownReactions.length - fits);
   return (
     <div ref={row} className={cx('dtf-reactions', expanded && 'dtf-reactions_expanded', className)}>
       <div ref={line} className="dtf-reactions__line">
-        {shownReactions.map((x, i) => <Reaction {...x} key={x.key ?? String(i)} gone={!expanded && i >= fits} onClick={() => { setMine({ ...mine, [i]: !x.active }); onToggle?.({ ...x, active: !x.active }); }} />)}
+        {shownReactions.map(({ place, ...x }, i) => <Reaction {...x} key={x.key ?? String(place)} gone={!expanded && i >= fits} onClick={() => { setMine(x.active ? null : place); onToggle?.({ ...x, active: !x.active }); }} />)}
       </div>
       <div className="dtf-reactions__end">
-        <Item gone={rest === 0} onClick={() => setExpanded(true)}>{`Ещё ${rest}`}</Item>
+        {canHide && !expanded && <Item gone={rest === 0} onClick={() => setExpanded(true)}>{`Ещё ${rest}`}</Item>}
         <AddReaction />
       </div>
     </div>

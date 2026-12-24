@@ -1,4 +1,5 @@
-import type { AnchorHTMLAttributes, CSSProperties, ReactNode } from 'react';
+import { useState } from 'react';
+import type { AnchorHTMLAttributes, CSSProperties, ReactNode, Ref } from 'react';
 import { Icon } from '../Icon';
 import type { IconName } from '../icons';
 import { cx } from '../lib/cx';
@@ -16,15 +17,17 @@ export interface PopoverProps {
   className?: string;
   /** Set when the popover is a menu of its own (CMP-10), not a part of Select or Search. */
   component?: string;
+  /** What `useMenu` gives for the element that moves as the menu opens and closes. */
+  surface?: { ref?: Ref<HTMLDivElement>; className?: string };
   children: ReactNode;
 }
 
 /** The floating surface under menus, Select and Search. */
-export function Popover({ width, left, top, transform, maxHeight, plain, className, component, children }: PopoverProps) {
+export function Popover({ width, left, top, transform, maxHeight, plain, className, component, surface, children }: PopoverProps) {
   const place = Object.fromEntries(Object.entries({ '--popover-width': width, '--popover-left': left, '--popover-top': top, '--popover-transform': transform }).filter(([, v]) => v !== undefined));
   return (
     <div className={cx('dtf-popover', className)} style={place as CSSProperties} data-component={component}>
-      <div className="dtf-popover__surface">
+      <div ref={surface?.ref} className={cx('dtf-popover__surface', surface?.className)}>
         <ScrollArea plain={plain} style={plain ? undefined : { maxHeight: maxHeight ?? 'none' }}>{children}</ScrollArea>
       </div>
     </div>
@@ -55,8 +58,11 @@ export interface MenuItemProps extends Omit<AnchorHTMLAttributes<HTMLElement>, '
   selectable?: boolean;
 }
 
-export function MenuItem({ children, icon, art, labelImage, details, selected, focused, selectable = true, href, className, ...rest }: MenuItemProps) {
-  const classes = cx('dtf-menu-item', (icon || art) && 'dtf-menu-item_with-art', details && 'dtf-menu-item_with-details', selected && 'dtf-menu-item_selected', focused && 'dtf-menu-item_focused', selectable && 'dtf-menu-item_selectable', className);
+/** An option of any menu or list. It gives way for a moment when it is chosen. */
+export function MenuItem({ children, icon, art, labelImage, details, selected, focused, selectable = true, href, className, onClick, ...rest }: MenuItemProps) {
+  const [pressed, setPressed] = useState(false);
+  const classes = cx('dtf-menu-item', (icon || art) && 'dtf-menu-item_with-art', details && 'dtf-menu-item_with-details', selected && 'dtf-menu-item_selected', focused && 'dtf-menu-item_focused', selectable && 'dtf-menu-item_selectable', pressed && 'dtf-menu-item_pressed', className);
+  const own: AnchorHTMLAttributes<HTMLElement> = { ...rest, tabIndex: -1, className: classes, onClick: (e) => { setPressed(true); onClick?.(e); }, onAnimationEnd: (e) => { if (e.animationName === 'dtf-menu-item-press') setPressed(false); } };
   const content = (
     <>
       {(icon || art) && <div className={cx('dtf-menu-item__art', icon && 'dtf-menu-item__art_icon')}>{icon ? <Icon name={icon} size={20} /> : art}</div>}
@@ -68,5 +74,5 @@ export function MenuItem({ children, icon, art, labelImage, details, selected, f
       {selected && selectable && <Icon name="tick" size={20} className="dtf-menu-item__tick" />}
     </>
   );
-  return href !== undefined ? <a {...rest} href={href} tabIndex={-1} className={classes}>{content}</a> : <div {...rest} tabIndex={-1} className={classes}>{content}</div>;
+  return href !== undefined ? <a {...own} href={href}>{content}</a> : <div {...own}>{content}</div>;
 }

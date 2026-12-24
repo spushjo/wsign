@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes } from 'react';
 import { Icon } from '../Icon';
 import type { IconName } from '../icons';
 import { cx } from '../lib/cx';
+import { ripple as startRipple } from '../lib/ripple';
 import './icon-button.css';
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -12,14 +13,17 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   look?: 'default' | 'filled' | 'glass' | 'active' | 'negative';
   /** A dot in the corner. */
   attention?: boolean;
+  /** A circle spreads from the centre while it is pressed. */
+  ripple?: boolean;
 }
 
-export function IconButton({ icon, iconSize = 24, size, look = 'default', attention, type = 'button', className, style, ...rest }: IconButtonProps) {
+export function IconButton({ icon, iconSize = 24, size, look = 'default', attention, ripple, type = 'button', className, style, onPointerDown, ...rest }: IconButtonProps) {
   return (
     <button
       {...rest}
       type={type}
-      className={cx('dtf-icon-button', look !== 'default' && `dtf-icon-button_${look}`, size && 'dtf-icon-button_fixed', attention && 'dtf-icon-button_attention', className)}
+      onPointerDown={(e) => { if (ripple) startRipple('center')(e); onPointerDown?.(e); }}
+      className={cx('dtf-icon-button', look !== 'default' && `dtf-icon-button_${look}`, size && 'dtf-icon-button_fixed', attention && 'dtf-icon-button_attention', ripple && 'dtf-ripple', className)}
       style={size ? { width: size, height: size, ...style } : style}
       data-component="icon-button"
     >

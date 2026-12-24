@@ -10,6 +10,7 @@ export const add_hover: StoryObj = { render: () => <AddReaction /> };
 export const add_pressed: StoryObj = { render: () => <AddReaction /> };
 export const add_expanded_default: StoryObj = { render: () => <AddReaction expanded /> };
 export const row_default: StoryObj = { render: () => <ReactionRow reactions={demo.reactions()} /> };
+export const row_own_is_last_default: StoryObj = { render: () => <ReactionRow more={false} reactions={demo.reactions('row_own-is-last')} /> };
 export const with_count_default: StoryObj = { render: () => <Reaction {...demo.reaction('with-count')} /> };
 export const with_count_hover: StoryObj = { render: () => <Reaction {...demo.reaction('with-count')} /> };
 export const with_count_pressed: StoryObj = { render: () => <Reaction {...demo.reaction('with-count')} /> };

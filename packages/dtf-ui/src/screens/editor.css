@@ -53,7 +53,8 @@
   width: var(--layout-max-content-width);
   max-width: 100%;
   margin: 0 auto;
-  padding: 6px var(--layout-content-offset-x);
+  /* On the right there is also room for the count of letters that are left. */
+  padding: 6px calc(var(--layout-content-offset-x) + var(--layout-content-right-indent) + 16px) 6px var(--layout-content-offset-x);
 }
 .dtf-editor__title {
   outline: 0;
@@ -62,7 +63,7 @@
   line-height: 26px;
 }
 .dtf-editor__title:empty::before {
-  color: var(--theme-color-text-secondary);
+  color: var(--theme-color-text-tertiary);
   content: attr(data-placeholder);
 }
 .dtf-editor__bar {
@@ -81,7 +82,6 @@
   min-width: 48px;
   height: 48px;
   margin-left: 4px;
-  cursor: pointer;
 }
 .dtf-editor__publish {
   /* The second column is for the state of the draft, which is empty until it is saved. */
@@ -115,6 +115,11 @@
     width: var(--layout-max-content-width);
     margin: 0 auto;
     padding: 32px var(--layout-content-offset-x) 8px;
+  }
+  /* From this width the editor's text blocks have a margin of 4px and a padding of 1px more. */
+  .dtf-editor__text {
+    padding-top: 11px;
+    padding-bottom: 11px;
   }
   .dtf-editor__bar {
     order: 0;

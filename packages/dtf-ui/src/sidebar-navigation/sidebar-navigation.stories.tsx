@@ -22,4 +22,4 @@ export const section_header_pressed = header;
 
 export const signed_out_default: StoryObj = { render: () => <SidebarNavigation sections={demo.sidebar('signed-out')} /> };
 export const signed_in_default: StoryObj = { render: () => <SidebarNavigation sections={demo.sidebar('signed-in')} /> };
-export const signed_out_sections_expanded_default: StoryObj = { render: () => <SidebarNavigation sections={demo.sidebar('signed-out_sections-expanded')} folded={['DTF']} barsShown /> };
+export const signed_out_sections_expanded_default: StoryObj = { render: () => <SidebarNavigation sections={demo.sidebar('signed-out_sections-expanded')} /> };

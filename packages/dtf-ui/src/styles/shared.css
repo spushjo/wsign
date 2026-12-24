@@ -21,6 +21,36 @@
     opacity: .5;
   }
 }
+/* A dot that says something is new. */
+@keyframes dtf-dot-enter {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.4);
+  }
+}
+/* A window opens: on wide screens it grows, on a phone it slides up. */
+@keyframes dtf-modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(.9);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dtf-modal-slide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
 /* The dark layer under the search and modals. */
 @keyframes dtf-underlay-enter {
   0% {

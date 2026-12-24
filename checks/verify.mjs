@@ -66,7 +66,7 @@ if (failed.length) {
   console.log('\nFirst failures (all are in reports/verify.json):');
   for (const r of failed.slice(0, 12)) console.log(`  ${r.group} | ${r.check} | ${Object.values(r.where).join(' ')}\n      ${[r.failures[0]].map((f) => `${f.element ? `${f.element} ` : ''}${f.what}: expected ${short(f.expected)}, found ${short(f.actual)}`)}${r.failures.length > 1 ? ` (and ${r.failures.length - 1} more)` : ''}`);
 }
-function short(v) { const s = typeof v === 'string' ? v : JSON.stringify(v); return s.length > 90 ? `${s.slice(0, 90)}...` : s; }
+function short(v) { const s = typeof v === 'string' ? v : String(JSON.stringify(v)); return s.length > 90 ? `${s.slice(0, 90)}...` : s; }
 for (const n of notes) console.log(`\nNote: ${n}`);
 if (!base.complete) console.log(`\nPartial run (${Object.entries(args).map(([k, v]) => `--${k} ${v}`).join(' ')}): it does not show that the whole system passes.${tokensOnly ? ` "${args.theme}" is outside the scope of SPEC.md and has token values only.` : ''}`);
 console.log(`\n${passed ? 'PASS' : 'FAIL'}: ${Object.values(groups).reduce((n, g) => n + g.pass, 0)} passed, ${Object.values(groups).reduce((n, g) => n + g.fail, 0)} failed, in ${Math.round((Date.now() - t0) / 1000)} s`);

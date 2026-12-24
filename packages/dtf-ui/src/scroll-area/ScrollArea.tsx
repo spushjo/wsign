@@ -6,6 +6,9 @@ import './scroll-area.css';
 declare const ScrollTimeline: { new (options: { source: Element; axis: 'block' }): AnimationTimeline };
 const linked = typeof window !== 'undefined' && 'ScrollTimeline' in window;
 
+/** The site's bars start to fade 1118 to 1122 ms after the pointer's last move (baseline/motion/actions.json). A frame passes before the fade shows. */
+const HIDE_AFTER = 1100;
+
 interface Props {
   className?: string;
   style?: CSSProperties;
@@ -44,7 +47,7 @@ export function ScrollArea({ className, style, plain, barsShown = false, scrollT
     if (v.firstElementChild) seen.observe(v.firstElementChild);
     v.addEventListener('scroll', measure, { passive: true });
     let timer = 0;
-    const move = () => { setShown(true); clearTimeout(timer); timer = window.setTimeout(() => setShown(false), 1300); };
+    const move = () => { setShown(true); clearTimeout(timer); timer = window.setTimeout(() => setShown(false), HIDE_AFTER); };
     h.addEventListener('pointermove', move);
     return () => { seen.disconnect(); v.removeEventListener('scroll', measure); h.removeEventListener('pointermove', move); clearTimeout(timer); };
   }, [plain, scrollTop]);

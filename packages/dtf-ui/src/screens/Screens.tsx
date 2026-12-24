@@ -4,8 +4,8 @@ import { Article } from '../article/Article';
 import { CommentTree } from '../comment/Comment';
 import type { CommentData } from '../comment/Comment';
 import { Dropdown } from '../dropdown/Dropdown';
+import type { DropdownProps } from '../dropdown/Dropdown';
 import { IconButton } from '../icon-button/IconButton';
-import { ripple } from '../lib/ripple';
 import { useMediaQuery, useWide } from '../lib/useMediaQuery';
 import { LinkButton } from '../link-button/LinkButton';
 import { Navbar } from '../navbar/Navbar';
@@ -13,6 +13,7 @@ import { NewsWidget } from '../news-widget/NewsWidget';
 import type { NewsItem } from '../news-widget/NewsWidget';
 import { PostCard } from '../post-card/PostCard';
 import type { PostData } from '../post-card/PostCard';
+import type { MenuOption } from '../popover-menu/PopoverMenu';
 import { SkeletonContent } from '../skeleton/Skeleton';
 import { SubsiteCard } from '../subsite-card/SubsiteCard';
 import type { SubsiteData } from '../subsite-card/SubsiteCard';
@@ -24,7 +25,20 @@ import type { PageProps } from './Page';
 
 type Common = Omit<PageProps, 'children'>;
 
-const Sort = () => <Dropdown label={(toggle) => <IconButton icon="sort" className="dtf-ripple" onPointerDown={ripple('center')} onClick={toggle} />} />;
+/** Periods of the feed. The first is the day itself. */
+const periods = (day: string): MenuOption[] => [
+  { label: day, href: '/popular', selected: true }, { label: '24 часа', href: '/popular/day' }, { label: 'Неделя', href: '/popular/week' },
+  { label: 'Месяц', href: '/popular/month' }, { label: 'Год', href: '/popular/year' }, { label: 'Все время', href: '/popular/all' },
+];
+const topicOrders = ['Свежее', 'Популярное', 'Топ за месяц', 'Топ за год', 'Топ за всё время'];
+const commentOrders = ['Лучшие', 'Популярные', 'Последние'];
+
+const Sort = ({ options, onSelect }: Pick<DropdownProps, 'options' | 'onSelect'>) => <Dropdown align="right" options={options} onSelect={onSelect} label={(toggle) => <IconButton icon="sort" ripple onClick={toggle} />} />;
+/** One of several orders. The chosen one has the tick. */
+function useOrder(orders: string[], first: string) {
+  const [order, setOrder] = useState(first);
+  return { order, options: orders.map((label) => ({ label, selected: label === order })), onSelect: (o: MenuOption) => setOrder(o.label) };
+}
 
 /** Posts one under another. An advertisement loads after the first. */
 function Posts({ posts }: { posts: PostData[] }) {
@@ -48,7 +62,7 @@ function Feed({ posts, news, tabs, day }: Pick<FeedProps, 'posts' | 'news' | 'ta
     <div>
       {!wide && <div className="dtf-feed__banner"><AdSkeleton /></div>}
       <div className="dtf-feed-sorting">
-        {full ? <div className="dtf-feed-sorting__title"><Dropdown label={day} /></div> : <Navbar right={<Sort />}><Tabs tabs={tabs} active={tab} onSelect={(t) => setTab(t.label)} /></Navbar>}
+        {full ? <div className="dtf-feed-sorting__title"><Dropdown label={day} options={periods(day)} /></div> : <Navbar right={<Sort options={periods(day)} />}><Tabs tabs={tabs} active={tab} onSelect={(t) => setTab(t.label)} /></Navbar>}
       </div>
       <div className="dtf-feed__news"><NewsWidget items={news} underTabs={!full} /></div>
       <Posts posts={posts} />
@@ -71,13 +85,14 @@ export interface PostScreenProps extends Common { post: PostData; comments: Comm
 /** SCR-2 */
 export function PostScreen({ post, comments, moreComments, recommendations, ...page }: PostScreenProps) {
   const wide = useWide();
+  const { order, ...orders } = useOrder(commentOrders, 'Популярные');
   return (
     <Page {...page} write={false}>
       {!wide && <div className="dtf-feed__banner"><AdSkeleton /></div>}
       <Article post={post} />
       <div className="dtf-comments dtf-island" id="comments">
         <div className="dtf-comments__form"><CommentForm /></div>
-        <div className="dtf-comments__head"><Dropdown label="Популярные" /></div>
+        <div className="dtf-comments__head"><Dropdown label={order} {...orders} /></div>
         <CommentTree comments={comments} />
         <div className="dtf-comments__more"><LinkButton>{moreComments}</LinkButton><LinkButton fancy href="/plus/Show%20All">Раскрывать всегда</LinkButton></div>
       </div>
@@ -92,17 +107,20 @@ export function PostScreen({ post, comments, moreComments, recommendations, ...p
 export interface SubsiteScreenProps extends Common { subsite: SubsiteData; posts: PostData[] }
 
 /** SCR-3 */
-export const SubsiteScreen = ({ subsite, posts, ...page }: SubsiteScreenProps) => (
-  <Page {...page}>
-    <div className="dtf-column">
-      <SubsiteCard subsite={subsite} />
-      <div>
-        <Navbar right={<Sort />}><Tabs tabs={[{ label: 'Посты', href: '#' }]} active="Посты" /></Navbar>
-        <Posts posts={posts} />
+export function SubsiteScreen({ subsite, posts, ...page }: SubsiteScreenProps) {
+  const { options, onSelect } = useOrder(topicOrders, 'Популярное');
+  return (
+    <Page {...page}>
+      <div className="dtf-column">
+        <SubsiteCard subsite={subsite} />
+        <div>
+          <Navbar right={<Sort options={options} onSelect={onSelect} />}><Tabs tabs={[{ label: 'Посты', href: '#' }]} active="Посты" /></Navbar>
+          <Posts posts={posts} />
+        </div>
       </div>
-    </div>
-  </Page>
-);
+    </Page>
+  );
+}
 
 /** SCR-6 */
 export function EditorScreen(props: FeedProps) {

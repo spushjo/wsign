@@ -6,8 +6,8 @@ const meta: Meta<typeof Alert> = { title: 'alert', component: Alert };
 export default meta;
 type Story = StoryObj<typeof Alert>;
 
-export const success_default: Story = { args: { type: 'success', children: 'Ссылка скопирована', style: { marginBottom: 24 } } };
-export const success_close_hover: Story = { args: { type: 'success', children: 'Ссылка скопирована', style: { marginBottom: 24 } } };
+export const success_default: Story = { args: { type: 'success', children: 'Ссылка скопирована' } };
+export const success_close_hover: Story = { args: { type: 'success', children: 'Ссылка скопирована' } };
 export const success_with_button_default: Story = { args: { type: 'success', children: 'Пост удалён', action: { label: 'Отменить' } } };
 export const error_default: Story = { args: { type: 'error', children: 'Не удалось сохранить' } };
 export const warning_default: Story = { args: { type: 'warning', children: 'Проверьте соединение' } };

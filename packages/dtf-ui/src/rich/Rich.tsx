@@ -1,4 +1,5 @@
 import { createElement } from 'react';
+import './rich.css';
 
 /** Text with links and accents, as an editor stores it. */
 export type RichNode = string | { tag: string; href?: string; children?: RichNode[] };
@@ -11,7 +12,7 @@ export function Rich({ nodes }: { nodes: RichNode[] }) {
       {nodes.map((n, i) => {
         if (typeof n === 'string') return n;
         const tag = allowed.has(n.tag) ? n.tag : 'span';
-        return createElement(tag, { key: i, href: n.href }, n.children && <Rich nodes={n.children} />);
+        return createElement(tag, { key: i, href: n.href, className: tag === 'a' ? 'dtf-rich-link' : undefined }, n.children && <Rich nodes={n.children} />);
       })}
     </>
   );

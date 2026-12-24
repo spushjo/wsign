@@ -46,6 +46,8 @@ These are pairs of tokens. The pairs that Button uses are listed in `docs/A11Y-G
 - Search field: `theme-color-search-field-border` is `none` in light. `none` isn't a colour, so the whole border declaration is dropped in that mode.
 - Modal with steps: after the browser's Back, the back button still shows on the first step. After the modal's own back button it doesn't. An address opened directly on the second step shows no back button at all.
 - Scroll area: the recording has the thumb at the top even where the content is scrolled. The site ties the thumb to the scrolling with an animation, and the recorder ended all animations before it measured. Ours is built so that ending the animation also returns the thumb to rest. In normal use it follows the scrolling.
+- Menus and modals stay open when Esc is pressed. Only a click elsewhere closes them. The search does close on Esc.
+- A menu moves as it closes, but a modal is gone at once.
 - The site draws the eyes icon in the tab bar at 24px and the others at 28px.
 - The tab bar marks nothing as active on a post or a topic page (SCR-2 and SCR-3).
 - The title of the statistics modal says 47K at one width and 48K at another, and other counters differ too. The site was opened anew for each width. Our stories choose the content by the width of the window when they open.

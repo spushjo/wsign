@@ -1,10 +1,11 @@
 import { useId, useState } from 'react';
-import type { MouseEvent, ReactNode } from 'react';
+import type { MouseEvent, ReactNode, Ref } from 'react';
 import { Drawing } from '../drawing/Drawing';
 import { Icon } from '../Icon';
 import type { IconName } from '../icons';
 import { cx } from '../lib/cx';
 import { ripple as startRipple } from '../lib/ripple';
+import { usePresence } from '../lib/usePresence';
 import { Media } from '../media/Media';
 import type { MediaData } from '../media/Media';
 import { ScrollArea } from '../scroll-area/ScrollArea';
@@ -59,7 +60,7 @@ export function NavItem({ label, href, icon, drawing, avatar, picture, grey, ext
   return href === undefined ? <button type="button" {...common}>{content}</button> : <a href={href} target={external ? '_blank' : undefined} {...common}>{content}</a>;
 }
 
-export const NavList = ({ id, children }: { id?: string; children: ReactNode }) => <div id={id} className="dtf-nav-list">{children}</div>;
+export const NavList = ({ id, className, listRef, children }: { id?: string; className?: string; listRef?: Ref<HTMLDivElement>; children: ReactNode }) => <div ref={listRef} id={id} className={cx('dtf-nav-list', className)}>{children}</div>;
 
 export interface NavSectionProps {
   /** Without it the section can't be folded. */
@@ -79,10 +80,11 @@ export function SectionHeader({ title, open, controls, onClick, component }: { t
 }
 export function NavSection({ title, open = true, onToggle, children }: NavSectionProps) {
   const id = useId();
+  const { ref, present, phase } = usePresence<HTMLDivElement>(open);
   return (
     <div className="dtf-nav-section">
       {title && <SectionHeader title={title} open={open} controls={id} onClick={onToggle} />}
-      {open && <NavList id={id}>{children}</NavList>}
+      {present && <NavList id={id} listRef={ref} className={phase && `dtf-nav-list_${phase}`}>{children}</NavList>}
     </div>
   );
 }
@@ -110,15 +112,14 @@ export interface SidebarNavigationProps {
   /** Titles of the sections that are folded at first. */
   folded?: string[];
   onSelect?: (item: NavItemData, e: MouseEvent<HTMLElement>) => void;
-  barsShown?: boolean;
 }
 
 /** The left column. Hidden below 925px. */
-export function SidebarNavigation({ sections, folded: foldedAtFirst = [], onSelect, barsShown }: SidebarNavigationProps) {
+export function SidebarNavigation({ sections, folded: foldedAtFirst = [], onSelect }: SidebarNavigationProps) {
   const [folded, setFolded] = useState(foldedAtFirst);
   return (
     <div className="dtf-sidebar" data-component="sidebar-navigation">
-      <ScrollArea className="dtf-sidebar__scroll" barsShown={barsShown}>
+      <ScrollArea className="dtf-sidebar__scroll">
         <div className="dtf-sidebar__sections dtf-sidebar-item">
           {sections.map(({ title, items }, n) => (
             <NavSection key={title ?? n} title={title} open={!title || !folded.includes(title)} onToggle={() => title && setFolded((f) => (f.includes(title) ? f.filter((x) => x !== title) : [...f, title]))}>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AdSlot } from '../ad-slot/AdSlot';
 import { Button } from '../button/Button';
@@ -7,7 +7,7 @@ import { Icon } from '../Icon';
 import '../dropdown/dropdown.css';
 import { IconButton } from '../icon-button/IconButton';
 import { cx } from '../lib/cx';
-import { ripple } from '../lib/ripple';
+import { useMenu } from '../lib/useMenu';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { Media } from '../media/Media';
 import type { MediaData } from '../media/Media';
@@ -17,33 +17,16 @@ import { NavItem, NavSection } from '../sidebar-navigation/SidebarNavigation';
 import type { NavItemData } from '../sidebar-navigation/SidebarNavigation';
 import './header.css';
 
-/** A menu that opens from a button. A press outside it and Esc close it. */
-function useMenu(openAtFirst = false) {
-  const [open, setOpen] = useState(openAtFirst);
-  // Only a menu that the person opens moves as it appears.
-  const [moves, setMoves] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const press = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('pointerdown', press);
-    document.addEventListener('keydown', key);
-    return () => { document.removeEventListener('pointerdown', press); document.removeEventListener('keydown', key); };
-  }, [open]);
-  return { open, toggle: () => { setMoves(true); setOpen((o) => !o); }, root, surface: cx('dtf-island', moves && 'dtf-surface_opening') };
-}
-
 /** Notifications. The account that was recorded has none. */
 export function Bell({ openAtFirst, component }: { openAtFirst?: boolean; component?: string }) {
-  const { open, toggle, root, surface } = useMenu(openAtFirst);
+  const { open, present, toggle, root, surface } = useMenu(openAtFirst);
   return (
     <div className="dtf-bell" ref={root} data-component={component}>
       <button className={cx('dtf-bell__button', open && 'dtf-bell__button_active')} onClick={toggle}><Icon name="bell" size={24} className="dtf-bell__icon" /></button>
-      {open && (
-        <div className={cx('dtf-bell__popover', surface)}>
+      {present && (
+        <div ref={surface.ref} className={cx('dtf-bell__popover dtf-island', surface.className)}>
           <div className="dtf-notifications dtf-island">
-            <Navbar title="Уведомления" className="dtf-notifications__navbar" right={<div className="dtf-dropdown"><IconButton icon="dots" look="filled" className="dtf-ripple" onPointerDown={ripple('center')} /></div>} />
+            <Navbar title="Уведомления" className="dtf-notifications__navbar" right={<div className="dtf-dropdown"><IconButton icon="dots" look="filled" ripple /></div>} />
             <div className="dtf-notifications__body dtf-island">
               <div className="dtf-notifications__empty">
                 <div>Уведомлений пока нет</div>
@@ -73,15 +56,15 @@ export interface Account {
 }
 
 export function AccountButton({ account, openAtFirst, component }: { account: Account; openAtFirst?: boolean; component?: string }) {
-  const { open, toggle, root, surface } = useMenu(openAtFirst);
+  const { present, toggle, root, surface } = useMenu(openAtFirst);
   return (
     <div className="dtf-account" ref={root} data-component={component}>
       <div className="dtf-account__button" onClick={toggle}>
         <Media {...account.avatar} />
         <Icon name="chevron_down" size={20} className="dtf-account__arrow" />
       </div>
-      {open && (
-        <div className={cx('dtf-account__menu', surface)}>
+      {present && (
+        <div ref={surface.ref} className={cx('dtf-account__menu dtf-island', surface.className)}>
           <div className="dtf-account__title">Мой профиль</div>
           <div className="dtf-user-card">
             <a className="dtf-user-card__link" href={account.href} />
@@ -144,7 +127,7 @@ export function Header({ account, onBack, search, onLogin }: HeaderProps) {
             {full && <AdSlot />}
           </div>
           <div className="dtf-header__main">
-            {onBack && <Button size="l" type="transparent" icon="chevron_left_big" circle className="dtf-header__back dtf-ripple" onPointerDown={ripple('center')} onClick={onBack} />}
+            {onBack && <Button size="l" type="transparent" icon="chevron_left_big" circle ripple className="dtf-header__back" onClick={onBack} />}
             {searching && canSearch && search!(() => setSearching(false))}
           </div>
           <div className="dtf-header__right">

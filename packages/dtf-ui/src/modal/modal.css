@@ -104,26 +104,6 @@
     animation: none;
   }
 }
-@keyframes dtf-modal-enter {
-  0% {
-    opacity: 0;
-    transform: scale(.9);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes dtf-modal-slide {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 100%, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateZ(0);
-  }
-}
 /* From step to step: the window changes its size and the content slides by 150px. */
 :root[data-modal-transition] {
   --modal-slide-distance: 150px;

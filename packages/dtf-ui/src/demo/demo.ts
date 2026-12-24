@@ -23,7 +23,7 @@ export const demo = {
   media: (key: string) => get<MediaData>(key as keyof typeof content),
   post: (v: string) => get<PostData>(`post-card/${v}` as keyof typeof content),
   comment: (v: string) => get<CommentData>(`comment/${v}` as keyof typeof content),
-  reactions: () => get<ReactionData[]>('reactions/row'),
+  reactions: (v = 'row') => get<ReactionData[]>(`reactions/${v}` as keyof typeof content),
   reaction: (v: string) => get<ReactionData>(`reactions/${v}` as keyof typeof content),
   news: () => get<NewsItem[]>('news-widget'),
   subsite: (v: string) => get<SubsiteData>(`subsite-card/${v}` as keyof typeof content),

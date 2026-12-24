@@ -99,7 +99,7 @@ async function menuAction(t, { open, site, texts, exact, tick }) {
   const got = words(o.appears);
   if (!hasAll(got, texts)) return [fail('menu after a click', texts.join(', '), got.length ? got.join(', ').slice(0, 300) : 'nothing opens')];
   if (exact && got.join('|') !== texts.join('|')) out.push(fail('options', texts.join(', '), got.join(', ')));
-  if (tick) { const at = o.appears.findIndex((x) => x.startsWith('icon ')); const marked = at < 0 ? 'none' : o.appears[at - 1]; if (marked !== tick) out.push(fail('option with the tick', tick, marked)); }
+  if (tick) { const at = o.appears.indexOf('icon tick'); const marked = at < 0 ? 'none' : o.appears[at - 1]; if (marked !== tick) out.push(fail('option with the tick', tick, marked)); }
   out.push(...compareMoves(site.opens.moves, o.moves, { what: 'movement, opening' }));
   const open_ = async () => hasAll(words(appeared(o.before, await t.inView())), texts);
   await t.page.keyboard.press('Escape'); await pause(400); await finishMoves(t.page);

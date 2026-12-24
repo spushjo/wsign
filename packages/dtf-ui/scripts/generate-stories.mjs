@@ -40,6 +40,10 @@ for (const size of ['s', 'm', 'l', 'xl']) {
   };
   buttons.push(...cross(Object.fromEntries(Object.entries(options).map(([o, a]) => [`size-${size}_type-primary_${o}`, { size, type: 'primary', ...a }])), { default: {} }));
 }
+buttons.push(...cross({
+  'size-l_type-glass_circle': { size: 'l', type: 'glass', icon: 'arrow_right', circle: true },
+  'size-xl_type-secondary_circle': { size: 'xl', type: 'secondary', icon: 'pen', circle: true },
+}, { default: {}, hover: {}, pressed: {} }));
 write('button', 'Button', 'button/Button', buttons);
 
 // IconButton
@@ -49,7 +53,7 @@ write('icon-button', 'IconButton', 'icon-button/IconButton', [
     default: dots, active: { ...dots, look: 'active' }, attention: { ...dots, attention: true }, filled: { ...dots, look: 'filled' }, glass: { ...dots, look: 'glass' },
     negative: { ...dots, look: 'negative' }, 'fixed-40': { ...dots, size: 40 }, 'icon-16': { ...dots, iconSize: 16 },
   }, pointer),
-  ...cross({ 'on-site_feed-sorting': { icon: 'sort', className: 'dtf-ripple' } }, { default: {}, hover: {}, pressed: {} }),
+  ...cross({ 'on-site_feed-sorting': { icon: 'sort', ripple: true } }, { default: {}, hover: {}, pressed: {} }),
 ]);
 
 // LinkButton
@@ -98,10 +102,9 @@ write('checkbox', 'Checkbox', 'choice/Choice', cross({ off: show, on: { ...show,
 write('radio', 'Radio', 'choice/Choice', cross({ off: show, on: { ...show, defaultChecked: true } }, { ...choice, focus: {} }));
 
 // Alert
-// The first two were recorded in the page's stack of alerts, which spaces them.
-const stacked = { type: 'success', children: 'Ссылка скопирована', style: { marginBottom: 24 } };
+const copied = { type: 'success', children: 'Ссылка скопирована' };
 write('alert', 'Alert', 'alert/Alert', [
-  ['success_default', stacked], ['success_close-hover', stacked],
+  ['success_default', copied], ['success_close-hover', copied],
   ['success_with-button_default', { type: 'success', children: 'Пост удалён', action: { label: 'Отменить' } }],
   ['error_default', { type: 'error', children: 'Не удалось сохранить' }], ['warning_default', { type: 'warning', children: 'Проверьте соединение' }],
 ]);

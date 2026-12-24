@@ -14,6 +14,9 @@ const test = (id, what, demo, run, width = 1440) => tests.push({ id, what, demo,
 const same = (actual, expected, what) => { if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`${what}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`); };
 const said = (p) => p.evaluate(() => window.said);
 const outside = (p) => p.click('#outside');
+/** Waits until `count` elements are left: menus and sections go when their movement ends. */
+const left = (p, selector, count) => p.waitForFunction(([s, n]) => document.querySelectorAll(s).length === n, [selector, count], { timeout: 2000 }).catch(() => { throw new Error(`${selector}: ${count} expected`); });
+const moving = (p) => p.evaluate(() => document.getAnimations().map((a) => a.animationName).filter(Boolean));
 const address = (p) => new URL(p.url()).searchParams.get('modal');
 /** The page follows links only after the test has seen where they lead. */
 const leadsTo = async (p, link) => { const to = await p.locator(link).first().getAttribute('href'); if (!to) throw new Error(`${link} has no address`); await p.evaluate(() => document.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); window.said.push(a.getAttribute('href')); } })); await p.locator(link).first().click(); same(await said(p), [to], 'followed'); };
@@ -35,13 +38,20 @@ test('CMP-06', 'opens, selects, closes', 'select', async (p) => {
 });
 test('CMP-07', 'toggles', 'checkbox', async (p) => { const on = () => p.locator('input').isChecked(); await p.click('label'); same(await on(), true, 'on'); await p.click('label'); same(await on(), false, 'off'); });
 test('CMP-08', 'one choice per group', 'radio', async (p) => { const on = () => p.locator('input').evaluateAll((all) => all.map((e) => e.checked)); await p.locator('label').nth(0).click(); same(await on(), [true, false], 'first'); await p.locator('label').nth(1).click(); same(await on(), [false, true], 'second'); });
-test('CMP-10', 'opens; closes on outside click', 'dropdown', async (p) => {
-  const lists = () => p.locator('.dtf-popover').count(); await p.click('.dtf-dropdown__label'); same(await lists(), 1, 'menus after opening'); await outside(p); same(await lists(), 0, 'menus after a click outside');
-  await p.click('.dtf-dropdown__label'); await p.getByText('Неделя').click(); same(await said(p), ['Неделя'], 'chosen'); same(await lists(), 0, 'menus after choosing');
+test('CMP-10', 'opens; Esc leaves it open; closes on outside click, with a movement', 'dropdown', async (p) => {
+  const lists = () => p.locator('.dtf-popover').count(); await p.click('.dtf-dropdown__label'); same(await lists(), 1, 'menus after opening'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); same(await lists(), 1, 'menus after Esc');
+  await outside(p); same((await moving(p)).includes('dtf-toggle-leave'), true, 'closing moves'); await left(p, '.dtf-popover', 0);
+  await p.click('.dtf-dropdown__label'); await p.getByText('Неделя').click(); same(await said(p), ['Неделя'], 'chosen'); await left(p, '.dtf-popover', 0);
 });
+test('CMP-10', 'the button closes the menu, and opens it again while it is still closing', 'dropdown', async (p) => {
+  await p.click('.dtf-dropdown__label'); await p.click('.dtf-dropdown__label'); await left(p, '.dtf-popover', 0);
+  await p.evaluate(() => { const b = document.querySelector('.dtf-dropdown__label'); b.click(); setTimeout(() => b.click(), 60); setTimeout(() => b.click(), 100); }); await p.waitForTimeout(600); same(await p.locator('.dtf-popover').count(), 1, 'menus');
+});
+test('CMP-10', 'with reduced motion the menu goes at once', 'dropdown', async (p) => { await p.emulateMedia({ reducedMotion: 'reduce' }); await p.click('.dtf-dropdown__label'); await outside(p); same(await p.locator('.dtf-popover').count(), 0, 'menus'); });
+test('CMP-10', 'an option gives way each time it is chosen', 'menu', async (p) => { for (const n of [1, 2]) { await p.getByText('Сегодня').click(); same((await moving(p)).includes('dtf-menu-item-press'), true, `press ${n}`); await p.waitForTimeout(300); } });
 test('CMP-11', 'opens and closes', 'modal', async (p) => {
   const open = () => p.locator('.dtf-modal').count(); same(await open(), 0, 'at first'); await p.click('#show'); same(await open(), 1, 'opened'); await p.click('.dtf-modal__close'); same(await open(), 0, 'after the cross');
-  await p.click('#show'); await p.mouse.click(5, 5); same(await open(), 0, 'after a click on the overlay'); await p.click('#show'); await p.keyboard.press('Escape'); same(await open(), 0, 'after Esc');
+  await p.click('#show'); await p.mouse.click(5, 5); same(await open(), 0, 'after a click on the overlay'); await p.click('#show'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); same(await open(), 1, 'after Esc');
 });
 const next = async (p) => { await p.getByText('У меня есть промокод').click(); await p.waitForFunction(() => location.search.includes('promocode')); };
 const state = async (p) => { await p.waitForFunction(() => !document.documentElement.dataset.modalTransition); return { address: address(p), back: await p.locator('.dtf-modal__back').count(), open: await p.locator('.dtf-modal').count() }; };
@@ -65,6 +75,12 @@ test('CMP-15', 'toggles; count updates', 'reactions', async (p) => {
   const first = () => p.locator('.dtf-reaction').first().evaluate((e) => [e.classList.contains('dtf-reaction_active'), [...e.querySelectorAll('.dtf-counter__value')].map((d) => d.textContent).join('')]);
   const [, count] = await first(); await p.locator('.dtf-reaction').first().click(); same(await first(), [true, String(Number(count) + 1)], 'chosen'); await p.locator('.dtf-reaction').first().click(); same(await first(), [false, count], 'taken back');
 });
+test('CMP-15', 'one reaction per reader; one that falls to 0 disappears', 'reactions', async (p) => {
+  const row = () => p.locator('.dtf-reactions__line .dtf-reaction').evaluateAll((all) => all.slice(0, 2).map((e) => [e.classList.contains('dtf-reaction_active'), Number([...e.querySelectorAll('.dtf-counter__value')].map((d) => d.textContent).join(''))]));
+  const [[, a], [, b]] = await row(); const at = (n) => p.locator('.dtf-reaction').nth(n).click();
+  await at(0); await at(1); same(await row(), [[false, a], [true, b + 1]], 'after choosing the second'); await at(1); same(await row(), [[false, a], [false, b]], 'after taking it back');
+});
+test('CMP-15', 'the only reaction of its kind goes when it is taken back', 'last-reaction', async (p) => { const n = () => p.locator('.dtf-reactions__line .dtf-reaction').count(); same(await n(), 2, 'at first'); await p.locator('.dtf-reaction').nth(1).click(); same(await n(), 1, 'after'); });
 test('CMP-16', 'links', 'post', (p) => leadsTo(p, '.dtf-post-title a'));
 test('CMP-16', 'bookmark and reactions toggle', 'post', async (p) => {
   const b = p.getByTitle('Добавить в закладки'); const on = () => b.evaluate((e) => e.classList.contains('dtf-footer-button_active')); await b.click(); same(await on(), true, 'bookmarked'); await b.click(); same(await on(), false, 'bookmark removed');
@@ -80,8 +96,13 @@ test('CMP-19', 'subscribes, then turns notifications on and off', 'subsite', asy
   await p.getByRole('button', { name: 'Подписаться' }).click(); same(await p.getByRole('button', { name: 'Подписаться' }).count(), 0, 'buttons to subscribe');
   const icon = () => p.locator('.dtf-subsite__buttons use').first().getAttribute('href').then((h) => h.split('sprite-')[1]); same(await icon(), 'bell_strike', 'icon'); await p.locator('.dtf-subsite__buttons button').first().click(); same(await icon(), 'bell', 'icon');
 });
+test('CMP-19', 'the menu unsubscribes', 'subsite', async (p) => {
+  const dots = p.locator('.dtf-subsite__buttons button').last(); const options = () => p.locator('.dtf-menu-item').allTextContents(); const subscribe = p.getByRole('button', { name: 'Подписаться' });
+  await dots.click(); same(await options(), ['Скрыть'], 'options, not subscribed'); await outside(p); await left(p, '.dtf-popover', 0);
+  await subscribe.click(); await dots.click(); same(await options(), ['Отписаться', 'Скрыть'], 'options, subscribed'); await p.getByText('Отписаться').click(); same(await subscribe.count(), 1, 'buttons to subscribe'); await left(p, '.dtf-popover', 0);
+});
 test('CMP-20', 'menu opens and closes; the bar stays while the page scrolls', 'header', async (p) => {
-  const n = () => p.locator('.dtf-account__menu').count(); await p.locator('.dtf-account__button').first().click(); same(await n(), 1, 'menus'); await outside(p); same(await n(), 0, 'menus after a click outside');
+  const n = () => p.locator('.dtf-account__menu').count(); await p.locator('.dtf-account__button').first().click(); same(await n(), 1, 'menus'); await outside(p); await left(p, '.dtf-account__menu', 0);
   await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(400); same(await p.locator('.dtf-bar_top').evaluate((e) => [e.getBoundingClientRect().top, scrollY]), [0, 1500], 'place');
 });
 test('CMP-21', 'links', 'sidebar', (p) => leadsTo(p, 'a.dtf-nav-item'));
@@ -89,6 +110,12 @@ test('CMP-21', 'sections expand', 'sidebar', async (p) => {
   const h = p.locator('.dtf-nav-header').first(); const height = () => p.locator('.dtf-scroll__view > *').first().evaluate((e) => e.scrollHeight); const before = await height();
   await h.click(); await p.waitForTimeout(500); const changed = await height(); if (changed === before) throw new Error('nothing changed'); await h.click(); await p.waitForTimeout(500); same(await height(), before, 'height');
 });
+test('CMP-21', 'a folded section is gone from the page', 'sidebar', async (p) => { const h = p.locator('.dtf-nav-header').first(); const all = await p.locator('.dtf-nav-list').count(); await h.click(); same((await moving(p)).includes('dtf-nav-fold'), true, 'folding moves'); await left(p, '.dtf-nav-list', all - 1); same(await h.getAttribute('aria-expanded'), 'false', 'aria-expanded'); await h.click(); await left(p, '.dtf-nav-list', all); });
+test('CMP-22', 'bounces as soon as it is touched', 'tab-bar', async (p) => { await p.locator('.dtf-tab-bar__item').nth(1).hover(); await p.mouse.down(); const names = await moving(p); same(['dtf-tab-bar-bounce', 'dtf-tab-icon-bounce', 'dtf-ripple'].filter((n) => !names.includes(n)), [], 'movements that are missing'); await p.waitForTimeout(500); same((await moving(p)).length, 0, 'left over'); await p.mouse.up(); }, 390);
+test('CMP-22', 'the ripple is gone as soon as it ends, also when it is cut short', 'tab-bar', async (p) => {
+  const n = () => p.locator('.dtf-ripple__circle').count(); const ends = (how) => p.evaluate(async (how) => { const c = document.querySelector('.dtf-ripple__circle'); for (const a of c.getAnimations()) a[how](); await new Promise((r) => setTimeout(r)); return document.querySelectorAll('.dtf-ripple__circle').length; }, how);
+  await p.locator('.dtf-tab-bar__item').nth(1).hover(); for (const how of ['finish', 'cancel']) { await p.mouse.down(); same(await n(), 1, 'circles while pressed'); same(await ends(how), 0, `circles after ${how}`); await p.mouse.up(); }
+}, 390);
 test('CMP-22', 'switches the active item', 'tab-bar', async (p) => { await p.locator('.dtf-tab-bar__item').nth(1).click(); same(await p.locator('.dtf-tab-bar__item').evaluateAll((all) => all.map((e) => e.classList.contains('dtf-tab-bar__item_active'))), [false, true], 'active'); }, 390);
 const panel = (p) => p.locator('.dtf-search').count();
 test('CMP-23', 'opens from the button and with Ctrl+K; closes on Esc and outside click', 'header', async (p) => {

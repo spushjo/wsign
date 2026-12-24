@@ -4,6 +4,7 @@
   align-items: flex-start;
   gap: 10px;
   width: 100%;
+  margin-bottom: 24px;
   padding: 10px;
   border-radius: 22px;
   background-color: var(--theme-color-popover-background);

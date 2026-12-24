@@ -40,6 +40,20 @@
 .dtf-tab-bar__item_bouncing .dtf-tab-bar__icon {
   animation: dtf-tab-icon-bounce .3s cubic-bezier(.72, -.22, .23, .78);
 }
+.dtf-tab-bar_bouncing {
+  animation: dtf-tab-bar-bounce .3s cubic-bezier(.48, -.27, .43, 1.15);
+}
+@keyframes dtf-tab-bar-bounce {
+  0% {
+    transform: scale(.98);
+  }
+  50% {
+    transform: scale(1.034);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 @keyframes dtf-tab-icon-bounce {
   0% {
     transform: scale(.86);

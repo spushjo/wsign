@@ -34,6 +34,12 @@ for (const size of SIZES) {
   probe('button', `size-${size}_type-primary_truncated`, BTN, { default: { html: button(size, 'primary', { mods: ['button--truncated'], text: '<span class="button__label">Очень длинная подпись кнопки, которая не помещается</span>' }) } }, { width: 200 });
 }
 
+// Combinations the site uses that the loop above doesn't have: the arrows of a post's gallery and the write button at 390 px.
+for (const [size, type, ic] of [['l', 'glass', 'arrow_right'], ['xl', 'secondary', 'pen']]) {
+  const html = button(size, type, { mods: ['button--icon-only', 'button--circle'], ic, text: '' });
+  probe('button', `size-${size}_type-${type}_circle`, BTN, { default: { html }, hover: { html, act: 'hover' }, pressed: { html, act: 'press' } }, { bg: type === 'glass' ? MEDIA : undefined });
+}
+
 // CMP-02 IconButton
 const ib = (mods = [], { size = 24, fixed, disabled } = {}) => `<button class="${['icon-button', ...mods, fixed && 'icon-button--fixed'].filter(Boolean).join(' ')}"${fixed ? ` style="width: ${fixed}px; height: ${fixed}px;"` : ''}${disabled ? ' disabled' : ''} type="button">${icon('dots', size)}</button>`;
 const IB = 'IconButton render function: props iconSize (default 24), buttonSize, isActive, isNeedAttention, filled, glass, isNegative, disabled';
@@ -119,7 +125,7 @@ site('modal', 'steps_second', 'modal-step-2', '.modal-overlay', { open: {}, 'bac
 // CMP-12 Alert
 const alert = (ic, text, btn) => `<div class="alert">${icon(ic, 24, 'alert__icon')}<p class="alert__text">${text}</p>${btn ? '<button class="link-button link-button--small alert__button">Отменить</button>' : `<button class="xyOaXyd- mKGpm5HX alert__close">${icon('cross', 16)}</button>`}</div>`;
 site('alert', 'success', 'alert', '.alert', { default: {}, 'close-hover': { act: 'hover', target: '.alert__close' } }, { widths: ALL });
-for (const [v, ic, text, btn] of [['error', 'circle_cross', 'Не удалось сохранить'], ['warning', 'circle_attention', 'Проверьте соединение'], ['success_with-button', 'circle_tick', 'Пост удалён', true]]) probe('alert', v, 'Alert render function: Success, Error and Warning differ only in the icon', { default: { html: alert(ic, text, btn) } }, { width: 320, bare: true });
+for (const [v, ic, text, btn] of [['error', 'circle_cross', 'Не удалось сохранить'], ['warning', 'circle_attention', 'Проверьте соединение'], ['success_with-button', 'circle_tick', 'Пост удалён', true]]) probe('alert', v, 'Alert render function: Success, Error and Warning differ only in the icon. It stands in the list the site puts alerts in, which gives it its margin', { default: { html: `<div class="alerts-container__list">${alert(ic, text, btn)}</div>` } }, { width: 320, root: '.alert', bare: true });
 
 // CMP-13 Skeleton
 site('skeleton', 'bar', 'home', '.skeleton-content .skeleton-bar', undefined, { widths: ALL });
@@ -143,6 +149,9 @@ site('reaction-item', 'with-count_selected', 'home', '.reactions-row__variable .
 site('reaction-item', 'add', 'home', '.reaction-item--icon-only', { ...POINTER }, { widths: ALL });
 site('reaction-item', 'add_expanded', 'reactions', '.reaction-item--icon-only.reaction-item--expanded, .reaction-item--expanded', { default: {} });
 site('reaction-item', 'row', 'home', '.content .reactions-row', { default: {} }, { widths: ALL });
+site('reaction-item', 'row_own-is-last', 'home', '.content .reactions-row', { default: {} }, { widths: ALL,
+  mutate: (r) => { const all = [...r.querySelectorAll('.reactions-row__variable .reaction-item')]; const one = all.findLast((e) => [...e.querySelectorAll(':scope > span > span')].map((d) => d.firstElementChild.textContent).join('') === '1'); all.forEach((e, i) => { if (i && e !== one) e.remove(); }); one.dataset.hidden = 'false'; one.classList.add('reaction-item--active'); [...r.querySelectorAll('.reactions-row__constant .reaction-item:not(.reaction-item--icon-only)')].forEach((e) => e.remove()); },
+  basis: 'Site element with two of its reactions. The second is the reader\'s own and the only one of its kind, so taking it back leaves 0' });
 
 // CMP-16 Post card
 const CARD = '.content.content--short';
@@ -183,6 +192,7 @@ site('comment', 'removed', 'post', ROOT, undefined, {
 // CMP-19 Subsite card
 site('subsite-card', 'not-subscribed', 'subsite', '.subsite-card', { default: {}, 'subscribe-hover': { act: 'hover', target: '.subsite-header-controls .button--type-primary' } }, { widths: ALL });
 site('subsite-card', 'preview_not-subscribed', 'subsite-preview', '.subsite-card--preview');
+site('subsite-card', 'preview_with-link', 'subsite-preview-link', '.subsite-card--preview', { default: {}, 'link-hover': { act: 'hover', target: '.subsite-card__description a' } });
 for (const [v, ic] of [['subscribed', 'bell_strike'], ['subscribed_notifications-on', 'bell']]) site('subsite-card', v, 'subsite', '.subsite-card', undefined, {
   widths: ALL, args: [`<button class="button button--size-m button--type-minimal button--icon-only button--rounded subscribe-bell" type="button">${icon(ic, 20)}</button>`],
   mutate: (r, [html]) => { r.querySelector('.subsite-header-controls .button--type-primary').outerHTML = html; }, basis: 'Site element with the button SubscribeButton renders when isSubscribed',

@@ -1,6 +1,6 @@
 {
  "note": "URL on the recorded page -> file in assets/. null: the recording has no such file, and the baseline shows the image as missing.",
- "manifestSha256": "5eb4e8fbe6680749af70629c5f8c9505d93f02724d8a6b79d0407f3f10f508dc",
+ "manifestSha256": "d6abe4862141be6bbefc9b7e32b4b4c09711ec72fe05f83513b1ca3ef449a95c",
  "urls": {
   "https://dtf.ru/__still/01261ea5888b55c7.png": {
    "sha": "01261ea5888b55c7aff2364600f49dc31867b41a85a73040ff443e7ef11e0589",
@@ -134,12 +134,25 @@
    "sha": "3fb38c5716ac5c2a3ed2ab446b2260f6518dd777ce194847ea4531caa62c7f42",
    "type": "image/svg+xml"
   },
-  "https://dtf.ru/assets/spritemap.7d041e8c.svg#sprite-badge_plus_static-view": null,
-  "https://dtf.ru/assets/spritemap.7d041e8c.svg#sprite-new_static-view": null,
+  "https://dtf.ru/assets/spritemap.7d041e8c.svg#sprite-badge_plus_static-view": {
+   "sha": "2b72539218f0d573d193c9e0493b85150478dd9e724adb23f8204cbe6e7a9e3c",
+   "type": "image/png",
+   "drawn": true
+  },
+  "https://dtf.ru/assets/spritemap.7d041e8c.svg#sprite-new_static-view": {
+   "sha": "3517f7750bc8bf2e37541182be77c0a2cd853cd69459decba9c1497224576a25",
+   "type": "image/png",
+   "drawn": true
+  },
+  "https://dtf.ru/assets/spritemap.7d041e8c.svg": {
+   "sha": "001a88bb23ddad1b0938416b87b8a8b827f0b4487a0e7f0351900a5a39d588f6",
+   "type": "image/svg+xml"
+  },
   "https://leonardo.osnova.io/008a7831-0ed0-5f56-9c23-f19947694efd/-/scale_crop/72x72/-/format/raw/": {
    "sha": "6ca83fe870f7ce7d1b9e70ad31384f1d21b8c4ca2899be18a55eccfca1d497cf",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/015adaff-898c-dc11-bf78-e4f10878db12/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/0230c307-82fb-5205-9b36-4d15b32c9aa8/-/scale_crop/592x/-/format/webp/": {
    "sha": "50236124b679c14350c901e778d1b977bb28a04f0f5866beefcdb8da9d398733",
    "type": "image/webp"
@@ -180,6 +193,10 @@
    "sha": "a136eea62541cace86b6724680c33d955f58894b87388a385e5a121dce53509f",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/0626025d-ed77-57eb-b452-050f1ea22908/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "3615d73de41479c1071042335cc6b035d9237f6779c74a1f698afab67e2debf1",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/0703ea73-45f5-5cc6-83aa-b0fdd881503d/-/scale_crop/72x72/-/format/webp/": {
    "sha": "37b4a562752a8bcb5177115261a4eeb1f9437d205030e52227b7aaf3e464c3ac",
    "type": "image/webp"
@@ -194,6 +211,10 @@
   },
   "https://leonardo.osnova.io/097c16c9-4459-5f8d-9da6-ce8e76831f3e/-/scale_crop/72x72/-/format/webp/": {
    "sha": "616fe3a01ee0a4ba35be3a06e695a6515f33509ae9c13b363eca800bb9513d81",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/09f1ad6e-0837-5b71-9435-1e6b16312677/-/scale_crop/700x/-/format/webp/": {
+   "sha": "75c3ca311838f5fb840d6d9437cc17bfeb3f1f89765cab784f6314f4864762be",
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/0a434691-df0d-544e-a0be-d640858a62ed/-/scale_crop/72x72/-/format/webp/": {
@@ -231,6 +252,10 @@
   "https://leonardo.osnova.io/0d857be0-89c8-5be7-a249-362169b87b17/-/scale_crop/72x72/-/format/png/": null,
   "https://leonardo.osnova.io/0edefb7f-bebf-5f78-8053-50c86d911452/-/scale_crop/592x/-/format/webp/": {
    "sha": "36c5c47809f0e8ba317289bf210ca6dabbcad15af9ae70742121308784fad3bb",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/0f0d1408-4641-6836-14e5-cfe9aa627df5/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "34afcd0646e66dc5abe266487a65f8f62719505b5396ec1443563be359ce5d9f",
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/0f3a998f-1441-5f0f-8a5b-549bbf170c65/-/scale_crop/72x72/-/format/png/": {
@@ -302,12 +327,20 @@
    "sha": "d871b46ee2ec042f83bcd3772da2eda39444b32be7af620d8a23f0aa9f557979",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/1bab25b2-c7f3-5493-9357-e157e0c411fa/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "31c8f563e1414f21d517eb6640a32ae3c88c03a75c9c5a6a66c472d903ed10f1",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/1bca33a5-ca1d-5247-ba6c-2f8e33ad6d22/-/scale_crop/72x72/-/format/png/": {
    "sha": "65af5b1f242df32740a9c168c49293de044a99976a2f65839054d5c4de89a749",
    "type": "image/png"
   },
   "https://leonardo.osnova.io/1bdc063d-2b70-54a5-a68b-996cc47c8ef4/-/scale_crop/72x72/-/format/webp/": {
    "sha": "b3c707cc0ddbb6eb5a7c280c70f597055f2ce1cdc4ba2e78e86c54cee056d183",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/1c00b5aa-00e4-5c78-a8ee-107725c1dcaf/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "28c2fcf18ce1e7014fa2a661d572044ac415681304fe6f2958775fb6cfd11617",
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/1c1f6948-3b3f-5e87-aa3c-f4e051948fee/-/scale_crop/72x72/-/format/png/": {
@@ -338,9 +371,19 @@
    "sha": "b04216ac5050c0c07df27317c11b8ce113c903bc41e8fd6a4dbcd4e431cd3fa4",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/213ca38c-5e4d-5a63-9af3-28b704ff05dd/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/216251a0-538f-59a6-b923-b2da0836db76/-/scale_crop/592x/-/format/webp/": null,
   "https://leonardo.osnova.io/2319b740-b96c-449b-a98a-1676cda2e507/-/scale_crop/72x72/-/format/webp/": {
    "sha": "245db54c3cb6a9d09dcc68d5ac6eaec5778f749f07640e2329a3f014ab54b670",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/2326695b-7854-ec61-fd6c-f57ea77f7690/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "1cd640b7b4b1ac327beb76651509de23d063f162b8391a3f77e4fc4705300e20",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/24139f48-cb04-547c-a932-75e156e44b11/-/scale_crop/72x72/-/format/webp/": null,
+  "https://leonardo.osnova.io/2556f43c-9828-69ec-6072-931fe2417175/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "49ab0ef364f788cb6de652af19b1ae1216ab6a856af95d7747d5d73fa9f2a840",
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/260f9f6d-445b-539b-94b6-eb2e8e8645f7/-/scale_crop/72x72/-/format/png/": {
@@ -418,6 +461,10 @@
    "sha": "83f2a87a6c8b6808e81c19f2066a207ec214cbac4f36d8682fd276f23444f61e",
    "type": "image/png"
   },
+  "https://leonardo.osnova.io/374772e8-b3b2-5b38-9d7f-a496cfd5efb2/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "ac2ab91eacd9bc92f1d6b11e0f847aadb577f384efaa2b5485ea6d5302a4d6bc",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/380803ca-c8a7-5cf8-becd-9ff210677c10/": {
    "sha": "c93fcdf0aba339e4f00bd3859b90dc305f514b999605690a0d104413e5693b61",
    "type": "image/jpeg"
@@ -459,6 +506,7 @@
    "sha": "72e38c8011a6c2750b1af5d1020b41cff26aaf13fdf20def3276b87c16b9c8fd",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/40e1547b-8b59-5da0-abdf-a28ea791c757/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/41bb91ac-441d-57ff-9a6d-5cc4a13f19f8/": {
    "sha": "42fb206e46acaabaf0cafd88589e541af0642a1b6f6289bfd8292a445d0c8e4e",
    "type": "image/png"
@@ -573,7 +621,12 @@
    "sha": "dd9ad20a47fbaa719fe8c132d301c983ebc668d12e387e0d4115290084cac3f6",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/5739cdc4-bd0d-922b-06d7-9be8c0ed48c9/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/577763a1-d3a0-5852-8859-b03df4d9520a/-/scale_crop/592x/-/format/webp/": null,
+  "https://leonardo.osnova.io/57d8e26b-c534-50cd-bdb3-bf5c3545019f/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "1610e4581d5541745067af0e72866ac9f9944e94d2ed3128bce08e7144a1331d",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/581b094d-e77b-5593-8cd6-01047807de6f/-/scale_crop/592x/-/format/webp/": {
    "sha": "cb974aa2ecef0100cf6b029fb220f02b2f296f6cf717e51bac587c9967670a26",
    "type": "image/webp"
@@ -586,6 +639,8 @@
    "sha": "a0308d99831891b57247e7c2e9fb23373432576c01ca4963ba17b1bee5d36ce3",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/5926fef6-af40-fa34-b5a8-676da7d70ab1/-/scale_crop/72x72/-/format/webp/": null,
+  "https://leonardo.osnova.io/5963a110-f955-5b3b-8e7d-f48cf17f8b9a/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/5971c884-a8dd-5dcd-97ba-960c3e659f4d/-/scale_crop/72x72/-/format/png/": {
    "sha": "08ce038302316c9da10b57801537194c0df2e42dfd9ab2e55aec92dea33e482f",
    "type": "image/png"
@@ -603,6 +658,7 @@
    "sha": "f4155038584b2eaa75d77186abebf2c2d417a0d75f4b44fa63edb248b24ee78e",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/5b91ab65-2710-5090-8d75-007a2014d236/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/5bfb4251-a993-5ebf-b38e-d10ab0f83f46/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/5c5ae038-4714-5c0b-ac86-1982d373627f/-/scale_crop/72x72/-/format/png/": {
    "sha": "14faa04c3ec3cbb2c7f2d32488e9cb2c8d316aafaf8c2ab158547290784e8c3c",
@@ -616,6 +672,7 @@
    "sha": "ebe244ec26975eaeb76b02cf9e83994b5b605e40c74a21e0f5701c32e2d680bf",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/5da16e66-fd80-d220-8778-c348e3f826bd/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/5eeb2e18-da68-5d24-a94b-e0d88c53277d/-/scale_crop/592x/-/format/webp/": {
    "sha": "66fde0ab72bc7bb1b8d42c6b2ab7604e4683ab2cde458606295be6ac822eaa08",
    "type": "image/webp"
@@ -645,14 +702,22 @@
    "sha": "4e8a3c4298c5ba0396bfd801f6ef1082612faf5e08678004a1715e5adac00b04",
    "type": "image/jpeg"
   },
+  "https://leonardo.osnova.io/63fc755a-a5f4-5cef-950a-407d5d92aefb/-/scale_crop/72x72/-/format/webp/": null,
+  "https://leonardo.osnova.io/6435da68-0121-bb0a-9b15-1c6a6b13e198/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/661e6773-1193-5fca-a557-539767b15275/-/scale_crop/700x/-/format/webp/": {
    "sha": "46a1945d2e487008c6b383549f61907d14795d2a7b5601fa260e78055e4f01b9",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/661f7423-4653-0c76-a1a2-e3871ab0e6e8/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/668ebaa8-dd20-5d05-9c27-64202a5930c3/-/scale_crop/592x/-/format/webp/": {
    "sha": "0b10d319227555fae6c255ac13218fa385e3fe53ab9208e81455532e5d3a2cdc",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/66c425f3-b46c-3749-21d0-9cfa2ac67cc8/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "48a48c8017f383097f16e61193110561a5db96c5a352004e7dd33485231cb221",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/685702b8-752b-57b8-b2c4-99664e6be259/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/69ab9083-4ba1-5c2e-bb04-7903eb0ad6aa/-/scale_crop/72x72/-/format/webp/": {
    "sha": "ead1b2b4ea47064a569e154a79b2b3817e6405d5ca9f2678be791e41abf9ce0e",
    "type": "image/webp"
@@ -698,6 +763,10 @@
    "sha": "6ab312f62463b86784a3e2aa5219c4b96291526d34140c9a05af3d175695d3a6",
    "type": "image/png"
   },
+  "https://leonardo.osnova.io/6fc2eb2e-d050-7bc1-f884-34721bdf353c/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "fb35ed78d6f8b5a8c18ebed40d1d8a874ed0748998408a092f25dfb9d139fd59",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/6ffaec75-df15-5948-bc59-d532aced9829/-/scale_crop/72x72/-/format/webp/": {
    "sha": "0e07f5246e4868df429faf80eb90e28b26ad35cc978ca513d3d80544ad70b3d5",
    "type": "image/webp"
@@ -709,6 +778,10 @@
   "https://leonardo.osnova.io/713dcfc4-1451-592a-9659-2d67b4fe7bf2/-/scale_crop/72x72/-/format/png/": {
    "sha": "fd9e9be72ccd41f3dbb69b3fec3bc9df35a85d9838f4d94095a31cfb63775046",
    "type": "image/png"
+  },
+  "https://leonardo.osnova.io/7159cd56-f70b-59a8-be12-c433632e1fbf/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "84e3674ba5a906d72e62894ed113e503cbeced5deed3c5f6bb39028d287d3514",
+   "type": "image/webp"
   },
   "https://leonardo.osnova.io/71d04ff5-ddb3-5e64-801f-9b053547d86a/-/scale_crop/72x72/-/format/png/": {
    "sha": "51d5f3725ad91f37095d1e1dd364a9845c029fa060fc843700795aa4e27724e3",
@@ -730,6 +803,7 @@
    "sha": "1f71b9837af581eda263f3b51915e446d3a40fb191533aa52827d51d9b5c709a",
    "type": "image/png"
   },
+  "https://leonardo.osnova.io/750524bf-f163-5cb5-8e35-1747b901b594/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/75ae035e-fd38-519a-8e9d-507d2925124a/-/scale_crop/72x72/-/format/png/": {
    "sha": "cbf9bdf678da5eb5568e5129affad0f503322f77f9727d2434169379d287a84c",
    "type": "image/png"
@@ -827,6 +901,14 @@
    "sha": "5e565653ac564be06e717791e421ac0c14e8f103be4ca9f61308a7e970bdccd4",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/8389688f-28d8-5aff-b79f-b40f49c4a9b1/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "794800c7340e3ca771abecf948e4930952572546849bda2af46ce081a584d7a5",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/85647b7e-6f04-fe18-1753-df18d1612e26/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "0682f5ac81d5127a7ce6fb7b7afd1ccd89c8b8977dd7edd639184ce4dd564998",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/858e2024-15a3-5962-97d3-fa51ae59b948/-/scale_crop/72x72/-/format/png/": {
    "sha": "680ae7a09aa41cbeb271f51a0a7b2ce97b104a1226ad5c17c868c9c71feaf3cc",
    "type": "image/png"
@@ -835,6 +917,7 @@
    "sha": "0c4e987b122da4e8349ad8587ad163b30e7c7923d817a5af929f809c624629fc",
    "type": "image/png"
   },
+  "https://leonardo.osnova.io/864dcf0b-5ed7-5429-aa02-4836a50b880e/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/875b00dd-dcab-569b-8ea6-27b2ac4adf48/-/scale_crop/72x72/-/format/webp/": {
    "sha": "537fc9fbb89fee88edcc4144ba4e69198efdd445838130df64ddc55e0f545b56",
    "type": "image/webp"
@@ -854,6 +937,10 @@
   "https://leonardo.osnova.io/88faa3a8-281d-5f0d-8e9f-bd23d541d33b/-/scale_crop/72x72/-/format/png/": {
    "sha": "aa74e6c7fba475650e6fe5e093ba2914bcc687ddabefd53ff390d6303a477e59",
    "type": "image/png"
+  },
+  "https://leonardo.osnova.io/8938cbd4-1d74-5131-a563-2b8ca074f93f/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "91b1f0412b41a709bfa48405c8ccc7b9905c9259667c8a6ac3f1983b5bf32b82",
+   "type": "image/webp"
   },
   "https://leonardo.osnova.io/89ee2e56-c2b7-5d51-a291-ab2869e2d1c4/-/scale_crop/592x/-/format/webp/": null,
   "https://leonardo.osnova.io/8aadf75b-8379-5594-88b0-c75335964842/-/scale_crop/72x72/-/format/png/": {
@@ -892,6 +979,7 @@
    "sha": "0ac7f12dfd74e1d48ba0c089cf42192a3b9d5c42c41b91eed84366f5fc49ae39",
    "type": "image/png"
   },
+  "https://leonardo.osnova.io/91e8f437-76c2-ffc6-c494-87f2b1681ddf/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/9368c0d2-e9e3-55c8-b633-c44c82095226/-/scale_crop/72x72/-/format/png/": {
    "sha": "39e501fd6d4f7fd0f7a466b1084d62838d130ce56d93a46cea72a75845fa2ffe",
    "type": "image/png"
@@ -958,9 +1046,17 @@
    "sha": "d7a9e5720d3593624cadd72ed6c2f7209fa63cb127c3bf04ba1ae07db1b68ec0",
    "type": "image/png"
   },
+  "https://leonardo.osnova.io/9d85bb20-267c-5b65-9ce1-eb11c9288733/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "ae4f5a863a2de018e46081e1f51f92b97ce22930b8ce3e180594291122fc2def",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/9e03e7f6-dd26-5c09-9cfe-0c82c7e61e8c/": {
    "sha": "6bf637e690438114b784dcdf57217ac06c700731c6ce971cd9d2c5dfdf0f0162",
    "type": "image/jpeg"
+  },
+  "https://leonardo.osnova.io/9e71f64c-f452-321b-e24b-901bd6b01757/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "5038777bc7a3f88da13d57a27dc1b14dd2230e49815a14c36971887d30f5e678",
+   "type": "image/webp"
   },
   "https://leonardo.osnova.io/9ec9f7fb-52b9-5156-93f2-3442bf7ed3a1/-/scale_crop/592x/-/format/webp/": {
    "sha": "9099aa3bebabf03523007aba5c50daf79ef66bd1df2f69b0d19a3f05aeb2ab33",
@@ -977,6 +1073,14 @@
   "https://leonardo.osnova.io/9f8563a2-76cf-5019-a89d-ac2f06e63d8f/-/scale_crop/72x72/-/format/png/": {
    "sha": "10a7426111fcb595009f79faff69c411b7e5db7d125e68d3b583d830b2507e0c",
    "type": "image/png"
+  },
+  "https://leonardo.osnova.io/9fe365c2-26d3-5674-bdad-2907e4aa52da/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "075d998e4452df3239b85daf8458b570b7ec861b37df52bd32bdbf31f4208018",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/a0ad309f-40ed-5b6e-97a7-98ff12c1cf04/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "9ba330d33514872caddb36fc2b21395eadba137701bfebce5a55a56e9806ee1c",
+   "type": "image/webp"
   },
   "https://leonardo.osnova.io/a11b65f1-5062-5c5f-adb2-ae9ceba9b708/-/scale_crop/72x72/-/format/webp/": {
    "sha": "af6df859764596edbce24a3637a05339ed14f981e4a037546768657b619a2033",
@@ -1010,6 +1114,15 @@
    "sha": "ce5d0304f6ab90f0eb0f7c304b273041e9510528d3851d43ef82b35b3530839b",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/a671a78e-d3aa-5a6c-84c9-7b9d0de4ae5c/-/scale_crop/72x72/-/format/webp/": null,
+  "https://leonardo.osnova.io/a698b9dc-c7d1-ba46-29eb-f4753fbd9aa4/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "6a6814cbf6161f75297432b5c5867769c4e24ed8cdec97ebe54d0ce7dfd8b872",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/a6cc66ad-cc46-d41c-5bda-64c00b5e1242/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "e9084737bb56fdf76f5a9459891a02fb6dfc68d95598fd40e9a16ab88d19f489",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/a7a2849a-8284-508e-a4e9-fd2c520ce971/-/scale_crop/72x72/-/format/png/": {
    "sha": "1c2596e695fa7d9139f5990e9cafe1b78cd88ba4a416ce27db750d38125a3004",
    "type": "image/png"
@@ -1028,6 +1141,10 @@
   },
   "https://leonardo.osnova.io/a9cdd0cd-adf0-599b-ad05-84a45475a8b6/-/scale_crop/72x72/-/format/webp/": {
    "sha": "866d0ad90ccfb2666255c4ae5f73c7ac9b886dbc2fb9a8fe31619d2d45cd7d10",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/aa291fee-0c9a-4803-c179-af2bda5cb297/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "5dc4e84e3a4f38c6edd57035c378a07445c368b2e13439f0c24bc2068d525e2b",
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/aa3cca32-e8c2-5c77-ad97-c08ad0b89263/": {
@@ -1113,6 +1230,10 @@
   },
   "https://leonardo.osnova.io/b4ead75c-a282-576a-9ad6-ad82d70ff773/-/scale_crop/72x72/-/format/webp/": {
    "sha": "56890a8e9e009796bdab4823bf6ba99b8bdba6d6f9a314c0626b668508a3d63f",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/b5463920-7d83-df60-e73e-52d547bf5ae0/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "169fe31fb917d595ed86d16259872796498e21c73f16e1b25f8c199ff8f7933c",
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/b55d2752-6f9a-556b-a5c8-62dfd4cd7953/-/scale_crop/187x280/-/format/webp/": {
@@ -1245,6 +1366,7 @@
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/cb7148ec-b6e7-5795-9ab2-f9bc0f1bd06b/-/scale_crop/72x72/-/format/webp/": null,
+  "https://leonardo.osnova.io/cc0a7473-e61f-5c87-bb45-c635b6ce1500/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/ccca3c3e-f900-5d4b-9e78-b06edd682097/-/scale_crop/592x/-/format/webp/": {
    "sha": "9ae69e0e1bd3d3f60e8fcefed62571e8e652df9c180e30c5b0b97bb2a17441a7",
    "type": "image/webp"
@@ -1261,6 +1383,15 @@
    "sha": "6f4b86457378ef74aea999da0c0c045d2722a9f488c3988b39ae03d2b05e1fde",
    "type": "image/png"
   },
+  "https://leonardo.osnova.io/cf0b122c-ede7-ef44-5166-2b7244640d03/-/scale_crop/72x72/-/format/webp/": null,
+  "https://leonardo.osnova.io/d043463b-7273-56ec-9f42-a896fc32cd77/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "3422cbfda8130c1ff1eddd6e9b83e53c155a88349f624a1eed835d77def280ed",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/d0435d90-804a-437f-9925-d66fe614f0bc/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "f62ad3166924638a61fef76395c54f4eb50eaf6a81e938a7ca86f5d9aa9d5cf9",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/d080798c-5651-5f76-8ac4-c4fbf3c5145e/-/scale_crop/72x72/-/format/webp/": {
    "sha": "f3afe2642218e3b7a584ec9143b6ebad836e40bf73e2f916d68ba38087590352",
    "type": "image/webp"
@@ -1268,6 +1399,10 @@
   "https://leonardo.osnova.io/d0f8f665-c5a8-5644-a454-8b37b4ece634/": {
    "sha": "72eca6653caface44c800616f5aad7b5302ff07a400c6f0b271ee84f20ae5df8",
    "type": "image/jpeg"
+  },
+  "https://leonardo.osnova.io/d14d2ed1-eec7-ce76-54f1-3718971e1439/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "89df9446a8b9c7949bea7a93f86580d20eee606598ca20c9ef5c86ed8bb472bf",
+   "type": "image/webp"
   },
   "https://leonardo.osnova.io/d341555e-daab-55fc-8aef-3b3faa10f64d/-/scale_crop/72x72/-/format/raw/": {
    "sha": "11d2c6c4196871b7bb773b57b6b21f43693c95c050370b46bdc9e0e5899edd09",
@@ -1293,6 +1428,7 @@
    "sha": "ca53f4b149fbb00cdeec520a0ff7c0c985f7513122b5262e7db642dc1c2b52c9",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/d6885234-14b1-5f3a-5519-ce048653cfb3/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/d68d50e0-fdb9-5fae-bce6-f06667ea8079/-/scale_crop/72x72/-/format/raw/": {
    "sha": "1bc8c902899f672471bd1537b2a46ad1af9790b625ed2b71894041b151f857ab",
    "type": "image/webp"
@@ -1331,6 +1467,11 @@
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/dad54546-61a4-57e0-b689-31e2627c40d6/-/scale_crop/592x/-/format/webp/": null,
+  "https://leonardo.osnova.io/db2e7a08-2f48-5d17-8951-c606a10d014f/-/scale_crop/72x72/-/format/webp/": null,
+  "https://leonardo.osnova.io/db3bc3be-720f-52f2-a1f4-8abeb79612ad/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "5791f68ccad3c930dae8a9cddbb51c7b6a8b751cf4c52bde7b2eaf9687cd3f7b",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/ddd10f6e-02bb-57b3-8f23-69cae7aefda4/-/scale_crop/592x/-/format/webp/": null,
   "https://leonardo.osnova.io/dee092cf-6f6e-5b87-b657-e010f0a31928/-/scale_crop/72x72/-/format/png/": {
    "sha": "daf45a45df5174bfc0d2a925dd555f84860e571e1a58e35d325c7c1c7ca4427d",
@@ -1339,6 +1480,10 @@
   "https://leonardo.osnova.io/df60fb23-4eb0-52a5-85fb-c9e406b984ad/-/scale_crop/72x72/-/format/png/": {
    "sha": "cf484f3f422267a04c54bca54d54b661185c16ba3eafdb14db981ef5a0246dea",
    "type": "image/png"
+  },
+  "https://leonardo.osnova.io/dff74577-5090-125c-b8d6-95e958ada5c0/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "f0562789c04fa34af1b2e9da6b101f23c131eaeb76c3be0386a5d3eac586626a",
+   "type": "image/webp"
   },
   "https://leonardo.osnova.io/e03bb7ba-5bc9-58bb-8187-161d8a5faa1f/-/scale_crop/72x72/-/format/png/": {
    "sha": "62aa862bae0bbce3ddecf712f97b03d06df899dc8462a7c7a485113bc9d849ed",
@@ -1361,6 +1506,7 @@
    "sha": "e97a12d6d64680d1a9fe19911f5ea4276af9ce357c19bf23f771fc838b9c396e",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/e5454cf1-eb0a-55ec-ab3f-7f64922b9c7e/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/e5f5cc97-07e6-50a4-ab6c-82ac4ee1bb83/-/scale_crop/72x72/-/format/webp/": {
    "sha": "99656046a9cdad471ec52bcdc9705eaf954036dcf6a1dbcf6cb563c7950f8e71",
    "type": "image/webp"
@@ -1417,13 +1563,28 @@
    "sha": "7e80685649caec1d7d7a79b8fea052cff3b3161d4bb47c7db772b909c6c78a33",
    "type": "image/png"
   },
-  "https://leonardo.osnova.io/ee94db6d-7ec2-500e-aa2b-7e5ea5a36fea/-/scale_crop/72x72/-/format/png/": null,
+  "https://leonardo.osnova.io/ee94db6d-7ec2-500e-aa2b-7e5ea5a36fea/-/scale_crop/72x72/-/format/png/": {
+   "sha": "8461992b4742f96e77433371109988120543f1639af26f3e15dac8271a293775",
+   "type": "image/png"
+  },
+  "https://leonardo.osnova.io/ee94db6d-7ec2-500e-aa2b-7e5ea5a36fea/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "467d3a098ea905d1ea190c3d644f8d060ffb70abf4b6650ee9ac29744b240cf3",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/ef20cea3-7f0b-5118-b0c1-3c996dddbcb3/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "5f4770e1f1bd54f246b641438edb5bf21c6c737d4e537d14a893928996c2e454",
+   "type": "image/webp"
+  },
   "https://leonardo.osnova.io/f044b5b6-2cbe-519f-819b-c74df5cd36c6/-/scale_crop/72x72/-/format/png/": {
    "sha": "1be40cac5d756eba830f80e285c2a26f8a638aeacf49e497f1b59639ae8067a9",
    "type": "image/png"
   },
   "https://leonardo.osnova.io/f12272d2-4245-5be1-be11-6a56ab5683db/-/scale_crop/592x/-/format/webp/": {
    "sha": "0cdfb0f805b3ef0fd9f559e2bc2dd6566d84c1fa8f4dd3b56e77dc3ac08eb064",
+   "type": "image/webp"
+  },
+  "https://leonardo.osnova.io/f32ff176-cdc8-5734-aa3e-33ce0384b102/-/scale_crop/72x72/-/format/webp/": {
+   "sha": "fdc45e6d9f1ec40ab4ff730d85187034215dead9a15a2e8a45f516a97f8b4210",
    "type": "image/webp"
   },
   "https://leonardo.osnova.io/f36688de-e9e3-5e69-a505-537701a2f05e/-/scale_crop/187x280/-/format/webp/": {
@@ -1458,6 +1619,7 @@
    "sha": "3c23efa89bdc854b048d2dcbe48f0618540ef7c11674262c1795b22525cec430",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/f7614e98-49ff-56ae-be39-976fbf248d86/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/f8f6d0eb-8e72-50b1-af8e-c5a863a0c3b0/-/scale_crop/72x72/-/format/png/": {
    "sha": "fb7841c11179369d48d3250ff630c2b5e14248180d5967e2799053b6d2b61e0f",
    "type": "image/png"
@@ -1482,6 +1644,7 @@
    "sha": "e3218051a7eb02ec155302a2cc9c2a6fda9b2bea6881553319e65c85357baa48",
    "type": "image/webp"
   },
+  "https://leonardo.osnova.io/fc91f7c6-1e13-5e90-94ee-7ba53e14abb0/-/scale_crop/72x72/-/format/webp/": null,
   "https://leonardo.osnova.io/fd44451c-1984-5299-b578-9dc6b7393d40/-/scale_crop/592x/-/format/webp/": {
    "sha": "ae373f0ece6b11bb00fb3b59317748111b4799e09109022534f8b021317af20e",
    "type": "image/webp"

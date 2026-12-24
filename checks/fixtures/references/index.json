@@ -1,6 +1,6 @@
 {
  "note": "Baseline images that cannot serve as a reference, each with a render of the same element from the same recording to use instead.",
- "manifestSha256": "5eb4e8fbe6680749af70629c5f8c9505d93f02724d8a6b79d0407f3f10f508dc",
+ "manifestSha256": "d6abe4862141be6bbefc9b7e32b4b4c09711ec72fe05f83513b1ca3ef449a95c",
  "images": {
   "comment/with-media/default/1440.light@1x.png": "The baseline image differs from its own recording by 30.6% of pixels",
   "comment/with-media/default/768.light@1x.png": "The baseline image differs from its own recording by 30.6% of pixels"

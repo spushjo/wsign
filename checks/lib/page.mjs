@@ -4,6 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { settle } from '../../capture/lib/browser.mjs';
+import { WATCH } from '../../capture/lib/motion.mjs';
 import { BASELINE, CLOCK, CONTEXT, FIXTURES, ORIGIN, VIEWPORTS, storyUrl } from '../config.mjs';
 import { answerHashes, assets } from './baseline.mjs';
 import { readJson, sha256 } from './integrity.mjs';
@@ -42,6 +43,7 @@ export async function openBrowser() {
 export async function openLane(browser, site) {
   const context = await browser.newContext({ ...CONTEXT, viewport: VIEWPORTS[1440], deviceScaleFactor: 1 });
   await context.clock.setFixedTime(new Date(CLOCK));
+  await context.addInitScript(WATCH);
   const log = { hashes: new Map(), problems: [] };
   const files = new Map();
   await context.route('**/*', async (route) => {

@@ -1,0 +1,4253 @@
+{
+ "note": "What dtf.ru does after an action. Read by capture/record.mjs with capture/lib/motion.mjs; capture/README.md explains the fields.",
+ "actions": {
+  "tab bar item, pressed": {
+   "390": {
+    "page": "/",
+    "at": "2026-12-24T10:09:45.440Z",
+    "ripples": {
+     "dark": [
+      {
+       "size": [
+        120,
+        120
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.22",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-60,-60)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-60,-60)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "light": [
+      {
+       "size": [
+        120,
+        120
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.07",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-60,-60)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-60,-60)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "element": [
+     59.671875,
+     50
+    ],
+    "moves": [
+     {
+      "pseudo": null,
+      "size": [
+       358,
+       50
+      ],
+      "property": "transform",
+      "ms": 300,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(0.98,0,0,0.98,0,0)",
+        "cubic-bezier(0.48, -0.27, 0.43, 1.15)"
+       ],
+       [
+        0.5,
+        "matrix(1.034,0,0,1.034,0,0)",
+        "cubic-bezier(0.48, -0.27, 0.43, 1.15)"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       23.598403930664062,
+       23.598388671875
+      ],
+      "property": "transform",
+      "ms": 300,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(0.86,0,0,0.86,0,0)",
+        "cubic-bezier(0.72, -0.22, 0.23, 0.78)"
+       ],
+       [
+        0.5,
+        "matrix(1.18,0,0,1.18,0,0)",
+        "cubic-bezier(0.72, -0.22, 0.23, 0.78)"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > a:nth-child(2) > svg:nth-child(1)"
+     }
+    ]
+   },
+   "768": {
+    "page": "/",
+    "at": "2026-12-24T10:09:34.043Z",
+    "ripples": {
+     "dark": [
+      {
+       "size": [
+        242,
+        242
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.22",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-121,-121)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-121,-121)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "light": [
+      {
+       "size": [
+        242,
+        242
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.07",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-121,-121)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-121,-121)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "element": [
+     121.328125,
+     50
+    ],
+    "moves": [
+     {
+      "pseudo": null,
+      "size": [
+       728,
+       50
+      ],
+      "property": "transform",
+      "ms": 300,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(0.98,0,0,0.98,0,0)",
+        "cubic-bezier(0.48, -0.27, 0.43, 1.15)"
+       ],
+       [
+        0.5,
+        "matrix(1.034,0,0,1.034,0,0)",
+        "cubic-bezier(0.48, -0.27, 0.43, 1.15)"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       23.598419189453125,
+       23.598388671875
+      ],
+      "property": "transform",
+      "ms": 300,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(0.86,0,0,0.86,0,0)",
+        "cubic-bezier(0.72, -0.22, 0.23, 0.78)"
+       ],
+       [
+        0.5,
+        "matrix(1.18,0,0,1.18,0,0)",
+        "cubic-bezier(0.72, -0.22, 0.23, 0.78)"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > a:nth-child(2) > svg:nth-child(1)"
+     }
+    ]
+   }
+  },
+  "feed sorting icon, pressed": {
+   "390": {
+    "page": "/",
+    "at": "2026-12-24T10:09:47.912Z",
+    "ripples": {
+     "dark": [
+      {
+       "size": [
+        64,
+        64
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.22",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-32,-32)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-32,-32)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "light": [
+      {
+       "size": [
+        64,
+        64
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.07",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-32,-32)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-32,-32)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "element": [
+     32,
+     32
+    ],
+    "moves": []
+   },
+   "768": {
+    "page": "/",
+    "at": "2026-12-24T10:09:36.554Z",
+    "ripples": {
+     "dark": [
+      {
+       "size": [
+        64,
+        64
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.22",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-32,-32)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-32,-32)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "light": [
+      {
+       "size": [
+        64,
+        64
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.07",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-32,-32)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-32,-32)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "element": [
+     32,
+     32
+    ],
+    "moves": []
+   }
+  },
+  "feed sorting icon, menu": {
+   "390": {
+    "page": "/",
+    "at": "2026-12-24T10:09:50.000Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ],
+     "texts": [
+      "24 декабря",
+      "24 часа",
+      "Неделя",
+      "Месяц",
+      "Год",
+      "Все время"
+     ],
+     "selected": [
+      "24 декабря"
+     ]
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ]
+    }
+   },
+   "768": {
+    "page": "/",
+    "at": "2026-12-24T10:09:38.678Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ],
+     "texts": [
+      "24 декабря",
+      "24 часа",
+      "Неделя",
+      "Месяц",
+      "Год",
+      "Все время"
+     ],
+     "selected": [
+      "24 декабря"
+     ]
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ]
+    }
+   }
+  },
+  "sidebar item, pressed": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:10:39.470Z",
+    "ripples": {
+     "dark": [
+      {
+       "size": [
+        404,
+        404
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.22",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-202,-202)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-202,-202)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "light": [
+      {
+       "size": [
+        404,
+        404
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.07",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-202,-202)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-202,-202)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "element": [
+     202,
+     48
+    ],
+    "moves": []
+   }
+  },
+  "reaction, pressed": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:10:42.039Z",
+    "ripples": {
+     "dark": [
+      {
+       "size": [
+        134,
+        134
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.22",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-67,-67)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-67,-67)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "light": [
+      {
+       "size": [
+        134,
+        134
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.07",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-67,-67)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-67,-67)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "element": [
+     67,
+     30
+    ],
+    "moves": []
+   }
+  },
+  "add a reaction, pressed": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:10:44.564Z",
+    "ripples": {
+     "dark": [
+      {
+       "size": [
+        60,
+        60
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.22",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-30,-30)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-30,-30)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "light": [
+      {
+       "size": [
+        60,
+        60
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.07",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-30,-30)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-30,-30)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "element": [
+     30,
+     30
+    ],
+    "moves": []
+   }
+  },
+  "sidebar section, folding": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:10:46.258Z",
+    "links": 3,
+    "folded": 0,
+    "unfolded": 3,
+    "fold": [
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "opacity",
+      "ms": 150,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "filter",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "blur(2px)",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "blur(0px)",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "opacity",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "transform",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(0.25,0,0,0.25,0,0)",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "filter",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "blur(0px)",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "blur(2px)",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "opacity",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "1",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "0",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "transform",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "none",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "matrix(0.25,0,0,0.25,0,0)",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       202,
+       152
+      ],
+      "property": "maxHeight",
+      "ms": 180,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "1000px",
+        "cubic-bezier(0.22, 1, 0.36, 1)"
+       ],
+       [
+        1,
+        "0px",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       202,
+       152
+      ],
+      "property": "opacity",
+      "ms": 180,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "1",
+        "cubic-bezier(0.22, 1, 0.36, 1)"
+       ],
+       [
+        1,
+        "0",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       202,
+       152
+      ],
+      "property": "transform",
+      "ms": 180,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "none",
+        "cubic-bezier(0.22, 1, 0.36, 1)"
+       ],
+       [
+        1,
+        "matrix(1,0,0,1,0,-6)",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(2)"
+     }
+    ],
+    "unfold": [
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "filter",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "blur(0px)",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "blur(2px)",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "opacity",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "1",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "0",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "transform",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "none",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "matrix(0.25,0,0,0.25,0,0)",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "filter",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "blur(2px)",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "blur(0px)",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "opacity",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       16,
+       16
+      ],
+      "property": "transform",
+      "ms": 250,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(0.25,0,0,0.25,0,0)",
+        "ease-in-out"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > button:nth-child(1) > span:nth-child(2) > span:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       202,
+       152
+      ],
+      "property": "maxHeight",
+      "ms": 180,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0px",
+        "cubic-bezier(0.22, 1, 0.36, 1)"
+       ],
+       [
+        1,
+        "1000px",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       202,
+       152
+      ],
+      "property": "opacity",
+      "ms": 180,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "cubic-bezier(0.22, 1, 0.36, 1)"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(2)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       202,
+       152
+      ],
+      "property": "transform",
+      "ms": 180,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(1,0,0,1,0,-6)",
+        "cubic-bezier(0.22, 1, 0.36, 1)"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(2)"
+     }
+    ]
+   }
+  },
+  "scroll bar of the sidebar": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:10:50.829Z",
+    "hiddenAfterMs": [
+     1120,
+     1120,
+     1121,
+     1122
+    ]
+   }
+  },
+  "feed period, menu": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:10:52.995Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(0px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(2px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(2px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(0px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ],
+     "texts": [
+      "24 декабря",
+      "24 часа",
+      "Неделя",
+      "Месяц",
+      "Год",
+      "Все время"
+     ],
+     "selected": [
+      "24 декабря"
+     ]
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(2px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(0px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(0px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(2px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        171,
+        236
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ]
+    }
+   }
+  },
+  "menu option, chosen": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:10:54.485Z",
+    "moves": [
+     {
+      "pseudo": null,
+      "size": [
+       216,
+       34
+      ],
+      "property": "transform",
+      "ms": 140,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "none",
+        "ease-out"
+       ],
+       [
+        0.3,
+        "matrix(0.98,0,0,0.98,0,0)",
+        "ease-out"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(1)"
+     }
+    ]
+   }
+  },
+  "modal, closing": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:10:56.680Z",
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": []
+    }
+   }
+  },
+  "header back button, pressed": {
+   "1440": {
+    "page": "/cinema/5492054-film-obssesiya-populyarnyy-na-imdb",
+    "at": "2026-12-24T10:10:21.186Z",
+    "ripples": {
+     "dark": [
+      {
+       "size": [
+        84,
+        84
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.22",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-42,-42)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-42,-42)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "light": [
+      {
+       "size": [
+        84,
+        84
+       ],
+       "tracks": [
+        {
+         "property": "opacity",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "0.07",
+           "ease-out"
+          ],
+          [
+           1,
+           "0",
+           "end"
+          ]
+         ]
+        },
+        {
+         "property": "transform",
+         "ms": 450,
+         "delay": 0,
+         "times": 1,
+         "direction": "normal",
+         "frames": [
+          [
+           0,
+           "matrix(0,0,0,0,-42,-42)",
+           "ease-out"
+          ],
+          [
+           1,
+           "matrix(1,0,0,1,-42,-42)",
+           "end"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "element": [
+     42,
+     42
+    ],
+    "moves": []
+   }
+  },
+  "comment sorting, menu": {
+   "390": {
+    "page": "/cinema/5492054-film-obssesiya-populyarnyy-na-imdb",
+    "at": "2026-12-24T10:03:57.207Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(0px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(2px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(2px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(0px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ],
+     "texts": [
+      "Лучшие",
+      "Популярные",
+      "Последние"
+     ],
+     "selected": [
+      "Популярные"
+     ]
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(2px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(0px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(0px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(2px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ]
+    }
+   },
+   "768": {
+    "page": "/cinema/5492054-film-obssesiya-populyarnyy-na-imdb",
+    "at": "2026-12-24T10:03:51.294Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(0px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(2px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(2px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(0px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ],
+     "texts": [
+      "Лучшие",
+      "Популярные",
+      "Последние"
+     ],
+     "selected": [
+      "Популярные"
+     ]
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(2px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(0px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(0px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(2px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ]
+    }
+   },
+   "1440": {
+    "page": "/cinema/5492054-film-obssesiya-populyarnyy-na-imdb",
+    "at": "2026-12-24T10:10:23.714Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(0px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(2px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(2px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(0px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ],
+     "texts": [
+      "Лучшие",
+      "Популярные",
+      "Последние"
+     ],
+     "selected": [
+      "Популярные"
+     ]
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(2px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(0px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "filter",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "blur(0px)",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "blur(2px)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "opacity",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        16,
+        16
+       ],
+       "property": "transform",
+       "ms": 250,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-in-out"
+        ],
+        [
+         1,
+         "matrix(0.25,0,0,0.25,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > span:nth-child(1) > span:nth-child(2)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        182,
+        122
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ]
+    }
+   }
+  },
+  "topic sorting icon, menu": {
+   "1440": {
+    "page": "/games",
+    "at": "2026-12-24T10:04:03.722Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        179,
+        198
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        179,
+        198
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ],
+     "texts": [
+      "Свежее",
+      "Популярное",
+      "Топ за месяц",
+      "Топ за год",
+      "Топ за всё время"
+     ],
+     "selected": [
+      "Популярное"
+     ]
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        179,
+        198
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        179,
+        198
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > div:nth-child(1)"
+      }
+     ]
+    }
+   }
+  },
+  "notifications, menu": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:05:37.898Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        24,
+        24
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "ease-out"
+        ],
+        [
+         1,
+         "matrix(0.94,0.342,-0.342,0.94,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root > svg:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        375,
+        120
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        375,
+        120
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root"
+      }
+     ],
+     "texts": [],
+     "selected": []
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        30.7611083984375,
+        30.7611083984375
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.94,0.342,-0.342,0.94,0,0)",
+         "ease-out"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root > svg:nth-child(1)"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        375,
+        290
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        375,
+        290
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root"
+      }
+     ]
+    }
+   }
+  },
+  "account menu, menu": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:05:39.951Z",
+    "opens": {
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        320,
+        594
+       ],
+       "property": "opacity",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "0",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "1",
+         "end"
+        ]
+       ],
+       "on": ":root"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        320,
+        594
+       ],
+       "property": "transform",
+       "ms": 180,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "none",
+         "end"
+        ]
+       ],
+       "on": ":root"
+      }
+     ],
+     "texts": [],
+     "selected": []
+    },
+    "esc": "stays open",
+    "outside": {
+     "result": "closes",
+     "moves": [
+      {
+       "pseudo": null,
+       "size": [
+        320,
+        594
+       ],
+       "property": "opacity",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "1",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "0",
+         "end"
+        ]
+       ],
+       "on": ":root"
+      },
+      {
+       "pseudo": null,
+       "size": [
+        320,
+        594
+       ],
+       "property": "transform",
+       "ms": 150,
+       "delay": 0,
+       "times": 1,
+       "direction": "normal",
+       "frames": [
+        [
+         0,
+         "none",
+         "cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        [
+         1,
+         "matrix(0.96,0,0,0.96,0,0)",
+         "end"
+        ]
+       ],
+       "on": ":root"
+      }
+     ]
+    }
+   }
+  },
+  "reactions, one per reader": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:05:44.743Z",
+    "steps": [
+     {
+      "click": null,
+      "change": [
+       0,
+       0
+      ],
+      "selected": [
+       false,
+       false
+      ]
+     },
+     {
+      "click": 0,
+      "change": [
+       1,
+       0
+      ],
+      "selected": [
+       true,
+       false
+      ]
+     },
+     {
+      "click": 1,
+      "change": [
+       -1,
+       1
+      ],
+      "selected": [
+       false,
+       true
+      ]
+     },
+     {
+      "click": 1,
+      "change": [
+       0,
+       -1
+      ],
+      "selected": [
+       false,
+       false
+      ]
+     }
+    ]
+   }
+  },
+  "reaction, down to 0": {
+   "1440": {
+    "page": "/",
+    "at": "2026-12-24T10:05:47.532Z",
+    "before": 2,
+    "after": 1
+   }
+  },
+  "subscription": {
+   "1440": {
+    "page": "/games",
+    "at": "2026-12-24T10:04:30.154Z",
+    "notSubscribed": [
+     "Подписаться",
+     "icon dots"
+    ],
+    "subscribed": [
+     "icon bell_strike",
+     "icon dots"
+    ],
+    "menuWhenSubscribed": [
+     "Отписаться",
+     "Скрыть"
+    ],
+    "afterUnsubscribing": [
+     "Подписаться",
+     "icon dots"
+    ],
+    "menuWhenNotSubscribed": [
+     "Скрыть"
+    ]
+   }
+  },
+  "plan, chosen": {
+   "1440": {
+    "page": "/?modal=plus",
+    "at": "2026-12-24T10:04:34.385Z",
+    "month": "Купить за 149 ₽ в месяц",
+    "year": "Купить за 1299 ₽ в год"
+   }
+  },
+  "scroll bar of the modal": {
+   "1440": {
+    "page": "/?modal=plus",
+    "at": "2026-12-24T10:04:38.943Z",
+    "hiddenAfterMs": [
+     1119,
+     1119,
+     1119,
+     1118
+    ]
+   }
+  },
+  "editor, opening": {
+   "390": {
+    "page": "/?modal=editor",
+    "at": "2026-12-24T10:04:49.289Z",
+    "moves": [
+     {
+      "pseudo": null,
+      "size": [
+       390,
+       844
+      ],
+      "property": "opacity",
+      "ms": 200,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       390,
+       844
+      ],
+      "property": "transform",
+      "ms": 150,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(1,0,0,1,0,844)",
+        "ease"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       390,
+       844
+      ],
+      "property": "opacity",
+      "ms": 150,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(1)"
+     }
+    ]
+   },
+   "768": {
+    "page": "/?modal=editor",
+    "at": "2026-12-24T10:04:45.852Z",
+    "moves": [
+     {
+      "pseudo": null,
+      "size": [
+       768,
+       1024
+      ],
+      "property": "opacity",
+      "ms": 200,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       768,
+       1024
+      ],
+      "property": "transform",
+      "ms": 150,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(0.9,0,0,0.9,0,0)",
+        "ease"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       768,
+       1024
+      ],
+      "property": "opacity",
+      "ms": 150,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(1)"
+     }
+    ]
+   },
+   "1440": {
+    "page": "/?modal=editor",
+    "at": "2026-12-24T10:04:42.391Z",
+    "moves": [
+     {
+      "pseudo": null,
+      "size": [
+       1440,
+       900
+      ],
+      "property": "opacity",
+      "ms": 200,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       800,
+       700
+      ],
+      "property": "transform",
+      "ms": 150,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "matrix(0.9,0,0,0.9,0,0)",
+        "ease"
+       ],
+       [
+        1,
+        "none",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(1)"
+     },
+     {
+      "pseudo": null,
+      "size": [
+       800,
+       700
+      ],
+      "property": "opacity",
+      "ms": 150,
+      "delay": 0,
+      "times": 1,
+      "direction": "normal",
+      "frames": [
+       [
+        0,
+        "0",
+        "ease"
+       ],
+       [
+        1,
+        "1",
+        "end"
+       ]
+      ],
+      "on": ":root > div:nth-child(1)"
+     }
+    ]
+   }
+  }
+ }
+}

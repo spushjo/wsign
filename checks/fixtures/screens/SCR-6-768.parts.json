@@ -1,0 +1,12 @@
+{
+ "light": [
+  {"part":"field","x":84,"y":70,"room for text":569,"color":"rgb(0, 0, 0)","font-size":"20px"},
+  {"part":"placeholder \"Заголовок\"","x":84,"y":70,"color":"rgb(128, 128, 128)","font-size":"20px","font-weight":"500","line-height":"26px","opacity":"1"},
+  {"part":"icon chevron_left_big","x":86,"y":16,"width":24,"height":24,"cursor":"auto","color":"rgb(0, 0, 0)"}
+ ],
+ "dark": [
+  {"part":"field","x":84,"y":70,"room for text":569,"color":"rgb(201, 204, 207)","font-size":"20px"},
+  {"part":"placeholder \"Заголовок\"","x":84,"y":70,"color":"rgb(150, 156, 157)","font-size":"20px","font-weight":"500","line-height":"26px","opacity":"1"},
+  {"part":"icon chevron_left_big","x":86,"y":16,"width":24,"height":24,"cursor":"auto","color":"rgb(201, 204, 207)"}
+ ]
+}

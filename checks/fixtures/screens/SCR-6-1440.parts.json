@@ -1,0 +1,14 @@
+{
+ "light": [
+  {"part":"icon maximize","x":1037,"y":117,"width":22,"height":22,"cursor":"pointer","color":"rgb(0, 0, 0)"},
+  {"part":"icon cross","x":1081,"y":117,"width":22,"height":22,"cursor":"pointer","color":"rgb(0, 0, 0)"},
+  {"part":"field","x":420,"y":191,"room for text":569,"color":"rgb(0, 0, 0)","font-size":"20px"},
+  {"part":"placeholder \"Заголовок\"","x":420,"y":191,"color":"rgb(128, 128, 128)","font-size":"20px","font-weight":"500","line-height":"26px","opacity":"1"}
+ ],
+ "dark": [
+  {"part":"icon maximize","x":1037,"y":117,"width":22,"height":22,"cursor":"pointer","color":"rgb(166, 166, 166)"},
+  {"part":"icon cross","x":1081,"y":117,"width":22,"height":22,"cursor":"pointer","color":"rgb(166, 166, 166)"},
+  {"part":"field","x":420,"y":191,"room for text":569,"color":"rgb(201, 204, 207)","font-size":"20px"},
+  {"part":"placeholder \"Заголовок\"","x":420,"y":191,"color":"rgb(150, 156, 157)","font-size":"20px","font-weight":"500","line-height":"26px","opacity":"1"}
+ ]
+}

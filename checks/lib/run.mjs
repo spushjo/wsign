@@ -8,12 +8,14 @@ import { SCREENS, TOKENS_STORY, WIDTHS, screenStoryId, storyId } from '../config
 import { allRecords, capture, loadRecord } from './baseline.mjs';
 import { openBuild, storyIndex } from './page.mjs';
 import { storiesResult } from './jobs.mjs';
+import { ACTIONS } from './actions.mjs';
 
 const WORKER = path.join(path.dirname(fileURLToPath(import.meta.url)), 'worker.mjs');
 export const WORKERS = Number(process.env.CHECKS_WORKERS ?? Math.max(1, Math.min(8, Math.floor(os.availableParallelism() * 0.67))));
 
 /**
  * scope: { tokens: [themes], icons: null | [names] | false, records: [ids], screens: [ids], componentTheme }.
+ * Narrower still, for the self-test: kinds: [job kinds], widths: [widths].
  * Every record, theme, icon and screen in scope is required. partial: the scope was narrowed.
  */
 export async function run({ build, scope, partial = false, options = {}, workers = WORKERS }) {
@@ -25,6 +27,11 @@ export async function run({ build, scope, partial = false, options = {}, workers
   if (scope.icons !== false) jobs.push({ kind: 'icons', names: scope.icons ?? undefined, cost: 5 });
   for (const screen of scope.screens ?? SCREENS) for (const width of WIDTHS) jobs.push({ kind: 'screen', screen, width, theme: scope.componentTheme, cost: 50 });
   for (const r of picked) jobs.push({ kind: 'component', ...r, theme: scope.componentTheme, ...options, cost: cost(r) });
+  ACTIONS.forEach((a, index) => {
+    if (!(a.screen ? (scope.screens ?? SCREENS).includes(a.screen) : picked.some((r) => r.id === a.record))) return;
+    for (const width of a.widths) jobs.push({ kind: 'action', index, group: a.group, name: a.name, screen: a.screen, width, theme: scope.componentTheme, cost: a.screen ? 25 : 12 });
+  });
+  if (scope.kinds || scope.widths) jobs.splice(0, jobs.length, ...jobs.filter((j) => (!scope.kinds || scope.kinds.includes(j.kind)) && (!scope.widths || !j.width || scope.widths.includes(j.width))));
   jobs.sort((a, b) => b.cost - a.cost);
 
   const results = []; const timing = [];
@@ -37,7 +44,7 @@ export async function run({ build, scope, partial = false, options = {}, workers
     const w = fork(WORKER, { stdio: ['ignore', 'inherit', 'inherit', 'ipc'] });
     let finished = false; let busy = 0; const started = {};
     const give = (lane) => { if (next < jobs.length) { busy++; const job = jobs[next++]; started[lane] = [performance.now(), job]; w.send({ lane, job }); } else if (!busy && !finished) { finished = true; w.send({ close: true }); } };
-    w.on('message', (m) => { if (m.fatal) return fail(new Error(m.fatal)); if (m.results) { results.push(...m.results); busy--; const [t, job] = started[m.lane]; timing.push({ job: job.id ?? `${job.kind} ${job.screen ?? job.theme ?? ''} ${job.width ?? ''}`.trim(), ms: Math.round(performance.now() - t) }); } give(m.lane); });
+    w.on('message', (m) => { if (m.fatal) return fail(new Error(m.fatal)); if (m.results) { results.push(...m.results); busy--; const [t, job] = started[m.lane]; timing.push({ job: job.id ?? job.name ?? `${job.kind} ${job.screen ?? job.theme ?? ''} ${job.width ?? ''}`.trim(), ms: Math.round(performance.now() - t) }); } give(m.lane); });
     w.on('exit', (code) => (finished ? done() : fail(new Error(`a check process stopped early (exit code ${code})`))));
     w.send({ open: build });
   })));

@@ -1,5 +1,12 @@
 // Functions that run inside the page.
 
+/** A picture of one image address on its own, 96 x 96. Shows what `file.svg#part` draws, whatever file the part is in. */
+export async function drawAlone(page, url) {
+  await page.setContent('<!DOCTYPE html><body style="margin:0;background:#fff"><img width="96" height="96" style="display:block">');
+  await page.evaluate(async (u) => { const i = document.querySelector('img'); i.src = u; await i.decode().catch(() => {}); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, url);
+  return page.screenshot({ clip: { x: 0, y: 0, width: 96, height: 96 } });
+}
+
 /** Elements of a component: place in the tree, own text, and the attributes that change what is drawn. */
 export function describe(root) {
   const SVG = ['viewBox', 'points', 'transform', 'preserveAspectRatio', 'gradientTransform', 'gradientUnits', 'x1', 'x2', 'y1', 'y2', 'offset', 'fx', 'fy', 'patternUnits', 'maskUnits', 'clipPathUnits'];
@@ -18,6 +25,33 @@ export function describe(root) {
     return { path, tag, text, attrs };
   });
   return { elements, ids };
+}
+
+/**
+ * What a screen draws on its own, outside every library component: texts, placeholders, fields and icons that nothing covers.
+ * Sizes and places are in page pixels. `component`: a selector for the components.
+ */
+export function ownParts(component) {
+  const r = (n) => Math.round(n * 100) / 100;
+  const out = [];
+  const onTop = (e, x, y) => { const t = document.elementFromPoint(x, y); return Boolean(t) && (e.contains(t) || t.contains(e)); };
+  const font = (c) => ({ color: c.color, 'font-size': c.fontSize, 'font-weight': c.fontWeight, 'line-height': c.lineHeight, opacity: c.opacity });
+  for (const e of document.body.querySelectorAll('*')) {
+    if (/^(style|script|template)$/i.test(e.tagName) || e.closest(component) || !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    const c = getComputedStyle(e); const b = e.getBoundingClientRect();
+    if (!b.width || !b.height || b.bottom < 0 || b.top > innerHeight) continue;
+    const inner = { x: b.x + parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft), y: b.y + parseFloat(c.borderTopWidth) + parseFloat(c.paddingTop) };
+    if (e.tagName.toLowerCase() === 'use') continue;
+    if (e.tagName.toLowerCase() === 'svg') { const u = e.querySelector('use'); if (u && onTop(e, b.x + b.width / 2, b.y + b.height / 2)) out.push({ part: `icon ${(u.getAttribute('href') ?? u.getAttribute('xlink:href') ?? '').split('#sprite-')[1]}`, x: r(b.x), y: r(b.y), width: r(b.width), height: r(b.height), cursor: c.cursor, color: c.color }); continue; }
+    for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) {
+      const range = document.createRange(); range.selectNodeContents(n); const t = range.getBoundingClientRect();
+      if (t.width && onTop(e, t.x + t.width / 2, t.y + t.height / 2)) out.push({ part: `text "${n.data.trim().replace(/\s+/g, ' ')}"`, x: r(t.x), y: r(t.y), width: r(t.width), ...font(c) });
+    }
+    for (const side of ['::before', '::after']) { const p = getComputedStyle(e, side); const t = p.content.match(/^"(.*\S.*)"$/)?.[1]; if (t && p.display !== 'none' && onTop(e, inner.x + 2, b.y + b.height / 2)) out.push({ part: `placeholder "${t}"`, x: r(inner.x), y: r(inner.y), ...font(p) }); }
+    if (e.matches('input, textarea') && !e.value && e.placeholder) out.push({ part: `placeholder "${e.placeholder}"`, x: r(inner.x), y: r(inner.y), ...font(getComputedStyle(e, '::placeholder')) });
+    if (e.matches('input, textarea, [contenteditable="true"]') && onTop(e, b.x + b.width / 2, b.y + b.height / 2)) out.push({ part: 'field', x: r(inner.x), y: r(inner.y), 'room for text': r(b.width - (inner.x - b.x) - parseFloat(c.borderRightWidth) - parseFloat(c.paddingRight)), color: c.color, 'font-size': c.fontSize });
+  }
+  return out;
 }
 
 /** Puts the story where the component stood on the site: same place, same inherited text styles, same picture behind it. */

@@ -69,7 +69,7 @@ export function compareStyles(want, got, defaults, nw, ng) {
     for (const p of new Set([...Object.keys(w), ...Object.keys(g)])) {
       if (p.startsWith('--') || SIZE.has(p) || (outside.has(path) && INSET.test(p))) continue;
       const a = w[p] ?? defaults[p]; const b = g[p] ?? defaults[p];
-      if (a === b && !/url\(|name$/.test(p + a)) continue;
+      if (a === b && p !== 'animation-name' && !a?.includes('url(')) continue; // the same name can stand for other keyframes, the same address for another file
       const x = nw(p, a ?? 'not supported'); const y = ng(p, b ?? 'not supported');
       if (x === y || (FROM_SIZE.test(p) && near(x, y, LIMITS.boxPx))) continue;
       out.push({ element: path, what: p, expected: x, actual: y });
@@ -140,6 +140,20 @@ export function compareInstances(want, got, kind) {
     last = Math.max(last, i);
   }
   got.forEach((g, n) => { if (!used.has(n) && !out.some((o) => o.actual === `nearest is ${text(g)}`)) out.push({ element: `${kind} ${g[kind]}`, what: 'extra', expected: 'none', actual: text(g) }); });
+  return out;
+}
+
+/** What a screen draws outside its components: the same parts, in any order in the document, with the same values. */
+export function compareParts(want, got) {
+  const out = []; const used = new Set();
+  const far = (w, g) => Math.hypot(w.x - g.x, w.y - g.y);
+  for (const w of want) {
+    const [i] = got.map((g, n) => [n, g]).filter(([n, g]) => !used.has(n) && g.part === w.part).sort((a, b) => far(w, a[1]) - far(w, b[1]))[0] ?? [];
+    if (i === undefined) { out.push({ element: w.part, what: 'part of the screen', expected: `at ${w.x}, ${w.y}`, actual: 'missing' }); continue; }
+    used.add(i);
+    for (const k of Object.keys(w)) if (k !== 'part' && (typeof w[k] === 'number' ? !(Math.abs(w[k] - got[i][k]) <= LIMITS.boxPx) : w[k] !== got[i][k])) out.push({ element: w.part, what: k, expected: w[k], actual: got[i][k] });
+  }
+  got.forEach((g, n) => { if (!used.has(n)) out.push({ element: g.part, what: 'part of the screen', expected: 'none', actual: `at ${g.x}, ${g.y}` }); });
   return out;
 }
 

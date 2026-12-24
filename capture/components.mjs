@@ -13,7 +13,7 @@ import { extract, readDefaults } from './lib/measure.mjs';
 const only = process.argv.slice(2);
 const OUT = path.join(BASELINE, 'components');
 const PAD = 8;
-const wanted = defs.filter((d) => !only.length || only.includes(d.c));
+const wanted = defs.filter((d) => !only.length || only.includes(d.c) || only.includes(`${d.c}/${d.v}`)); // `components.mjs modal alert/error`: a component, or one variant
 const SHARD = process.env.CAPTURE_SHARD === undefined ? null : Number(process.env.CAPTURE_SHARD);
 const SHARDS = Math.max(1, Math.min(6, Math.floor(os.cpus().length / 2)));
 const defaultsFile = path.join(OUT, 'computed-defaults.json');
@@ -21,7 +21,7 @@ const shardFile = (i) => path.join(CACHE, `shard-${i}.json`);
 
 if (SHARD === null) {
   const t0 = Date.now();
-  for (const c of new Set(wanted.map((d) => d.c))) fs.rmSync(path.join(OUT, c), { recursive: true, force: true });
+  for (const c of new Set(wanted.map((d) => (!only.length || only.includes(d.c) ? d.c : `${d.c}/${d.v}`)))) fs.rmSync(path.join(OUT, c), { recursive: true, force: true });
   const browser = await launch();
   const { context } = await offlineContext(browser);
   const page = await context.newPage();
@@ -69,7 +69,7 @@ async function mount(page, d, st) {
       host.innerHTML = o.html;
       document.querySelectorAll('[data-capture-host]').forEach((e) => e.remove());
       document.getElementById('app').append(host); // inherited text styles start at #app
-      root = host.firstElementChild;
+      root = o.root ? host.querySelector(o.root) : host.firstElementChild;
     } else {
       // The site skips layout of off-screen comments (content-visibility: auto), so scroll before testing the height.
       const frames = async () => { for (let i = 0; i < 2; i++) await new Promise((r) => requestAnimationFrame(r)); };
@@ -99,7 +99,7 @@ async function mount(page, d, st) {
       await new Promise((r) => requestAnimationFrame(r));
     }
     return true;
-  }, [{ kind: d.kind, html: st.html, sel: d.sel, bg: d.bg, width: d.width, args: d.args, target: st.target }, d.mutate?.toString()]);
+  }, [{ kind: d.kind, html: st.html, sel: d.sel, bg: d.bg, width: d.width, root: d.root, args: d.args, target: st.target }, d.mutate?.toString()]);
   if (!ok) return 'element not found on this page';
   if (!st.act) return null;
   await settle(page); // a reinserted element replays its entrance animation
@@ -216,7 +216,7 @@ async function run(job) {
         }
         entry.styles = `styles.${base}.json`;
         fs.writeFileSync(path.join(dir, entry.styles), JSON.stringify({ context: data.context, elements: data.elements, styles: data.styles }));
-        if (Object.keys(data.keyframes).length) rec.keyframes = data.keyframes;
+        if (Object.keys(data.keyframes).length) rec.keyframes = { ...rec.keyframes, ...data.keyframes }; // a width can use keyframes of its own
         if (mode === 'light') { const c = await corners(page); if (c) (rec.corners ??= {})[width] = c; }
         // Most probes are identical at every width, so the 2x page opens only when there is something to shoot.
         if (!lenses[1]) await setMode(await open(2), mode);

@@ -4,7 +4,7 @@ Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records co
 
 | Component | Minimum met | Variants | Records (site / probe) | States captured | Missing, and why |
 |---|---|---|---|---|---|
-| CMP-01 Button | 1/1 | 76 | 268 (0 / 268) | default, disabled, focus, hover, pressed | Nothing |
+| CMP-01 Button | 1/1 | 78 | 274 (0 / 274) | default, disabled, focus, hover, pressed | Nothing |
 | CMP-02 IconButton | 1/1 | 9 | 43 (3 / 40) | default, disabled, focus, hover, pressed | Nothing |
 | CMP-03 LinkButton | 1/1 | 13 | 63 (3 / 60) | default, disabled, focus, hover, pressed | **large**: The script accepts size "large" (24 px icon), but the site CSS has no link-button--large rule |
 | CMP-04 Field | 5/5 | 10 | 39 (3 / 36) | disabled, disabled-filled, empty, error, filled, focus, hover, success | Nothing |
@@ -17,11 +17,11 @@ Built by `capture/coverage.mjs` from the files in `baseline/`. "Site" records co
 | CMP-12 Alert | 1/1 | 4 | 5 (2 / 3) | default, close-hover | Nothing |
 | CMP-13 Skeleton | 3/3 | 3 | 3 (3 / 0) | default | Nothing |
 | CMP-14 Avatar and Author | 3/3 | 7 | 11 (11 / 0) | default, name-hover | Nothing |
-| CMP-15 ReactionItem | 2/2 | 5 | 11 (8 / 3) | default, hover, pressed | Nothing |
+| CMP-15 ReactionItem | 2/2 | 6 | 12 (8 / 4) | default, hover, pressed | Nothing |
 | CMP-16 Post card | 4/4 | 6 | 8 (7 / 1) | default, footer-button-hover, read-more-hover | Nothing |
 | CMP-17 News widget | 1/1 | 1 | 3 (3 / 0) | default, show-more-hover, title-hover | Nothing |
 | CMP-18 Comment | 4/4 | 7 | 9 (7 / 2) | default, branch-hover, expand-hover | Nothing |
-| CMP-19 Subsite card | 2/2 | 4 | 5 (3 / 2) | default, subscribe-hover | Nothing |
+| CMP-19 Subsite card | 2/2 | 5 | 7 (5 / 2) | default, link-hover, subscribe-hover | Nothing |
 | CMP-20 Header | 2/2 | 7 | 15 (15 / 0) | default, account-hover, bell-hover, item-hover, login-hover, open, search-hover, write-hover | **signed in, with unread notifications**: The demo account has none<br>**login, write and search hover at 768 and 390 px**: The site shows only the logo there |
 | CMP-21 Sidebar navigation | 3/3 | 6 | 12 (12 / 0) | default, hover, pressed | **768 and 390 px**: The site hides the left column below 925 px |
 | CMP-22 Tab bar | 2/2 | 3 | 4 (4 / 0) | default, item-pressed | Nothing |

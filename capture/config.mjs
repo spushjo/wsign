@@ -10,6 +10,8 @@ export const ORIGIN = 'https://dtf.ru';
 export const PAUSE_MS = 2000;
 export const VIEWPORTS = { 1440: { width: 1440, height: 900 }, 768: { width: 768, height: 1024 }, 390: { width: 390, height: 844 } };
 export const WIDTHS = [1440, 768, 390];
+// The site's script changes the two heights it sets on <html> here: 102px and 50px at 924 px, 60px and 0px at 925 (read live, 2026-12-24).
+export const HEIGHTS_CHANGE_AT = 925;
 export const MODES = ['light', 'dark'];
 export const THEMES = ['classic', 'contrast', 'gta', 'games', 'dtf', 'cinema', 'kojima', 'music', 'new-year', 'tarantino'];
 export const CONTEXT = { locale: 'ru-RU', timezoneId: 'Europe/Moscow', colorScheme: 'light', reducedMotion: 'no-preference' };

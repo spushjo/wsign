@@ -16,13 +16,14 @@ export const LIMITS = {
   screenPixels: 0.02, // PIX-1
   pixelmatch: 0.1, // MET-3
   paddingPx: 8, // MET-3
+  barDelayMs: 150, // no requirement gives one: the recording's own measurements are 1118 to 1134 ms, and a check adds a few frames
 };
 
 export const THEMES = ['classic']; // SPEC.md section 1. The other nine themes are out of scope.
 export const MODES = ['light', 'dark'];
 export const WIDTHS = [1440, 768, 390];
 export const SCREENS = ['SCR-1', 'SCR-2', 'SCR-3', 'SCR-4', 'SCR-6'];
-export const CLOCK = '2026-12-23T17:41:08.029Z'; // baseline/manifest.json writtenAt
+export const CLOCK = '2026-12-23T17:41:08.029Z'; // when the screens were recorded, so relative dates read the same
 
 export const ORIGIN = 'https://ds.build'; // the build is served here from disk; nothing reaches the network
 export const SPRITE = '/spritemap.svg';

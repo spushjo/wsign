@@ -1,7 +1,7 @@
 // Offline stage: tokens.json, icons/, css/ and fonts/ from the recorded pages.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASELINE, CACHE, MODES, ORIGIN, THEMES, WIDTHS } from './config.mjs';
+import { BASELINE, CACHE, HEIGHTS_CHANGE_AT, MODES, ORIGIN, THEMES, WIDTHS } from './config.mjs';
 import { launch, loadAssets, offlineContext, openFrozen, setMode, writeJson } from './lib/browser.mjs';
 
 const assets = loadAssets();
@@ -148,7 +148,7 @@ for (const w of WIDTHS) {
 }
 writeJson(path.join(BASELINE, 'tokens.json'), {
   note: 'authored = the declaration that wins on <html>; resolved = getComputedStyle. Themes are read at 1440 px. classic, light and dark is the scope of SPEC.md; the other themes are extra.',
-  themes, responsive: { theme: 'classic', mode: 'light', widths, properties: responsive }, inlineOnHtml: inline,
+  themes, responsive: { theme: 'classic', mode: 'light', widths, properties: responsive }, inlineOnHtml: inline, inlineChangesAt: HEIGHTS_CHANGE_AT,
   unverified: mismatches, authoredRules,
 });
 console.log('tokens:', names.length, 'names; theme tokens:', names.filter((n) => n.startsWith('--theme-')).length, '; responsive:', Object.keys(responsive).length, '; authored/resolved mismatches:', JSON.stringify(mismatches).slice(0, 600));

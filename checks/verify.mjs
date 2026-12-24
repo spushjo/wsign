@@ -7,7 +7,7 @@ import { checkBaseline } from './lib/integrity.mjs';
 import { allRecords, replaced, tokens } from './lib/baseline.mjs';
 import { run, tally, writeReport } from './lib/run.mjs';
 
-const NOT_COVERED = ['BEH-1 and BEH-2 (behaviour), including the change between modal steps', 'PIX-3, PIX-4, REF, ENG-1, DEL and A11Y requirements', 'the nine themes outside the scope of SPEC.md'];
+const NOT_COVERED = ['BEH-1 beyond the actions listed in checks/CONTRACT.md, such as the change between modal steps, and BEH-2', 'PIX-3, PIX-4, REF, ENG-1, DEL and A11Y requirements', 'the nine themes outside the scope of SPEC.md'];
 
 const usage = (message) => { console.error(`${message}\n\nUsage: npm run verify -- [--only tokens|icons|screens|<component>] [--theme <name>]\nComponents: ${components.join(', ')}\nThemes: ${themes.join(', ')}`); process.exit(2); };
 const components = [...new Set(allRecords().map((r) => r.component))];

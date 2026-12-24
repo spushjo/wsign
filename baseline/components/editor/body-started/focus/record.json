@@ -203,8 +203,9 @@
  },
  "keyframes": {
   "underlay-in": "@keyframes underlay-in { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
-  "modal-enter-slide": "@keyframes modal-enter-slide { \n  0% { opacity: 0; transform: translate3d(0px, 100%, 0px); }\n  100% { opacity: 1; transform: translateZ(0px); }\n}",
-  "popover-in": "@keyframes popover-in { \n  0% { transform: translateY(10px); opacity: 0; }\n  70% { transform: translateY(-3px); opacity: 1; }\n  100% { transform: none; }\n}"
+  "modal-enter": "@keyframes modal-enter { \n  0% { opacity: 0; transform: scale(0.9); }\n  100% { opacity: 1; transform: none; }\n}",
+  "popover-in": "@keyframes popover-in { \n  0% { transform: translateY(10px); opacity: 0; }\n  70% { transform: translateY(-3px); opacity: 1; }\n  100% { transform: none; }\n}",
+  "modal-enter-slide": "@keyframes modal-enter-slide { \n  0% { opacity: 0; transform: translate3d(0px, 100%, 0px); }\n  100% { opacity: 1; transform: translateZ(0px); }\n}"
  },
  "corners": {
   "390": [

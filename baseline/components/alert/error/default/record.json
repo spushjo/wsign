@@ -3,7 +3,7 @@
  "variant": "error",
  "state": "default",
  "source": "probe",
- "basis": "Alert render function: Success, Error and Warning differ only in the icon",
+ "basis": "Alert render function: Success, Error and Warning differ only in the icon. It stands in the list the site puts alerts in, which gives it its margin",
  "probeHost": {
   "background": "var(--theme-color-background-content)",
   "width": 320

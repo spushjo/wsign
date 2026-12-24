@@ -1,11 +1,15 @@
 // Builds the fixtures the checks need but baseline/ does not hold, from the capture's own recording (capture/.cache/).
 // Run once per baseline: node checks/fixtures/build.mjs. The result is committed; verify never runs this.
+// After a partial capture, name what changed: node checks/fixtures/build.mjs modal alert/error. Everything else is kept,
+// and only pictures the named components show are added.
 //
 //   contexts.json   for each component record taken from a page: where it stood, what it inherited, which images it showed
 //   plates/         what was behind and around it (the page with the component hidden)
-//   assets/         the image files the recorded pages showed, by SHA-256; assets.json maps URLs to them
+//   assets/         the image files the recorded pages showed, by SHA-256; assets.json maps URLs to them. A part of an SVG
+//                   (`file.svg#part`) is stored as a picture of that part, because its file holds all the others too
 //   references/     replacements for baseline images that were captured blank
-//   screens/        for each screen: the recorded markup, and every component and icon with its box (PIX-2)
+//   screens/        for each screen: the recorded markup, and every component and icon with its box (PIX-2). SCR-6 also has
+//                   parts.json: the texts, fields and icons that belong to no component (SCR-6). Name it `editor-parts` here
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -17,6 +21,7 @@ import { BASELINE, CACHE, MODES, SCREENS, WIDTHS } from '../../capture/config.mj
 import { launch, loadAssets, offlineContext, openFrozen, setMode, settle, sha256, writeJson } from '../../capture/lib/browser.mjs';
 import { extract } from '../../capture/lib/measure.mjs';
 import { compareStyles } from '../lib/compare.mjs';
+import { drawAlone, ownParts } from '../lib/inpage.mjs';
 import { INHERITED, COMPONENT_SELECTORS } from './site-map.mjs';
 
 const OUT = path.dirname(fileURLToPath(import.meta.url));
@@ -24,20 +29,26 @@ const SHARDS = 6;
 const shard = process.env.FIXTURE_SHARD === undefined ? null : Number(process.env.FIXTURE_SHARD);
 const partFile = (i) => path.join(CACHE, `fixture-${i}.json`);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const only = process.argv.slice(2);
+const named = (d) => !only.length || only.includes(d.c) || only.includes(`${d.c}/${d.v}`);
+if (only.length && !defs.some(named) && !only.includes('editor-parts')) throw new Error(`nothing is called ${only.join(', ')}`);
 
 if (shard === null) {
-  for (const d of ['plates', 'assets', 'screens', 'references']) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
-  for (const d of ['plates', 'assets', 'screens', 'references']) fs.mkdirSync(path.join(OUT, d));
-  const codes = await Promise.all(Array.from({ length: SHARDS }, (_, i) => new Promise((done) => spawn(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, FIXTURE_SHARD: String(i) }, stdio: 'inherit' }).on('exit', done))));
+  if (!only.length) for (const d of ['plates', 'assets', 'screens', 'references']) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
+  for (const d of ['plates', 'assets', 'screens', 'references']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+  const codes = await Promise.all(Array.from({ length: SHARDS }, (_, i) => new Promise((done) => spawn(process.execPath, [fileURLToPath(import.meta.url), ...only], { env: { ...process.env, FIXTURE_SHARD: String(i) }, stdio: 'inherit' }).on('exit', done))));
   if (codes.some(Boolean)) process.exit(1);
   const parts = codes.map((_, i) => readJson(partFile(i)));
   // Only the self-test's stand-in build reads this: the page elements around each component, with the site's class names.
-  const origins = {};
+  const before = only.length ? { origins: readJson(path.join(OUT, '..', 'selftest', 'origins.json')), contexts: readJson(path.join(OUT, 'contexts.json')), assets: readJson(path.join(OUT, 'assets.json')), references: readJson(path.join(OUT, 'references', 'index.json')) } : null;
+  const origins = before?.origins ?? {};
+  for (const p of parts) for (const id of Object.keys(p.origins)) delete origins[id];
   for (const p of parts) for (const [id, w] of Object.entries(p.origins)) Object.assign(origins[id] ??= {}, w);
   writeJson(path.join(OUT, '..', 'selftest', 'origins.json'), origins);
-  const contexts = {};
+  const contexts = before?.contexts.records ?? {};
+  for (const p of parts) for (const id of Object.keys(p.contexts)) delete contexts[id];
   for (const p of parts) for (const [id, w] of Object.entries(p.contexts)) Object.assign(contexts[id] ??= {}, w);
-  const urls = Object.assign({}, ...parts.map((p) => p.urls));
+  const urls = Object.assign({}, before?.assets.urls, ...parts.map((p) => p.urls));
   // Elements the capture built itself stood in a plain host inside #app: note what that host inherited.
   const browser = await launch();
   const probeHost = {};
@@ -58,7 +69,9 @@ if (shard === null) {
   const manifestSha256 = sha256(fs.readFileSync(path.join(BASELINE, 'manifest.json')));
   writeJson(path.join(OUT, 'assets.json'), { note: 'URL on the recorded page -> file in assets/. null: the recording has no such file, and the baseline shows the image as missing.', manifestSha256, urls: Object.fromEntries(Object.entries(urls).sort()) });
   fs.writeFileSync(path.join(OUT, 'contexts.json'), `{"manifestSha256":"${manifestSha256}",\n"probeHost":${JSON.stringify(probeHost)},\n"states":${JSON.stringify(states)},\n"records":{\n${Object.keys(contexts).sort().map((k) => `${JSON.stringify(k)}:${JSON.stringify(contexts[k])}`).join(',\n')}\n}}\n`);
-  writeJson(path.join(OUT, 'references', 'index.json'), { note: 'Baseline images that cannot serve as a reference, each with a render of the same element from the same recording to use instead.', manifestSha256, images: Object.assign({}, ...parts.map((p) => p.replaced)), styles: Object.assign({}, ...parts.map((p) => p.styleFixes)) });
+  writeJson(path.join(OUT, 'references', 'index.json'), { note: 'Baseline images that cannot serve as a reference, each with a render of the same element from the same recording to use instead.', manifestSha256, images: Object.assign({}, before?.references.images, ...parts.map((p) => p.replaced)), styles: Object.assign({}, before?.references.styles, ...parts.map((p) => p.styleFixes)) });
+  const plates = new Set(Object.values(contexts).flatMap((w) => Object.values(w)).flatMap((e) => Object.values(e.plates).flatMap((m) => Object.values(m))));
+  for (const f of fs.readdirSync(path.join(OUT, 'plates'))) if (!plates.has(f)) fs.rmSync(path.join(OUT, 'plates', f)); // of a replaced record
   const problems = parts.flatMap((p) => p.problems);
   console.log(`${Object.keys(contexts).length} records, ${Object.keys(urls).length} URLs, ${problems.length} problems`);
   for (const p of problems) console.log('  ', p);
@@ -163,6 +176,17 @@ const diffShare = (a, b, blank = []) => {
   return pixelmatch(a.data, b.data, null, a.width, a.height, { threshold: 0.1 }) / (a.width * a.height);
 };
 
+/** What `file.svg#part` shows, drawn alone at 96 x 96. */
+async function fragmentPicture(url) {
+  const { context } = await offlineContext(browser);
+  const page = await context.newPage();
+  const png = await drawAlone(page, url);
+  await context.close();
+  const sha = sha256(png);
+  fs.writeFileSync(path.join(OUT, 'assets', sha), png);
+  return sha;
+}
+
 async function componentJob({ name, width, items }) {
   const { context, page, images } = await openPage(name, width);
   for (const mode of MODES) {
@@ -227,9 +251,13 @@ async function componentJob({ name, width, items }) {
   const seen = await images();
   for (const { d } of items) {
     const e = contexts[`${d.c}/${d.v}`]?.[width];
-    if (e) for (const [p, u] of Object.entries(e.images)) { if (u && /^https?:/.test(u)) { publish(u, seen[u] ?? null); e.images[p] = seen[u] ?? null; } }
+    if (e) for (const [p, u] of Object.entries(e.images)) {
+      if (!u || !/^https?:/.test(u)) continue;
+      if (u.includes('.svg#')) { const sha = await fragmentPicture(u); urls[u] = { sha, type: 'image/png', drawn: true }; e.images[p] = `drawn:${sha}`; publish(u.split('#')[0], assets[u.split('#')[0]].sha); continue; } // the whole file too, for a build that asks for it by its address
+      publish(u, seen[u] ?? null); e.images[p] = seen[u] ?? null;
+    }
   }
-  for (const [u, sha] of Object.entries(seen)) if (!/spritemap/.test(u)) publish(u, sha);
+  if (!only.length) for (const [u, sha] of Object.entries(seen)) if (!/spritemap/.test(u)) publish(u, sha);
   await context.close();
 }
 
@@ -311,12 +339,22 @@ async function screenJob({ name, width }) {
   await context.close();
 }
 
+/** The editor's own parts. The rest of SCR-6 is library components, which are compared as such. */
+async function partsJob({ width }) {
+  const { context, page } = await openPage('editor', width);
+  const parts = {};
+  for (const mode of MODES) { await setMode(page, mode); await settle(page); parts[mode] = await page.evaluate(ownParts, Object.values(COMPONENT_SELECTORS).join(', ')); }
+  fs.writeFileSync(path.join(OUT, 'screens', `SCR-6-${width}.parts.json`), `{\n${MODES.map((m) => ` "${m}": [\n${parts[m].map((p) => `  ${JSON.stringify(p)}`).join(',\n')}\n ]`).join(',\n')}\n}\n`);
+  await context.close();
+}
+
 const jobs = [];
 for (const width of WIDTHS) {
+  if (!only.length || only.includes('editor-parts')) jobs.push({ run: partsJob, name: 'editor-parts', width });
   const groups = new Map();
-  for (const d of defs) if (d.kind === 'site' && (d.widths ?? [1440]).includes(width)) (groups.get(d.page) ?? groups.set(d.page, []).get(d.page)).push({ d });
+  for (const d of defs) if (d.kind === 'site' && named(d) && (d.widths ?? [1440]).includes(width)) (groups.get(d.page) ?? groups.set(d.page, []).get(d.page)).push({ d });
   for (const [name, items] of groups) for (let i = 0; i < items.length; i += 6) jobs.push({ run: componentJob, name, width, items: items.slice(i, i + 6) });
-  for (const name of Object.keys(SCREENS)) jobs.push({ run: screenJob, name, width });
+  if (!only.length) for (const name of Object.keys(SCREENS)) jobs.push({ run: screenJob, name, width });
 }
 for (const [i, j] of jobs.entries()) if (i % SHARDS === shard) { try { await j.run(j); } catch (e) { problems.push(`${j.name} ${j.width}: ${e.message.split('\n')[0]}`); } }
 writeJson(partFile(shard), { contexts, urls, problems, replaced, origins, styleFixes });

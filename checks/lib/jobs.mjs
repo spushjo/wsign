@@ -3,10 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { extract } from '../../capture/lib/measure.mjs';
 import { BASELINE, FIXTURES, LIMITS, MODES, REPORTS, SPRITE, TOKENS_STORY, VIEWPORTS, WIDTHS, screenStoryId, storyId } from '../config.mjs';
-import { COMPONENTS, assets, capture, contexts, defaults, expectedTokens, hashedClasses, loadRecord, loadStyles, outerHtml, replaced, restingState, widthsFor } from './baseline.mjs';
-import { compareBoxes, compareImages, compareInstances, comparePixels, compareStructure, compareStyles, dataHash, normalizer, sameText } from './compare.mjs';
+import { COMPONENTS, assets, capture, contexts, defaults, expectedTokens, hashedClasses, loadRecord, loadStyles, outerHtml, replaced, restingState, tokens, widthsFor } from './baseline.mjs';
+import { compareBoxes, compareImages, compareInstances, compareParts, comparePixels, compareStructure, compareStyles, dataHash, normalizer, sameText } from './compare.mjs';
 import { readJson, sha256 } from './integrity.mjs';
-import { clip, describe, place } from './inpage.mjs';
+import { actionJob as runAction, pressMotion } from './actions.mjs';
+import { clip, describe, drawAlone, ownParts, place } from './inpage.mjs';
 import { openStory, redraw, resizeStory, settle, settleSimple } from './page.mjs';
 
 const problems = (log) => log.problems.map((p) => ({ ...p }));
@@ -72,7 +73,7 @@ export async function componentJob(env, { component, variant, state, id, theme, 
   const add = (check, width, mode, failures) => results.push({ group: component, check, where: { variant, state, theme, mode, width, story }, failures });
   const wanted = [];
   for (const mode of MODES) for (const width of WIDTHS) { const c = capture(record, width, mode); if (c) wanted.push({ width, mode, c }); }
-  const CHECKS = ['structure', 'styles', 'boxes', ...(site ? ['images'] : []), ...(resting && !skipResting ? ['before the action'] : [])];
+  const CHECKS = ['structure', 'styles', 'boxes', ...(site ? ['images'] : []), ...(resting && !skipResting ? ['before the action'] : []), ...(record.action === 'press' ? ['motion'] : [])];
   const failAll = (list, failure) => { for (const { width, mode, c } of list) { add('story', width, mode, [failure]); for (const k of [...CHECKS, ...(c.own.screenshots ? ['pixels'] : [])]) add(k, width, mode, [{ what: 'not measurable', expected: 'a rendered story', actual: failure.actual }]); } };
 
   if (!env.stories?.has(story)) { failAll(wanted, { what: 'story', expected: story, actual: env.stories ? 'missing from index.json' : 'the build has no index.json' }); return results; }
@@ -124,7 +125,9 @@ export async function componentJob(env, { component, variant, state, id, theme, 
       if (resting && !skipResting && capture(restRecord, width, mode)) { const r = await compare(`${component}/${variant}/${resting}`, restRecord); add('before the action', width, mode, [...r.structure, ...r.styles, ...r.boxes]); }
       const from = resting ? outerHtml(`${component}/${variant}/${resting}`, restRecord, width, mode) : outer;
       const { found: [targets] } = await parse(env, from, [record.target]);
+      if (record.action === 'press') await page.evaluate(() => window.__clearMoves());
       acted = await act(env, record.action, more.click, record.target ? targets[0] : ':root');
+      if (record.action === 'press') add('motion', width, mode, acted.length ? acted : await pressMotion(page, { id, width, mode, target: record.target ? targets[0] : ':root' }));
       await rest(page);
     }
     const r = await compare(id, record, c);
@@ -132,8 +135,19 @@ export async function componentJob(env, { component, variant, state, id, theme, 
     add('styles', width, mode, r.styles);
     add('boxes', width, mode, r.boxes);
     if (site) {
-      const got = Object.fromEntries((await shownImages(env)).map(([p, u]) => [p, u ? (u.startsWith('data:') ? dataHash(u) : log.hashes.get(u)) ?? null : null]));
-      add('images', width, mode, compareImages(at.images, got));
+      const shown = await shownImages(env);
+      const got = Object.fromEntries(shown.map(([p, u]) => [p, u ? (u.startsWith('data:') ? dataHash(u) : log.hashes.get(u.split('#')[0])) ?? null : null]));
+      // A part of an SVG (`file.svg#part`) can come from another file in the build, so it is compared by what it draws.
+      const drawn = [];
+      const want = { ...at.images };
+      for (const [p, w] of Object.entries(want)) if (w?.startsWith('drawn:')) {
+        const u = shown.find(([q]) => q === p)?.[1];
+        delete want[p]; delete got[p];
+        if (!u) { drawn.push({ element: p, what: 'image', expected: 'a picture', actual: 'no image' }); continue; }
+        const { failures } = comparePixels(fs.readFileSync(path.join(FIXTURES, 'assets', w.slice(6))), await drawAlone(env.lab, u), LIMITS.componentPixels);
+        drawn.push(...failures.map((f) => ({ ...f, element: p, what: `image, ${f.what}` })));
+      }
+      add('images', width, mode, [...compareImages(want, got), ...drawn]);
     }
     if (c.own.screenshots) {
       const key = `${id}/${c.own.screenshots['1x'].file}`;
@@ -188,6 +202,16 @@ export async function tokensJob(env, { theme }) {
     add('values', where, [...failures, ...problems(env.log)]);
   }
   if (theme === 'classic') {
+    // The site's script changes the two heights of the layout between two widths, not where the CSS does. 925 to 1365 px are outside SPEC.md, so the last width before the change is checked.
+    const { inlineOnHtml, inlineChangesAt } = tokens(); const before = inlineChangesAt - 1;
+    for (const mode of MODES) {
+      const error = missing || await openStory(env, TOKENS_STORY, { theme, mode, width: 768 });
+      if (!error) await env.page.setViewportSize({ width: before, height: VIEWPORTS[768].height });
+      const want = Object.fromEntries(inlineOnHtml[768].split(';').filter((x) => x.trim()).map((x) => x.split(':').map((y) => y.trim())));
+      const read = () => env.page.evaluate((names) => { const c = getComputedStyle(document.documentElement); return Object.fromEntries(names.map((n) => [n, c.getPropertyValue(n).trim()])); }, Object.keys(want));
+      let got = {}; if (!error) for (let i = 0; i < 20; i++) { got = await read(); if (Object.keys(want).every((k) => want[k] === got[k])) break; await env.page.waitForTimeout(25); }
+      add('heights before the layout changes', { mode, width: before }, error ? [error.what ? error : { what: 'story', expected: 'any content', actual: error }] : Object.keys(want).filter((k) => want[k] !== got[k]).map((k) => ({ element: '<html>', what: k, expected: want[k], actual: got[k] || 'missing' })));
+    }
     const error = missing || await openStory(env, TOKENS_STORY, { theme, mode: 'light', width: 1440 });
     const files = new Set(fs.readdirSync(path.join(BASELINE, 'fonts')).filter((f) => f.endsWith('.woff2')).map((f) => sha256(fs.readFileSync(path.join(BASELINE, 'fonts', f)))));
     for (const { style, weight } of FACES) {
@@ -198,6 +222,23 @@ export async function tokensJob(env, { theme }) {
         ...(loaded.length >= 2 && loaded.every((l) => l === `${style} ${weight} loaded`) ? [] : [{ what: `Roboto ${weight} ${style}`, expected: 'the Cyrillic and Latin faces load', actual: loaded.join(', ') || 'no such face' }]),
         ...foreign.map((u) => ({ what: 'font file', expected: 'a file from baseline/fonts', actual: u })),
       ]);
+    }
+    // Each of the 54 faces the site declares: a character of its set must be drawn with that face's own file.
+    const { page, log } = env;
+    const faces = readJson(path.join(BASELINE, 'fonts', 'index.json'));
+    const first = (range) => { const [, a, b] = range.match(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/i); return [parseInt(a, 16), parseInt(b ?? a, 16)]; };
+    const covers = (range, code) => range.split(',').some((x) => { const [a, b] = first(x.trim()); return code >= a && code <= b; });
+    for (const f of faces) {
+      const what = `Roboto ${f.weight} ${f.style}, ${f.subset}`;
+      if (error) { add('font faces', { mode: 'light', width: 1440, face: what }, [{ what, expected: 'loads', actual: error.actual ?? error }]); continue; }
+      const others = faces.filter((o) => o.subset !== f.subset && o.style === f.style && o.weight === f.weight);
+      let code; for (const x of f.unicodeRange.split(',')) { const [a, b] = first(x.trim()); for (let k = a; k <= b && code === undefined; k++) if (k > 32 && !others.some((o) => covers(o.unicodeRange, k))) code = k; }
+      const got = await page.evaluate(async ([font, text]) => (await document.fonts.load(font, text).catch(() => [])).map((x) => `${x.style} ${x.weight} ${x.status}`), [`${f.style} ${f.weight} 16px Roboto`, String.fromCodePoint(code)]);
+      const file = sha256(fs.readFileSync(path.join(BASELINE, 'fonts', f.file)));
+      const failures = [];
+      if (got.length !== 1 || got[0] !== `${f.style} ${f.weight} loaded`) failures.push({ what, expected: 'one face loads', actual: got.join(', ') || 'no such face' });
+      else if (![...log.hashes.values()].includes(file)) failures.push({ what, expected: `draws with ${f.file}`, actual: 'another file' });
+      add('font faces', { mode: 'light', width: 1440, face: what }, failures);
     }
   }
   return results;
@@ -256,7 +297,7 @@ export async function screenJob(env, { screen, width, theme }) {
   for (const mode of MODES) {
     const add = (check, failures) => results.push({ group: 'screens', check, where: { screen, theme, mode, width, story }, failures });
     const error = !env.stories?.has(story) ? (env.stories ? 'missing from index.json' : 'the build has no index.json') : await openStory(env, story, { theme, mode, width }).catch((e) => e.message.split('\n')[0]);
-    if (error) { for (const k of ['story', 'pixels', 'components', 'icons', 'pictures']) add(k, [{ what: 'story', expected: story, actual: error }]); continue; }
+    if (error) { for (const k of ['story', 'pixels', 'components', 'icons', ...(screen === 'SCR-6' ? ['own parts'] : []), 'pictures']) add(k, [{ what: 'story', expected: story, actual: error }]); continue; }
     const { page, log } = env;
     const html = await page.evaluate(() => { scrollTo(0, 0); const h = document.documentElement; return { theme: h.dataset.theme, mode: h.dataset.colorMode, locked: getComputedStyle(h).overflowY === 'hidden', height: h.scrollHeight }; });
     const wrong = [];
@@ -287,6 +328,7 @@ export async function screenJob(env, { screen, width, theme }) {
     }, fixture.image);
     add('components', compareInstances(fixture.instances, got.instances, 'component'));
     add('icons', compareInstances(fixture.icons, got.icons, 'icon'));
+    if (screen === 'SCR-6') add('own parts', compareParts(readJson(path.join(FIXTURES, 'screens', `${screen}-${width}.parts.json`))[mode], await page.evaluate(ownParts, '[data-component]')));
     const known = knownPictures(fs.readFileSync(path.join(FIXTURES, 'screens', `${screen}-${width}.html`), 'utf8'));
     add('pictures', [
       ...got.urls.filter((u) => !(u in assets()) && !known.has(u.startsWith('data:') ? dataHash(u) : log.hashes.get(u))).map((u) => ({ what: 'picture', expected: 'an image of the snapshot (checks/fixtures/assets.json)', actual: u.slice(0, 200) })),
@@ -296,6 +338,8 @@ export async function screenJob(env, { screen, width, theme }) {
   }
   return results;
 }
+
+export const actionJob = (env, job) => runAction(env, { ...job, parse });
 
 // ---------------------------------------------------------------- stories
 /** STO-1: one story per record and screen, and no others under those names. */

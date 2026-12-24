@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BASELINE, TOKENS_STORY, WIDTHS, storyId } from '../config.mjs';
-import { allRecords, expectedTokens, loadRecord, outerHtml } from '../lib/baseline.mjs';
+import { allRecords, expectedTokens, loadRecord, outerHtml, tokens } from '../lib/baseline.mjs';
 import { spriteFromBaseline } from './original.mjs';
 
 const SOURCE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'replica');
@@ -21,7 +21,7 @@ function tokensCss() {
   const out = [];
   for (const theme of SCOPE.tokens) for (const width of theme === 'classic' ? WIDTHS : [1440]) {
     const wrap = (condition, selector, body) => `@media ${condition} {\n${selector} {\n${body}\n}\n}`;
-    const at = width === 1440 ? '(min-width: 0)' : `(max-width: ${width}px)`;
+    const at = width === 1440 ? '(min-width: 0)' : `(max-width: ${width === 768 ? tokens().inlineChangesAt - 1 : width}px)`;
     for (const mode of ['light', 'dark']) {
       out.push(wrap(at, `:root[data-theme="${theme}"][data-color-mode="${mode}"]`, block(theme, mode, width)));
       out.push(wrap(`${at} and (prefers-color-scheme: ${mode})`, `:root[data-theme="${theme}"][data-color-mode="auto"]`, block(theme, mode, width)));

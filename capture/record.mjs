@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AUTH_FILE, BASELINE, BLOCKED, CACHE, CONTEXT, DISALLOWED, MASKS, MODES, ORIGIN, PAGES, PAUSE_MS, PROVISIONAL, SCREENS, SESSION_FILE, VIEWPORTS } from './config.mjs';
 import { launch, setMode, settle, sha256, writeJson } from './lib/browser.mjs';
+import { WATCH, appeared, finishMoves } from './lib/motion.mjs';
 
 const only = process.argv.slice(2);
 if (!only.length) for (const d of [CACHE, path.join(BASELINE, 'screens'), path.join(BASELINE, 'motion')]) fs.rmSync(d, { recursive: true, force: true }); // a full run starts clean
@@ -40,15 +41,21 @@ function saveSession(state) {
   fs.writeFileSync(SESSION_FILE, JSON.stringify(trim(state)));
 }
 
-async function open(width, url, { signedIn = false } = {}) {
+/** answer: for a click that would write, what the page is told instead of sending it. quick: nothing is kept but the visit. */
+async function open(width, url, { signedIn = false, answer, quick = false } = {}) {
   if (DISALLOWED.test(url)) throw new Error(`robots.txt disallows ${url}`);
   const context = await browser.newContext({ ...CONTEXT, viewport: VIEWPORTS[width], permissions: ['clipboard-read', 'clipboard-write'], ...(signedIn && { storageState: session() }) });
   const page = await context.newPage();
   const css = new Set();
   const pending = new Set();
+  await context.addInitScript(WATCH);
   await context.route('**/*', (r) => {
     const q = r.request();
     const u = new URL(q.url());
+    if (answer && !['GET', 'HEAD', 'OPTIONS'].includes(q.method()) && !/\/auth\/refresh/.test(u.pathname)) {
+      const result = answer(u.pathname.replace(/^\/v[\d.]+\//, ''), (q.postData() ?? '').replace(/\s+/g, ' '));
+      return result === undefined ? r.abort() : r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': ORIGIN, 'access-control-allow-credentials': 'true' }, body: JSON.stringify({ message: '', result }) });
+    }
     if (BLOCKED.test(q.url())) return r.abort();
     // Signed in, nothing may change the account: only reads and the session's own token refresh go out.
     if (signedIn && !['GET', 'HEAD', 'OPTIONS'].includes(q.method()) && !/\/auth\/refresh/.test(u.pathname)) {
@@ -61,7 +68,7 @@ async function open(width, url, { signedIn = false } = {}) {
   page.on('response', (r) => {
     const type = r.request().resourceType();
     if (type === 'stylesheet') css.add(r.url());
-    if (r.status() !== 200 || !['stylesheet', 'image', 'font', 'other'].includes(type) || r.url().startsWith('data:')) return;
+    if (quick || r.status() !== 200 || !['stylesheet', 'image', 'font', 'other'].includes(type) || r.url().startsWith('data:')) return;
     const job = r.body().then((b) => store(r.url(), r.headers()['content-type'] ?? '', b)).catch(() => {}).finally(() => pending.delete(job));
     pending.add(job);
   });
@@ -79,7 +86,8 @@ async function open(width, url, { signedIn = false } = {}) {
   await page.addStyleTag({ content: '.cookie-consent-banner{display:none!important}' }).then((h) => h.evaluate((e) => e.setAttribute('data-capture', '')));
   await page.waitForLoadState('load').catch(() => {});
   // Scroll the reference area once so lazy images and comments load.
-  for (let i = 1; i <= 5; i++) { await page.mouse.wheel(0, VIEWPORTS[width].height * 0.8); await page.waitForTimeout(350); }
+  if (quick) await page.waitForTimeout(1800);
+  else for (let i = 1; i <= 5; i++) { await page.mouse.wheel(0, VIEWPORTS[width].height * 0.8); await page.waitForTimeout(350); }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(700);
   if (signedIn) saveSession(await context.storageState()); // now, so a job that fails later cannot lose a replaced token
@@ -213,7 +221,6 @@ for (const width of [1440, 768, 390]) {
     if (width === 1440) {
       await state(s, 'reactions', width, 'Reactions row, expanded by its plus button', (p) => p.locator('.reaction-item--icon-only').first().click(T));
       await state(s, 'subsite-preview', width, 'Subsite preview card, opened by hovering an author name', async (p) => { await p.locator('.author__name').first().hover(T); await p.locator('.subsite-card--preview').waitFor(T); });
-      await state(s, 'sidebar-expanded', width, 'Sidebar topics, expanded by their button', async (p) => { await p.locator('.aside--left button:has(.icon--chevron_down)').last().click(T); });
       await state(s, 'quick-search', width, 'Quick search with a focused field', (p) => p.locator('.quick-search-button').click(T));
     }
     if (width !== 768) {
@@ -244,6 +251,40 @@ for (const width of [1440, 768, 390]) {
     await s.done();
   };
 }
+/** Away from everything that scrolls, until the site has hidden its scroll bars. */
+async function atRest(page) {
+  await page.mouse.move(2, 400);
+  await page.waitForFunction(() => !document.querySelector('.os-scrollbar-auto-hide.os-scrollbar-visible:not(.os-scrollbar-auto-hide-hidden)'), null, { timeout: 4000 });
+}
+jobs['sidebar-expanded-1440'] = async () => {
+  const s = await open(1440, PAGES.home);
+  await state(s, 'sidebar-expanded', 1440, 'Sidebar with all topics, after «Показать все»', async (p) => {
+    await p.locator('.aside--left button', { hasText: 'Показать все' }).click(T);
+    await p.waitForFunction(() => ![...document.querySelectorAll('.aside--left button')].some((e) => e.textContent.trim() === 'Показать все'), null, T);
+    await p.locator('.aside--left .scrollable__viewport').first().evaluate((e) => { e.scrollTop = 0; });
+    await atRest(p);
+  });
+  await s.done();
+};
+jobs['subsite-preview-link-1440'] = async () => {
+  // A preview card whose description has a link. Which author has one depends on the feed, so the first is taken.
+  const s = await open(1440, PAGES.home);
+  await state(s, 'subsite-preview-link', 1440, 'Subsite preview card with a link in its description, opened by hovering an author name', async (p) => {
+    const names = p.locator('.content .author__name');
+    for (let i = 0; i < 30; i++) {
+      if (i >= await names.count()) { await p.mouse.wheel(0, 1500); await p.waitForTimeout(700); }
+      await names.nth(i).scrollIntoViewIfNeeded(T);
+      await names.nth(i).hover(T);
+      await p.locator('.subsite-card--preview').waitFor(T).catch(() => {});
+      await p.waitForTimeout(400);
+      if (await p.locator('.subsite-card--preview .subsite-card__description a').count()) return;
+      await p.mouse.move(2, 400);
+      await p.locator('.subsite-card--preview').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+    }
+    throw new Error('no author with a link in the description');
+  });
+  await s.done();
+};
 jobs['search-1440'] = async () => {
   // Quick search exists only from 925 px up. Enter and the first option lead to /discovery, which robots.txt disallows, so neither is used.
   const s = await open(1440, PAGES.home);
@@ -342,6 +383,7 @@ for (const width of [1440, 768, 390]) {
     await promo.waitFor({ timeout: 10000 });
     await page.waitForTimeout(1200);
     const now = () => page.evaluate(() => ({ address: location.search.replace(/&source=[^&]*/, ''), backButton: !!document.querySelector('.modal-window__back'), open: !!document.querySelector('.modal-window') }));
+    await atRest(page);
     await freeze(s, 'modal-step-1', width, 'Plus modal, first step');
     await page.evaluate(() => {
       const start = document.startViewTransition.bind(document);
@@ -428,16 +470,162 @@ jobs['store-1440'] = async () => {
   await state(s, 'store-focus', 1440, 'Store text field, focused by click', (p) => p.locator('.field:visible input').first().click(T));
   await s.done();
 };
+// What the site does after an action: what moves, and what it changes. Written to baseline/motion/actions.json, one entry per
+// action. Only the ripple depends on the mode (its strength is a token), so presses are read in light and dark, the rest in light.
+const ACTIONS = path.join(BASELINE, 'motion', 'actions.json');
+const actions = (width, url, run, opts = {}) => async () => {
+  if (opts.signedIn && !session()) return console.log('  SKIPPED: no auth.json');
+  const s = await open(width, url, { ...opts, quick: true });
+  const { page } = s;
+  if (opts.signedIn) await signedInOrStop(s);
+  await setMode(page, 'light');
+  const all = fs.existsSync(ACTIONS) ? JSON.parse(fs.readFileSync(ACTIONS)) : { note: 'What dtf.ru does after an action. Read by capture/record.mjs with capture/lib/motion.mjs; capture/README.md explains the fields.', actions: {} };
+  const note = (id, what) => { (all.actions[id] ??= {})[width] = { page: url, at: new Date().toISOString(), ...what }; };
+  /** Does something from rest, and returns what moved inside `roots` and what came into view. */
+  const doing = async (act, roots, wait = 700) => {
+    await finishMoves(page);
+    const before = await page.evaluate(() => { window.__clearMoves(); return window.__inView(); });
+    await act();
+    await page.waitForTimeout(wait);
+    const [moves, ripples, after] = await page.evaluate((r) => [window.__takeMoves(r), window.__ripples(), window.__inView()], roots);
+    return { moves: moves.filter((m) => !(ripples.length && /matrix\(0,0,0,0/.test(m.frames[0][1])) && !(ripples.length && m.property === 'opacity' && m.frames[0][1] === '0.07')), ripples, appears: appeared(before, after), goes: appeared(after, before) };
+  };
+  /** Opens a menu, tries Esc, then clicks elsewhere. */
+  const menu = async (id, button, surface, icon, away = [2, 450], list = surface) => {
+    const opening = await doing(() => page.locator(button).first().click(T), [surface, ...icon]);
+    const shows = await page.evaluate((s) => { const e = [...document.querySelectorAll(s)].at(-1); return { texts: [...e.querySelectorAll('.context-list-option')].map((o) => o.innerText.trim().replace(/\s+/g, ' ')), selected: [...e.querySelectorAll('.context-list-option--selected')].map((o) => o.innerText.trim()) }; }, list);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+    const afterEsc = (await page.locator(surface).count()) > 0;
+    const closing = await doing(() => page.mouse.click(...away), [surface, ...icon]);
+    note(id, { opens: { moves: opening.moves, ...shows }, esc: afterEsc ? 'stays open' : 'closes', outside: { result: (await page.locator(surface).count()) ? 'stays open' : 'closes', moves: closing.moves } });
+  };
+  /** How long after the last move of the pointer the scroll bar of an area goes. */
+  const barDelay = async (bar, x, y) => {
+    const out = [];
+    await page.evaluate(() => { window.__last ??= addEventListener('pointermove', () => { window.__last = performance.now(); }, true) ?? 1; });
+    for (let i = 0; i < 4; i++) {
+      await page.mouse.move(x + i, y + 6 * i, { steps: 3 });
+      out.push(await page.evaluate(async (b) => { const e = document.querySelector(b); const o = () => +getComputedStyle(e).opacity; const next = () => new Promise((r) => requestAnimationFrame(r)); while (o() < 1 && performance.now() - window.__last < 900) await next(); while (o() === 1 && performance.now() - window.__last < 5000) await next(); return Math.round(performance.now() - window.__last); }, bar));
+    }
+    return out;
+  };
+  try { await run({ s, page, note, doing, menu, barDelay }); } finally { writeJson(ACTIONS, all); }
+  await s.done();
+};
+const press = (page, sel) => async () => { const e = page.locator(sel).first(); await e.scrollIntoViewIfNeeded(T); const b = await e.boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.waitForTimeout(150); await page.evaluate(() => window.__clearMoves()); await page.mouse.down(); };
+const letGo = async (page) => { await page.mouse.move(2, 300); await page.mouse.up(); await page.waitForTimeout(250); };
+const pressed = async ({ page, note, doing }, id, sel, root) => {
+  const out = { ripples: {} };
+  for (const mode of ['dark', 'light']) {
+    await setMode(page, mode);
+    const { moves, ripples } = await doing(press(page, sel), [root]);
+    const b = await page.locator(sel).first().boundingBox();
+    await letGo(page);
+    Object.assign(out, { element: [b.width, b.height], moves }); out.ripples[mode] = ripples;
+  }
+  note(id, out);
+};
+const reads = { sessions: true, 'stats/hit': { id: 1, hitId: 1 } }; // the site waits for its visit counter before some clicks do anything
+for (const width of [768, 390]) jobs[`actions-home-${width}`] = actions(width, PAGES.home, async (t) => {
+  await pressed(t, 'tab bar item, pressed', '.tabbar__item:not(.tabbar__item--active)', '.tabbar');
+  await pressed(t, 'feed sorting icon, pressed', '.navbar__right .icon-button', '.navbar__right');
+  await t.menu('feed sorting icon, menu', '.navbar__right .icon-button', '.popover', []);
+});
+jobs['actions-home-1440'] = actions(1440, PAGES.home, async (t) => {
+  const { page, note, doing, menu, barDelay } = t;
+  await pressed(t, 'sidebar item, pressed', '.aside--left a[href]:has(> .icon):has(> span):not([href="/popular"])', '.aside--left');
+  await pressed(t, 'reaction, pressed', '.reactions-row__variable .reaction-item:not([data-hidden="true"])', '.reaction-item');
+  await pressed(t, 'add a reaction, pressed', '.reaction-item--icon-only', '.reaction-item--icon-only');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const header = page.locator('.aside--left button[aria-expanded]').first();
+  const links = () => page.evaluate(() => { const b = document.querySelector('.aside--left button[aria-expanded]'); return [...b.parentElement.querySelectorAll('a')].filter((a) => a.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && a.getBoundingClientRect().height && b.getAttribute('aria-expanded') === 'true').length; });
+  const section = '.aside--left div:has(> button[aria-expanded])';
+  const at = { links: await links() };
+  const fold = await doing(() => header.click(T), [section]); at.folded = await links();
+  const unfold = await doing(() => header.click(T), [section]); at.unfolded = await links();
+  note('sidebar section, folding', { ...at, fold: fold.moves, unfold: unfold.moves });
+  note('scroll bar of the sidebar', { hiddenAfterMs: await barDelay('.aside--left .os-scrollbar-vertical', 110, 400) });
+  await page.mouse.move(2, 400);
+  await menu('feed period, menu', '.dropdown__label:visible', '.popover', ['.dropdown__label']);
+  // The first option is today's date, as on its button.
+  await page.locator('.content-share button').first().scrollIntoViewIfNeeded(T);
+  await page.locator('.content-share button').first().click(T); await page.waitForTimeout(400);
+  note('menu option, chosen', { moves: (await doing(() => page.locator('.context-list-option', { hasText: 'ссылку' }).click(T), ['.context-list'])).moves });
+  await page.waitForTimeout(400);
+  await page.locator('.content-stats-item').first().click(T); await page.locator('.modal-window').waitFor(T); await page.waitForTimeout(500);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  const esc = (await page.locator('.modal-window').count()) ? 'stays open' : 'closes';
+  const out = await doing(() => page.mouse.click(4, 450), ['.modal-overlay']);
+  note('modal, closing', { esc, outside: { result: (await page.locator('.modal-window').count()) ? 'stays open' : 'closes', moves: out.moves } });
+});
+for (const width of [1440, 768, 390]) jobs[`actions-post-${width}`] = actions(width, PAGES.post, async (t) => {
+  if (width === 1440) await pressed(t, 'header back button, pressed', '.header__back-button', '.bar--top');
+  const label = t.page.locator('.comments-header .dropdown__label').first();
+  await label.scrollIntoViewIfNeeded(T); await t.page.waitForTimeout(400);
+  await t.menu('comment sorting, menu', '.comments-header .dropdown__label', '.popover', ['.comments-header .dropdown__label']);
+});
+jobs['actions-subsite-1440'] = actions(1440, PAGES.subsite, async (t) => { await t.menu('topic sorting icon, menu', '.navbar__right .icon-button, .subsite-page .icon-button:has(.icon--sort)', '.popover', []); });
+const made = { own: 0, counters: [], onlyOne: false }; // the reactions of one post, as the made-up answers have them
+jobs['actions-signed-in-1440'] = actions(1440, PAGES.home, async (t) => {
+  await t.menu('notifications, menu', '.bell__button', '.bell__popover', ['.bell__button']);
+  await t.menu('account menu, menu', '.account-button__inner', '.account-button__menu', []);
+  // One reaction per reader. The answers are made up here; nothing is sent.
+  const { page, note } = t;
+  await page.evaluate(() => { const r = [...document.querySelectorAll('.reactions-row')].find((e) => e.querySelectorAll('.reactions-row__variable .reaction-item').length > 3); r.setAttribute('data-x', ''); r.scrollIntoView({ block: 'center' }); });
+  const row = () => page.evaluate(() => [...document.querySelectorAll('[data-x] .reactions-row__variable .reaction-item')].slice(0, 2).map((e) => ({ count: +[...e.querySelectorAll(':scope > span > span')].map((d) => d.firstElementChild.textContent).join(''), selected: e.classList.contains('reaction-item--active') })));
+  const item = (n) => page.locator('[data-x] .reactions-row__variable .reaction-item').nth(n);
+  made.counters = await page.evaluate(() => [...document.querySelectorAll('[data-x] [data-reaction-key]')].map((e) => ({ id: +e.dataset.reactionKey.split(':')[1], count: +[...e.querySelectorAll(':scope > span > span')].map((d) => d.firstElementChild.textContent).join('') })));
+  const steps = [{ click: null, first: await row() }];
+  for (const n of [0, 1, 1]) { await item(n).click(T); await page.waitForTimeout(1500); await finishMoves(page); steps.push({ click: n, first: await row() }); }
+  note('reactions, one per reader', { steps: steps.map(({ click, first }, i) => ({ click, change: i ? first.map((x, k) => x.count - steps[i - 1].first[k].count) : [0, 0], selected: first.map((x) => x.selected) })) });
+  made.onlyOne = true;
+  await item(1).click(T); await page.waitForTimeout(1500);
+  const seen = () => page.locator('[data-x] .reactions-row__variable .reaction-item[data-reaction-key]:visible').count();
+  const before = await seen(); await page.locator('[data-x] .reaction-item--active').click(T); await page.waitForTimeout(1200);
+  note('reaction, down to 0', { before, after: await seen() });
+}, { signedIn: true, answer: (p, body) => {
+  if (p in reads) return reads[p];
+  if (!/^content\/\d+\/react$/.test(p)) return undefined;
+  const type = +(body.match(/name="type" (\d+)/)?.[1] ?? 0);
+  if (made.onlyOne) return { reactionId: type, counters: type ? [{ id: 23, count: 5 }, { id: type, count: 1 }] : [{ id: 23, count: 5 }] };
+  for (const [id, by] of [[made.own, -1], [type, 1]]) { const c = made.counters.find((x) => x.id === id); if (c) c.count += by; }
+  made.own = type;
+  return { reactionId: type, counters: made.counters };
+} });
+jobs['actions-subscription-1440'] = actions(1440, PAGES.subsite, async (t) => {
+  const { page, note } = t;
+  const controls = () => page.evaluate(() => [...document.querySelectorAll('.subsite-header-controls button')].map((e) => e.textContent.trim() || `icon ${e.querySelector('use')?.getAttribute('xlink:href').split('#sprite-')[1]}`));
+  const dots = async () => { await page.locator('.subsite-header-controls button').last().click(T); await page.waitForTimeout(500); return page.evaluate(() => [...document.querySelectorAll('.popover .context-list-option')].map((e) => e.textContent.trim())); };
+  const out = { notSubscribed: await controls() };
+  await page.locator('.subsite-header-controls .button--type-primary').click(T); await page.waitForTimeout(3000);
+  out.subscribed = await controls(); out.menuWhenSubscribed = await dots();
+  await page.locator('.context-list-option', { hasText: 'Отписаться' }).click(T); await page.waitForTimeout(2500);
+  out.afterUnsubscribing = await controls(); out.menuWhenNotSubscribed = await dots();
+  note('subscription', out);
+}, { signedIn: true, answer: (p) => ({ ...reads, 'subsite/subscription': { result: true } }[p]) });
+jobs['actions-plus-1440'] = actions(1440, PAGES.modal, async ({ page, note, barDelay }) => {
+  await page.locator('.promotable-option').first().waitFor({ timeout: 10000 });
+  const buy = () => page.evaluate(() => [...document.querySelectorAll('.modal-window .button--size-xl')].map((e) => e.textContent.trim())[0]);
+  const month = await buy(); await page.locator('.promotable-option').first().click(T); await page.waitForTimeout(400);
+  note('plan, chosen', { month, year: await buy() });
+  note('scroll bar of the modal', { hiddenAfterMs: await barDelay('.modal-window .os-scrollbar-vertical', 720, 350) });
+}, { signedIn: true });
+for (const width of [1440, 768, 390]) jobs[`actions-editor-${width}`] = actions(width, PAGES.editor, async ({ page, note }) => {
+  await page.locator('.modal-fullpage .codex-editor').waitFor({ timeout: 10000 });
+  note('editor, opening', { moves: (await page.evaluate(() => window.__takeMoves(['.modal-fullpage']))).filter((m) => m.on.split(' > ').length <= 2) }); // the layer and its window; the rest belongs to the text editor inside
+}, { signedIn: true });
+
 jobs.fonts = async () => {
-  // Pages only pull the faces they use. SPEC.md FND-1 needs all six, so fetch the Cyrillic and Latin files of each.
+  // Pages only pull the faces they use. The site declares nine character sets for each of the six, and loads the others when
+  // a text needs them (FND-1), so fetch them all.
   const context = await browser.newContext(CONTEXT);
   for (const [url, a] of Object.entries(assets)) {
     if (!url.includes('fonts.googleapis.com')) continue;
     const css = fs.readFileSync(path.join(CACHE, 'assets', a.sha), 'utf8');
-    for (const m of css.matchAll(/\/\*\s*(cyrillic|latin)\s*\*\/\s*@font-face\s*\{[^}]*url\(([^)]+)\)/g)) {
-      if (assets[m[2]]) continue;
-      const r = await context.request.get(m[2]);
-      if (r.ok()) store(m[2], 'font/woff2', await r.body());
+    for (const m of css.matchAll(/\/\*\s*[\w-]+\s*\*\/\s*@font-face\s*\{[^}]*url\(([^)]+)\)/g)) {
+      if (assets[m[1]]) continue;
+      const r = await context.request.get(m[1]);
+      if (r.ok()) store(m[1], 'font/woff2', await r.body());
     }
   }
   await context.close();

@@ -4,6 +4,7 @@
 // It is not a design system: it copies the site's class names and CSS, which a real build may not do.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { BASELINE, FIXTURES, SCREENS, SPRITE, TOKENS_STORY, WIDTHS, screenStoryId, storyId } from '../config.mjs';
 import { allRecords, capture, defaults, loadRecord, loadStyles, outerHtml, restingState } from '../lib/baseline.mjs';
 import { readJson } from '../lib/integrity.mjs';
@@ -11,14 +12,24 @@ import { COMPONENT_SELECTORS } from '../fixtures/site-map.mjs';
 
 const origins = JSON.parse(fs.readFileSync(new URL('./origins.json', import.meta.url), 'utf8'));
 const read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
-const sprite = (s) => s.replaceAll(/\/assets\/spritemap\.\w+\.svg#/g, `${SPRITE}#`);
+const sprite = (s) => s.replaceAll(/((?:src|srcset)="|url\((?:&quot;|")?)(?:https:\/\/dtf\.ru)?(\/assets\/spritemap\.\w+\.svg#)/g, '$1https://dtf.ru$2').replaceAll(/(?<!https:\/\/dtf\.ru)\/assets\/spritemap\.\w+\.svg#/g, `${SPRITE}#`);
 
 export function spriteFromBaseline() {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${readJson(path.join(BASELINE, 'icons', 'index.json')).icons.map((i) => read(BASELINE, 'icons', i.file).trim().replace(/^<svg xmlns="[^"]*" xmlns:xlink="[^"]*"/, `<symbol id="sprite-${i.name}"`).replace(/<\/svg>$/, '</symbol>')).join('\n')}</svg>`;
 }
 
-/** options.screenScript: run on a screen once it is drawn, so the self-test can plant a fault there. */
-export default function original({ screenScript = '' } = {}) {
+/**
+ * For the self-test, which plants faults. screenScript, storyScript: run on a screen or a component's story once it is drawn. swap: [where, from, to], text to
+ * replace that must be there, in 'behaviour' (behaviour.js), 'css' (any stylesheet) or 'page' (the markup and values of a story).
+ */
+export default function original({ screenScript = '', storyScript = '', swap = [] } = {}) {
+  const planted = (where, text, must = true) => { let s = text; for (const [w, from, to] of swap) if (w === where) { if (must && !s.includes(from)) throw new Error(`nothing to replace in ${where}: ${from}`); s = s.replaceAll(from, to); } return s; };
+  const actions = readJson(path.join(BASELINE, 'motion', 'actions.json')).actions;
+  const outer = (id) => sprite(outerHtml(id, loadRecord(id), 1440, 'light'));
+  // Recorded markup of what the site's scripts add: [record, selector].
+  const PARTS = { menu: ['popover-menu/with-selected-item/open', '.popover'], notifications: ['header/signed-in_notifications-empty/open', '.bell__popover'], account: ['header/signed-in_account-menu/open', '.account-button__menu'], bell: ['subsite-card/subscribed/default', '.subscribe-bell'], subscribe: ['subsite-card/not-subscribed/default', '.subsite-header-controls .button--type-primary'] };
+  const behaviour = planted('behaviour', read(path.dirname(fileURLToPath(import.meta.url)), 'behaviour.js').replaceAll('\r\n', '\n'));
+  const behave = `<script>{const of=${JSON.stringify(Object.fromEntries(Object.entries(PARTS).map(([k, [id, s]]) => [k, [outer(id), s]]))).replaceAll('<', '\\u003c')};const parts={};for(const [k,[h,s]] of Object.entries(of)){const t=document.createElement('template');t.innerHTML=h;const r=t.content.firstElementChild;parts[k]=(r.matches(s)?r:r.querySelector(s)).outerHTML}(${behaviour.replace(/^\/\/.*$/gm, '').trim()})({site:${JSON.stringify(actions)},parts})}</script>`;
   const linked = (html) => [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="[^"]*\/([^"/]+\.css)"/g)].map((m) => m[1]);
   const home = linked(read(FIXTURES, 'screens', 'SCR-1-1440.html'));
   const css = fs.readdirSync(path.join(BASELINE, 'css')).filter((f) => f !== 'google-fonts-roboto.css').sort((a, b) => (/^index/.test(b) ? 1 : 0) - (/^index/.test(a) ? 1 : 0));
@@ -28,7 +39,7 @@ export default function original({ screenScript = '' } = {}) {
     '/fonts.css': { body: Buffer.from(read(BASELINE, 'css', 'google-fonts-roboto.css').replace(/https:\/\/fonts\.gstatic\.com\/[^)]*\//g, '/fonts/')), type: 'text/css' },
     '/inline.css': { body: Buffer.from(inline), type: 'text/css' },
   };
-  for (const f of css) files[`/css/${f}`] = { body: Buffer.from(`/* self-test */${read(BASELINE, 'css', f).replace(/url\((["']?)\/assets\//g, 'url($1https://dtf.ru/assets/')
+  for (const f of css) files[`/css/${f}`] = { body: Buffer.from(`/* self-test */${planted('css', read(BASELINE, 'css', f), false).replace(/url\((["']?)\/assets\//g, 'url($1https://dtf.ru/assets/')
     .replace(/--rgxy:[^;}]*;?/g, '')}`) /* defined on the store page only, so it is unset where the tokens were read */, type: 'text/css' };
   for (const f of fs.readdirSync(path.join(BASELINE, 'fonts')).filter((n) => n.endsWith('.woff2'))) files[`/fonts/${f}`] = { body: fs.readFileSync(path.join(BASELINE, 'fonts', f)), type: 'font/woff2' };
 
@@ -37,7 +48,7 @@ export default function original({ screenScript = '' } = {}) {
   for (const r of allRecords()) stories.set(storyId(r.component, r.variant, r.state), r);
   files['/index.json'] = { body: Buffer.from(JSON.stringify({ v: 5, entries: Object.fromEntries([...stories.keys()].map((id) => [id, { id, type: 'story' }])) })), type: 'application/json' };
 
-  const heights = readJson(path.join(BASELINE, 'tokens.json')).inlineOnHtml;
+  const { inlineOnHtml: heights, inlineChangesAt: changesAt } = readJson(path.join(BASELINE, 'tokens.json'));
   const page = (query) => {
     const globals = Object.fromEntries((query.get('globals') ?? '').split(';').map((x) => x.split(':')));
     const story = stories.get(query.get('id'));
@@ -73,10 +84,10 @@ export default function original({ screenScript = '' } = {}) {
         host.innerHTML=before;
         const merge=(a,b)=>{for(const n of b.attributes)if(a.getAttribute(n.name)!==n.value)a.setAttribute(n.name,n.value);
           const x=[...a.children],y=[...b.children];y.forEach((c,i)=>x[i]?x[i].tagName===c.tagName?merge(x[i],c):x[i].replaceWith(c.cloneNode(true)):a.append(c.cloneNode(true)));};
-        ${origin ? `const own=${JSON.stringify(ownRoot(from, globals.mode))},wear=()=>{for(const [k,v] of Object.entries(own[innerWidth]??{}))host.firstElementChild.style.setProperty(k,v)};wear();addEventListener('resize',wear);` : ''}
-        ${rec.action ? `if(before!==after)host.addEventListener('${event}',()=>{const t=document.createElement('template');t.innerHTML=after;const keep=[...host.firstElementChild.attributes].filter(a=>a.name==='data-capture-root');merge(host.firstElementChild,t.content.firstElementChild)},{once:true});` : ''}`;
+        ${origin || rec.probeHost && ownRoot(from, globals.mode)[1440]?.['margin-bottom'] !== '0px' ? `const own=${JSON.stringify(ownRoot(from, globals.mode))},wear=()=>{for(const [k,v] of Object.entries(own[innerWidth]??{}))host.firstElementChild.style.setProperty(k,v)};wear();addEventListener('resize',wear);` : ''}
+        ${rec.action ? `if(before!==after)host.addEventListener('${event}',()=>{const t=document.createElement('template');t.innerHTML=after;const keep=[...host.firstElementChild.attributes].filter(a=>a.name==='data-capture-root');merge(host.firstElementChild,t.content.firstElementChild)},{once:true});` : ''}${storyScript}`;
     }
-    return { type: 'text/html; charset=utf-8', body: Buffer.from(`<!DOCTYPE html><html lang="ru" data-theme="${globals.theme}" data-color-mode="${globals.mode}"><head>${head}</head><body><div id="storybook-root">${body}</div><script>const heights=()=>{document.documentElement.style.cssText=(${JSON.stringify(heights)})[innerWidth]};heights();addEventListener('resize',heights);${script}</script></body></html>`) };
+    return { type: 'text/html; charset=utf-8', body: Buffer.from(planted('page', `<!DOCTYPE html><html lang="ru" data-theme="${globals.theme}" data-color-mode="${globals.mode}"><head>${head}</head><body><div id="storybook-root">${body}</div><script>const heights=()=>{document.documentElement.style.cssText=(${JSON.stringify(heights)})[innerWidth<=390?390:innerWidth<${changesAt}?768:1440]};heights();addEventListener('resize',heights);${script}</script></body></html>`, false).replace('</body>', () => `${behave}</body>`)) };
   };
   return { get: (p, query) => (p === '/iframe.html' ? page(query) : files[p] ?? null) };
 }

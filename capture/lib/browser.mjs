@@ -48,6 +48,8 @@ export async function openFrozen(page, name, shell = false) {
     await document.fonts.ready;
     window.scrollTo(0, y);
     for (const e of document.querySelectorAll('[data-capture-scroll]')) e.scrollTop = +e.dataset.captureScroll;
+    // The site shows a scroll bar only while the pointer moves over its area, and hides it 1 s later. A page frozen within that second still has it.
+    for (const e of document.querySelectorAll('.os-scrollbar-auto-hide.os-scrollbar-visible')) e.classList.add('os-scrollbar-auto-hide-hidden');
   }, scrollY);
 }
 

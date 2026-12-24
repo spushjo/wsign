@@ -26,13 +26,14 @@ one build.
 
 | Path | Content |
 |---|---|
-| `tokens.json` | `themes.<theme>.<mode>.<name>` = `{ authored, resolved }`. `responsive` lists the properties that change with width. `authoredRules` holds every root rule with its media conditions |
+| `tokens.json` | `inlineChangesAt` is the width at which the site's script changes the two heights in `inlineOnHtml`. `themes.<theme>.<mode>.<name>` = `{ authored, resolved }`. `responsive` lists the properties that change with width. `authoredRules` holds every root rule with its media conditions |
 | `components/<component>/<variant>/<state>/` | See below |
 | `components/computed-defaults.json` | Shared style table, needed to read any `styles.*.json` |
 | `icons/` | One SVG per sprite symbol, path data unchanged |
 | `screens/` | PNG at scale 1, plus a `.masks.json` with the regions to mask |
 | `motion/modal-steps/` | The change between two steps of a modal, see below |
-| `css/`, `fonts/` | The site's stylesheets as served, and the Roboto files. Use them for hover rules, breakpoints and keyframes |
+| `motion/actions.json` | What the site does after a press, a click, Esc or a pointer that stops, see below |
+| `css/`, `fonts/` | The site's stylesheets as served, and the Roboto files, one for each of the 54 faces. Use them for hover rules, breakpoints and keyframes |
 | `probe-checks.json` | Site elements compared with a copy of themselves in the probe container |
 | `gaps.json`, `COVERAGE.md` | What is missing, and why |
 | `manifest.json` | Date, browser, URLs, stylesheets, SHA-256 of every file. Check it with `node capture/manifest.mjs --check` |
@@ -67,7 +68,23 @@ content moves 150 px and fades, the header fades, and the window changes from on
 A flaw of the site to copy: after the browser's Back, the first step still shows a back button. After the modal's own
 back button it doesn't.
 
+## Actions
+
+`motion/actions.json` holds `actions.<what was done>.<width>`. Depending on the action it has:
+
+- `moves`, `fold`, `unfold`, `opens`, `outside`: each movement, with the element (`on`, from the root), `property`, `ms`, `delay`, `times`, `direction` and `frames` as `[offset, value, easing]`. `opens` and `outside` also say what appears and what is left after a click elsewhere.
+- `ripples.light` and `.dark`: size and movement of the ripple. It is twice the element's longer side. Its strength differs by mode.
+- `esc`: whether Esc closes it. `hiddenAfterMs`: how long scroll bars stay after the pointer's last move, measured several times.
+- What the element says or counts before and after, for subscribing, reactions and the plans.
+
+They were made on the live site, with animations slowed to a fifth so that none is missed; the times are the real ones. Subscribing and reacting were done with answers made up inside the browser. Nothing was sent from the account.
+
+`node components.mjs <component>[/<variant>]` rebuilds only that part of `baseline/components/`, from the recording. Run `node manifest.mjs` after it.
+
 ## Things to know
+
+- Scroll bars that hide by themselves are recorded hidden, as they are without a pointer.
+- The expanded sidebar has all sections open and the full list behind «Показать все».
 
 - Infinite animations are held at time 0 and transitions are finished, so styles show the settled state. Durations and
   easings are still in the computed styles, and keyframes are in `record.json`.
